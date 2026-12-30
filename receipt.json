@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "title": "El Museo de los Horrores",
+  "subtitle": "Galería Personal de Arqueología Git",
+  "source": "demo",
+  "generatedAt": "2026-12-30T21:26:34.480Z",
+  "owner": "diego-dev",
+  "receiptSha256": "dc878df44f8296a8b29dc0254101f630f7e5e2ca1d6ea4b87e970ab7fdc6aa2d",
+  "wings": [
+    {
+      "id": "gran-commit-unico",
+      "roman": "I",
+      "title": "El Gran Commit Único",
+      "subtitle": "Monolitos de cientos de líneas bautizados con tres letras",
+      "tagline": "«update» — 42 archivos, 1.840 líneas, cero contexto.",
+      "accent": "amber",
+      "defaultSeverity": "alta",
+      "icon": "monolith"
+    },
+    {
+      "id": "fix-eterno",
+      "roman": "II",
+      "title": "El Fix Eterno",
+      "subtitle": "Cadenas consecutivas de fix, fix2, ahora sí y otra vez",
+      "tagline": "Cuando el historial de Git parece una súplica en tiempo real.",
+      "accent": "amber",
+      "defaultSeverity": "media",
+      "icon": "loop"
+    },
+    {
+      "id": "archivo-inmortal",
+      "roman": "III",
+      "title": "El Archivo que Nunca Duerme",
+      "subtitle": "Copias fantasma: final_final_v2, _old, _backup y _copia",
+      "tagline": "Git existe desde 2005, pero estos archivos nunca se enteraron.",
+      "accent": "amber",
+      "defaultSeverity": "media",
+      "icon": "ghost-file"
+    },
+    {
+      "id": "madrugada-panico",
+      "roman": "IV",
+      "title": "Madrugada de Pánico",
+      "subtitle": "Commits nacidos entre la 01:00 y las 05:30 hora local",
+      "tagline": "Ningún refactor bueno comenzó a las 03:42 de la mañana.",
+      "accent": "amber",
+      "defaultSeverity": "alta",
+      "icon": "moon"
+    },
+    {
+      "id": "borrar-y-pegar",
+      "roman": "V",
+      "title": "El Día que Borraste y Volviste a Pegar",
+      "subtitle": "Reverts de reverts y archivos borrados que resucitan al instante",
+      "tagline": "El péndulo emocional del historial de producción.",
+      "accent": "amber",
+      "defaultSeverity": "alta",
+      "icon": "pendulum"
+    },
+    {
+      "id": "boveda-censurada",
+      "roman": "VI",
+      "title": "La Bóveda Censurada",
+      "subtitle": "Datos sensibles detectados, tachados y señalados sin exhibir su valor",
+      "tagline": "Censurado en origen. Nunca almacenado, nunca narrado, nunca expuesto.",
+      "accent": "crimson",
+      "defaultSeverity": "critica",
+      "icon": "vault"
+    }
+  ],
+  "stats": {
+    "totalExhibits": 8,
+    "totalRepos": 2,
+    "totalCommitsAudited": 15,
+    "totalRounds": 2,
+    "redactedSecretsCount": 2,
+    "audioGeneratedCount": 0,
+    "byWing": {
+      "gran-commit-unico": 1,
+      "fix-eterno": 1,
+      "archivo-inmortal": 2,
+      "madrugada-panico": 2,
+      "borrar-y-pegar": 1,
+      "boveda-censurada": 1
+    },
+    "bySeverity": {
+      "critica": 1,
+      "alta": 6,
+      "media": 1,
+      "baja": 0
+    },
+    "byHour": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "hourlyAllCommits": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      2,
+      5,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "connectors": {
+    "github": {
+      "provider": "github",
+      "status": "offline",
+      "gatewayBaseUrl": null,
+      "connectionPath": null,
+      "account": null,
+      "detail": "Modo local/demo sin conexión a Sprites 2."
+    },
+    "deepgram": {
+      "provider": "deepgram",
+      "status": "offline",
+      "gatewayBaseUrl": null,
+      "connectionPath": null,
+      "account": null,
+      "detail": "Audioguías en modo navegador (Web Speech + guion)."
+    },
+    "pinecone": {
+      "provider": "pinecone",
+      "status": "offline",
+      "gatewayBaseUrl": null,
+      "connectionPath": null,
+      "account": null,
+      "detail": "Búsqueda híbrida local BM25 + sinónimos en español."
+    },
+    "box": {
+      "provider": "box",
+      "status": "offline",
+      "gatewayBaseUrl": null,
+      "connectionPath": null,
+      "account": null,
+      "detail": "Rastro curatorial archivado localmente en archive/trail.json."
+    }
+  },
+  "provenance": {
+    "zeroTokensOnDisk": true,
+    "gatewayHost": "http://sprite.internal/v1/gateway/*",
+    "readOnlyGitHub": true,
+    "secretsRedactedBeforePersist": 2,
+    "searchMode": "local-hybrid",
+    "audioMode": "webspeech-transcript",
+    "archiveMode": "local-trail",
+    "boxArchive": {
+      "archived": false,
+      "fileId": null,
+      "filename": "museo-dossier-2026-12-30-2a164836.json",
+      "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f",
+      "archivedAt": "2026-12-30T21:26:45.927Z"
+    },
+    "pineconeSync": null
+  },
+  "repos": [
+    {
+      "repo": "diego-dev/checkout-legacy",
+      "url": "https://github.com/diego-dev/checkout-legacy",
+      "defaultBranch": "main",
+      "commitsInspected": 9,
+      "lastAuditedAt": "2026-12-29T03:15:00.000Z",
+      "exhibitsFound": 4
+    },
+    {
+      "repo": "diego-dev/landing-navidad",
+      "url": "https://github.com/diego-dev/landing-navidad",
+      "defaultBranch": "main",
+      "commitsInspected": 6,
+      "lastAuditedAt": "2026-12-30T21:26:34.480Z",
+      "exhibitsFound": 4
+    }
+  ],
+  "rounds": [
+    {
+      "roundId": "ronda-001",
+      "roundNumber": 1,
+      "timestamp": "2026-12-29T03:15:00.000Z",
+      "source": "demo",
+      "reposInspected": 1,
+      "commitsAudited": 9,
+      "newExhibits": 4,
+      "alreadyCatalogued": 0,
+      "totalExhibitsAfter": 4,
+      "connectorsUsed": [
+        "local-git-replay"
+      ],
+      "boxArchive": {
+        "archived": false,
+        "fileId": null,
+        "filename": "museo-dossier-2026-12-30-a3656527.json",
+        "sha256": "a3656527a047f9df7c030b72626b065c4fad785fca7f432e3e9740a4fdb369d3"
+      },
+      "note": "Ronda inaugural (demo reproducible): auditoría forense de diego-dev/checkout-legacy con 4 vitrinas detectadas y secretos censurados en origen."
+    },
+    {
+      "roundId": "ronda-002",
+      "roundNumber": 2,
+      "timestamp": "2026-12-30T21:26:34.480Z",
+      "source": "demo",
+      "reposInspected": 1,
+      "commitsAudited": 6,
+      "newExhibits": 4,
+      "alreadyCatalogued": 0,
+      "totalExhibitsAfter": 8,
+      "connectorsUsed": [
+        "local-git-replay"
+      ],
+      "boxArchive": {
+        "archived": false,
+        "fileId": null,
+        "filename": "museo-dossier-2026-12-30-2a164836.json",
+        "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f"
+      },
+      "note": "Ronda nocturna #2 (demo reproducible): incorporación de diego-dev/landing-navidad completando las 6 vitrinas del museo."
+    }
+  ],
+  "warnings": [],
+  "exhibits": [
+    {
+      "id": "boveda-censurada--diego-dev-checkout-legacy--9a7c970",
+      "catalogNumber": "CAT-01",
+      "wing": "boveda-censurada",
+      "title": "Bóveda sellada: .env.production",
+      "subtitle": "Censurado en origen · 2 secreto(s) censurado(s) (AWS Access Key, Clave secreta Stripe) y 1 archivo(s) sensible(s) (.env.production)",
+      "severity": "critica",
+      "shameScore": 99,
+      "curatorNote": "Esta pieza descansa bajo vidrio blindado y cinta clasificada. En el commit 9a7c970 se detectaron 2 secreto(s) censurado(s) (AWS Access Key, Clave secreta Stripe) y 1 archivo(s) sensible(s) (.env.production). El Museo jamás almacena, renderiza ni narra valores reales: todo secreto fue reemplazado antes de tocar el catálogo. Rota las credenciales expuestas hoy mismo y purga el historial de Git.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "9a7c97049a2d4dcb54eb6b43637dcb3490751f44",
+        "shortSha": "9a7c970",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/9a7c97049a2d4dcb54eb6b43637dcb3490751f44",
+        "author": "diego-dev",
+        "date": "2026-11-12T22:15:00-03:00",
+        "localTime": "22:15",
+        "subject": "chore: add production env config",
+        "files": [
+          ".env.production"
+        ],
+        "excerpt": "[ARCHIVO SENSIBLE] .env.production — Archivo de entorno (.env)\n[.env.production:3] +AWS_ACCESS_KEY_ID=[CENSURADO · aws-access-key · 20 caracteres]\n[.env.production:4] +STRIPE_SECRET=[CENSURADO · stripe-key · 34 caracteres]",
+        "relatedCommits": [],
+        "redacted": true,
+        "redactionSummary": "2 secreto(s) censurado(s) (AWS Access Key, Clave secreta Stripe) y 1 archivo(s) sensible(s) (.env.production)"
+      },
+      "metrics": {
+        "secretFindingsCount": 2,
+        "sensitiveFilesCount": 1,
+        "ruleTypesCount": 3
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Acceso restringido: estás frente a La Bóveda Censurada. El 12 de noviembre de 2026, en checkout-legacy, se detectaron 3 indicios sensibles alrededor de .env.production. Por seguridad estricta, ningún valor real fue guardado ni se lee en esta grabación. Lección del curador: rota tus credenciales ahora mismo, purga el historial y activa escaneo automático antes de cada push.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Rotación inmediata, purga del historial y escaneo preventivo de secretos",
+        "summary": "La Bóveda detectó 2 indicio(s) de credenciales o archivos sensibles en 9a7c970 (censurados en origen). Un secreto que tocó Git debe considerarse comprometido aunque se borre en un commit posterior.",
+        "whyItMatters": "Bots automatizados escanean repositorios públicos en segundos tras un push; dejar credenciales o archivos `.env` en el historial expone cuentas cloud, bases de datos y facturación.",
+        "targets": [
+          ".env.production"
+        ],
+        "commands": [
+          "gitleaks detect --source . --redact",
+          "git filter-repo --invert-paths --path .env.production",
+          "git check-ignore -v .env .env.local"
+        ],
+        "checklist": [
+          {
+            "id": "bov-1",
+            "text": "ROTACIÓN PRIMERO: revocar y regenerar inmediatamente todas las claves, tokens o contraseñas comprometidas en su proveedor."
+          },
+          {
+            "id": "bov-2",
+            "text": "Purgar los archivos sensibles (.env.production) del historial completo con `git filter-repo` o BFG Repo-Cleaner."
+          },
+          {
+            "id": "bov-3",
+            "text": "Mover las variables a un gestor de secretos (Sprites connectors, Fly Secrets, Vault) y dejar solo `.env.example` con placeholders."
+          },
+          {
+            "id": "bov-4",
+            "text": "Añadir `.env*` (salvo `.env.example`), `*.pem`, `*.key` y `credentials.json` a `.gitignore`."
+          },
+          {
+            "id": "bov-5",
+            "text": "Revisar logs de auditoría del proveedor en busca de accesos no autorizados desde la fecha del commit."
+          }
+        ],
+        "guardrail": "Instalar `gitleaks` en pre-commit y activar GitHub Secret Scanning con Push Protection para bloquear cualquier credencial antes de salir de tu máquina."
+      },
+      "tags": [
+        "boveda-censurada",
+        "seguridad",
+        "censurado",
+        "secretos",
+        "aws-access-key",
+        "stripe-secret-key",
+        "sensitive-env-file"
+      ],
+      "firstCataloguedRound": 1
+    },
+    {
+      "id": "fix-eterno--diego-dev-checkout-legacy--3903d02-racha-5",
+      "catalogNumber": "CAT-02",
+      "wing": "fix-eterno",
+      "title": "Racha de 5 fixes consecutivos",
+      "subtitle": "5 reintentos en 21 min sobre src/cart.js",
+      "severity": "alta",
+      "shameScore": 95,
+      "curatorNote": "Una coreografía de esperanza y resiliencia: 5 commits consecutivos intentando domar el mismo problema en apenas 21 minutos. Cada mensaje suena un poco más suplicante que el anterior mientras src/cart.js acumulaba parches. Testear en local y compactar la rama habría ahorrado varias canas al historial.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "3903d0245619a0619539519e9c68783901041851",
+        "shortSha": "3903d02",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/3903d0245619a0619539519e9c68783901041851",
+        "author": "diego-dev",
+        "date": "2026-10-21T16:25:00-03:00",
+        "localTime": "16:25",
+        "subject": "typo",
+        "files": [
+          "src/cart.js"
+        ],
+        "excerpt": "Secuencia completa (5 commits): 34334f1 «fix» → 65948bc «fix2» → 5f7a77b «otra vez» → 9573873 «ahora si» → 3903d02 «typo».",
+        "relatedCommits": [
+          {
+            "sha": "34334f16d6704a75bc24ccba9282bb5e93af2223",
+            "shortSha": "34334f1",
+            "subject": "fix",
+            "date": "2026-10-21T16:04:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/34334f16d6704a75bc24ccba9282bb5e93af2223"
+          },
+          {
+            "sha": "65948bce45cfba5906f0eb77ae571d49ad5c9569",
+            "shortSha": "65948bc",
+            "subject": "fix2",
+            "date": "2026-10-21T16:09:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/65948bce45cfba5906f0eb77ae571d49ad5c9569"
+          },
+          {
+            "sha": "5f7a77bbf4cfa97671dd77ce7e186285cc33f073",
+            "shortSha": "5f7a77b",
+            "subject": "otra vez",
+            "date": "2026-10-21T16:14:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/5f7a77bbf4cfa97671dd77ce7e186285cc33f073"
+          },
+          {
+            "sha": "9573873ca2143e7c980bca9a310d437eca8cd6ae",
+            "shortSha": "9573873",
+            "subject": "ahora si",
+            "date": "2026-10-21T16:19:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/9573873ca2143e7c980bca9a310d437eca8cd6ae"
+          },
+          {
+            "sha": "3903d0245619a0619539519e9c68783901041851",
+            "shortSha": "3903d02",
+            "subject": "typo",
+            "date": "2026-10-21T16:25:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/3903d0245619a0619539519e9c68783901041851"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "streakLength": 5,
+        "elapsedMinutes": 21,
+        "thrashedFilesCount": 1,
+        "totalCommitsInStreak": 5
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 23,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Observa esta joya de El Fix Eterno. El 21 de octubre de 2026, en checkout-legacy, el historial encadenó 5 intentos seguidos en 21 minutos sobre cart.js, dejando una súplica silenciosa en cada commit. Usar el repositorio como compilador multiplica el ruido y esconde la causa raíz. Lección del curador: valida en local con pruebas rápidas y compacta tus ajustes antes de publicar.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Prueba localmente y compacta tus intentos antes de publicar",
+        "summary": "En diego-dev/checkout-legacy se encadenaron 5 commits consecutivos de corrección en 21 minutos. Valida el cambio en local con tests rápidos y usa autosquash antes de compartir la rama.",
+        "whyItMatters": "Usar el repositorio remoto o CI como compilador contamina el historial, multiplica ejecuciones de pipelines y oculta la causa raíz real del fallo.",
+        "targets": [
+          "src/cart.js"
+        ],
+        "commands": [
+          "git log -n 5 --oneline 3903d02",
+          "git rebase -i --autosquash 3903d02~5",
+          "git commit --fixup=3903d02"
+        ],
+        "checklist": [
+          {
+            "id": "fix-1",
+            "text": "Reproducir el error en local y añadir un test de regresión antes de editar la solución."
+          },
+          {
+            "id": "fix-2",
+            "text": "Ejecutar el linter y los tests focalizados localmente antes de cada `git push`."
+          },
+          {
+            "id": "fix-3",
+            "text": "Compactar commits de prueba (`fix2`, `typo`, `ahora sí`) con `git rebase -i` o Squash Merge en el PR."
+          },
+          {
+            "id": "fix-4",
+            "text": "Revisar la estabilidad de src/cart.js para eliminar parches acumulados y código muerto."
+          }
+        ],
+        "guardrail": "Configurar un hook `pre-push` que corra los tests focalizados y habilitar Squash & Merge en pull requests para mantener la rama principal limpia."
+      },
+      "tags": [
+        "fix-eterno",
+        "racha-fix",
+        "reintentos",
+        "ruido-historial"
+      ],
+      "firstCataloguedRound": 1
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-hero-final-v2-css",
+      "catalogNumber": "CAT-03",
+      "wing": "archivo-inmortal",
+      "title": "Copia fantasma «hero_final_v2.css»",
+      "subtitle": "2 archivo(s) fantasma conviviendo en un clúster de 3 variantes",
+      "severity": "alta",
+      "shameScore": 91,
+      "curatorNote": "Git nació en 2005 para versionar archivos sin renombrarlos, pero «hero_final_v2.css» decidió no arriesgarse. En la misma carpeta conviven 3 variantes hermanas (hero.css, hero_final_v2.css, hero_old.css), multiplicando las chances de editar el archivo equivocado. Una limpieza con git rm devolverá la paz al directorio.",
+      "evidence": {
+        "repo": "diego-dev/landing-navidad",
+        "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+        "shortSha": "eee3573",
+        "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+        "author": "diego-dev",
+        "date": "2026-12-09T18:45:00-03:00",
+        "localTime": "18:45",
+        "subject": "chore(assets): guardar versiones de respaldo del hero",
+        "files": [
+          "styles/hero_final_v2.css",
+          "styles/hero_old.css"
+        ],
+        "excerpt": "Archivos fantasma: styles/hero_final_v2.css, styles/hero_old.css. Clúster detectado (3): styles/hero.css, styles/hero_final_v2.css, styles/hero_old.css.",
+        "relatedCommits": [
+          {
+            "sha": "1aa167ee4ee6184214e1d47135d6dfba20cd983b",
+            "shortSha": "1aa167e",
+            "subject": "feat(landing): initial holiday campaign page",
+            "date": "2026-12-01T11:30:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/1aa167ee4ee6184214e1d47135d6dfba20cd983b"
+          },
+          {
+            "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+            "shortSha": "eee3573",
+            "subject": "chore(assets): guardar versiones de respaldo del hero",
+            "date": "2026-12-09T18:45:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/eee35731d5d4212f6c4ed8650167dbf70c69fde0"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "hauntedFilesCount": 2,
+        "siblingClusterSize": 3,
+        "patternsMatchedCount": 2
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Detente ante El Archivo que Nunca Duerme. El 9 de diciembre de 2026, en landing-navidad, apareció hero_final_v2.css junto a 3 variantes hermanas en el proyecto. Git guarda cada versión desde dos mil cinco, pero el miedo a borrar dejó duplicados rondando la carpeta. Lección del curador: conserva una sola fuente de verdad, elimina los respaldos viejos y confía en el historial.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Confía en el historial de Git y elimina las copias fantasma",
+        "summary": "Se detectaron 3 variantes o copias con sufijos fantasma (styles/hero_final_v2.css, styles/hero_old.css). Consolida una única fuente de verdad y deja que Git guarde las versiones anteriores.",
+        "whyItMatters": "Mantener copias `_old`, `_backup` o `_final_final_v2` provoca ediciones en el archivo equivocado, bugs fantasma en producción y deuda cognitiva para todo el equipo.",
+        "targets": [
+          "styles/hero_final_v2.css",
+          "styles/hero_old.css"
+        ],
+        "commands": [
+          "git log --stat -- styles/hero_final_v2.css",
+          "git rm styles/hero_final_v2.css styles/hero_old.css",
+          "git tag archive/respaldo-antes-limpieza && git status"
+        ],
+        "checklist": [
+          {
+            "id": "arc-1",
+            "text": "Comparar con `git diff --no-index` la versión activa frente a styles/hero_final_v2.css para confirmar que no hay lógica perdida."
+          },
+          {
+            "id": "arc-2",
+            "text": "Crear un tag o rama de respaldo temporal solo si se requiere referencia rápida, en lugar de duplicar archivos."
+          },
+          {
+            "id": "arc-3",
+            "text": "Eliminar con `git rm` todas las copias `_final`, `_old`, `_bak`, `_copia` y `_v2` obsoletas."
+          },
+          {
+            "id": "arc-4",
+            "text": "Actualizar `.gitignore` para impedir que archivos `.bak`, `.orig` y `.tmp` entren al índice."
+          }
+        ],
+        "guardrail": "Agregar una regla en CI y `.gitignore` que bloquee archivos nuevos con patrones `*final_final*`, `*_old*`, `*_backup*`, `*_copia*`, `*.bak` y `*.orig`."
+      },
+      "tags": [
+        "archivo-inmortal",
+        "copia-fantasma",
+        "higiene-archivos",
+        "suffix-version",
+        "suffix-old"
+      ],
+      "firstCataloguedRound": 2
+    },
+    {
+      "id": "gran-commit-unico--diego-dev-checkout-legacy--e03b7a1",
+      "catalogNumber": "CAT-04",
+      "wing": "gran-commit-unico",
+      "title": "Monolito «update» en 10 archivos",
+      "subtitle": "470 líneas alteradas (+470/-0) con cero contexto",
+      "severity": "alta",
+      "shameScore": 91,
+      "curatorNote": "Una pieza de arquitectura brutalista: 10 archivos y 470 líneas empaquetadas bajo la lacónica inscripción «update». Quien intente pasar git bisect por e03b7a1 descubrirá que toda la temporada sucedió en un solo capítulo. Admiramos la valentía, pero pedimos commits atómicos para la próxima exposición.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "e03b7a1d533c8a051fe071b9d1f113d9380e27c4",
+        "shortSha": "e03b7a1",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/e03b7a1d533c8a051fe071b9d1f113d9380e27c4",
+        "author": "diego-dev",
+        "date": "2026-10-14T19:22:00-03:00",
+        "localTime": "19:22",
+        "subject": "update",
+        "files": [
+          "src/legacy/module_1.js",
+          "src/legacy/module_10.js",
+          "src/legacy/module_2.js",
+          "src/legacy/module_3.js",
+          "src/legacy/module_4.js",
+          "src/legacy/module_5.js",
+          "src/legacy/module_6.js",
+          "src/legacy/module_7.js",
+          "src/legacy/module_8.js",
+          "src/legacy/module_9.js"
+        ],
+        "excerpt": "Commit e03b7a1 («update»): 10 archivos, +470/-0. Muestra: src/legacy/module_1.js (+47/-0), src/legacy/module_10.js (+47/-0), src/legacy/module_2.js (+47/-0), src/legacy/module_3.js (+47/-0), src/legacy/module_4.js (+47/-0).",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "filesChanged": 10,
+        "additions": 470,
+        "deletions": 0,
+        "totalLines": 470,
+        "subjectLength": 6
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Bienvenidos a la vitrina de El Gran Commit Único. En checkout-legacy, el 14 de octubre de 2026, un solo envío reunió 10 archivos y 470 líneas bajo un mensaje casi mudo: «update». Cuando todo viaja en un único bloque, nadie puede revisar ni revertir sin miedo. Lección del curador: divide tus cambios en commits atómicos y explica siempre el porqué.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Commits atómicos y mensajes con intención (Conventional Commits)",
+        "summary": "El commit e03b7a1 concentró 10 archivo(s) y 470 líneas bajo un mensaje críptico. Divide cambios independientes con staging interactivo y documenta el porqué antes de empujar.",
+        "whyItMatters": "Los commits monolíticos sin contexto rompen git bisect, bloquean revisiones de código efectivas y convierten un revert sencillo en una cirugía de alto riesgo.",
+        "targets": [
+          "src/legacy/module_1.js",
+          "src/legacy/module_10.js",
+          "src/legacy/module_2.js",
+          "src/legacy/module_3.js",
+          "src/legacy/module_4.js",
+          "src/legacy/module_5.js"
+        ],
+        "commands": [
+          "git show --stat e03b7a1",
+          "git add -p",
+          "git log -n 5 --oneline -- src/legacy/module_1.js"
+        ],
+        "checklist": [
+          {
+            "id": "gcu-1",
+            "text": "Auditar el alcance de e03b7a1 y separar refactors, estilos y lógica de negocio en futuros PRs."
+          },
+          {
+            "id": "gcu-2",
+            "text": "Usar `git add -p` para confirmar solo hunks relacionados con una única intención."
+          },
+          {
+            "id": "gcu-3",
+            "text": "Adoptar el formato `tipo(alcance): resumen imperativo` con contexto del porqué en el cuerpo."
+          },
+          {
+            "id": "gcu-4",
+            "text": "Definir un límite orientativo de tamaño de PR (~300–400 líneas) con alertas automáticas en CI."
+          }
+        ],
+        "guardrail": "Activar un hook `commit-msg` (o check en CI) que rechace mensajes genéricos (`wip`, `update`, `changes`, `fix`) y avise cuando un PR supere 400 líneas modificadas."
+      },
+      "tags": [
+        "gran-commit-unico",
+        "monolito",
+        "mensaje-vago",
+        "blast-radius"
+      ],
+      "firstCataloguedRound": 1
+    },
+    {
+      "id": "madrugada-panico--diego-dev-checkout-legacy--18e4b1d",
+      "catalogNumber": "CAT-05",
+      "wing": "madrugada-panico",
+      "title": "Commit nocturno a las 03:42 (-03:00)",
+      "subtitle": "Señales de pánico detectadas (urgente, prod, por dios) en plena madrugada",
+      "severity": "alta",
+      "shameScore": 90,
+      "curatorNote": "A las 03:42 hora local (-03:00), diego-dev envió «urgente prod crash ayuda por dios funciona» al repositorio diego-dev/checkout-legacy. Las palabras clave de urgencia (urgente, prod, por dios) confirman el pulso acelerado del momento. Ningún refactor memorable comenzó entre la una y las cinco y media de la mañana.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "18e4b1d23534d34a37479e5f4c4de1a6db77baa0",
+        "shortSha": "18e4b1d",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/18e4b1d23534d34a37479e5f4c4de1a6db77baa0",
+        "author": "diego-dev",
+        "date": "2026-11-06T03:42:18-03:00",
+        "localTime": "03:42",
+        "subject": "urgente prod crash ayuda por dios funciona",
+        "files": [
+          "src/deploy/hotfix-gateway.js"
+        ],
+        "excerpt": "Hora local del autor: 03:42 (-03:00) el 2026-11-06. Mensaje: «urgente prod crash ayuda por dios funciona».",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 3,
+        "localMinute": 42,
+        "localTime": "03:42",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 5,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 23,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Entramos a la sala Madrugada de Pánico. El 6 de noviembre de 2026, a las 03:42 hora local, alguien empujó cambios en checkout-legacy tocando hotfix-gateway.js mientras el resto del mundo dormía. El cansancio nocturno rara vez trae claridad técnica y suele multiplicar los sobresaltos. Lección del curador: mitiga con rollback o feature flags y deja los refactors para la luz del día.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Congela cambios de madrugada: runbooks, feature flags y revisión diurna",
+        "summary": "El commit 18e4b1d nació a las 03:42 hora local en diego-dev/checkout-legacy. Cuando surja un incidente nocturno, prioriza mitigación reversible (rollback o feature flag) y deja los refactors para la luz del día.",
+        "whyItMatters": "La fatiga entre la 01:00 y las 05:30 multiplica los errores de omisión, los despliegues sin tests y las regresiones secundarias que empeoran un incidente activo.",
+        "targets": [
+          "src/deploy/hotfix-gateway.js"
+        ],
+        "commands": [
+          "git show 18e4b1d",
+          "git revert --no-edit 18e4b1d",
+          "git log --since=\"1 day ago\" --stat -- src/deploy/hotfix-gateway.js"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Realizar una revisión fresca con luz del día sobre el diff completo de 18e4b1d."
+          },
+          {
+            "id": "mad-2",
+            "text": "Añadir un test automatizado que cubra el escenario exacto que disparó el cambio nocturno."
+          },
+          {
+            "id": "mad-3",
+            "text": "Documentar el incidente y su procedimiento de rollback en un runbook reproducible."
+          },
+          {
+            "id": "mad-4",
+            "text": "Proteger cambios arriesgados detrás de feature flags o despliegues canary reversibles en segundos."
+          }
+        ],
+        "guardrail": "Exigir revisión de pares y checks de CI obligatorios en la rama principal, junto con despliegues con rollback en un clic para evitar cirugía directa de madrugada."
+      },
+      "tags": [
+        "madrugada-panico",
+        "madrugada",
+        "nocturno",
+        "panico"
+      ],
+      "firstCataloguedRound": 1
+    },
+    {
+      "id": "borrar-y-pegar--diego-dev-landing-navidad--9c582d7-revert-doble",
+      "catalogNumber": "CAT-06",
+      "wing": "borrar-y-pegar",
+      "title": "Doble pirueta: Revert de un Revert",
+      "subtitle": "Ida y vuelta sobre «feat(snow): add holiday snow engine» en 33 min",
+      "severity": "alta",
+      "shameScore": 86,
+      "curatorNote": "El péndulo clásico de producción: primero se revirtió «feat(snow): add holiday snow engine» en 718dc39, y 33 minutos después se revirtió el propio revert en 9c582d7. Una coreografía digna de trapecistas que una rama de preview habría evitado por completo.",
+      "evidence": {
+        "repo": "diego-dev/landing-navidad",
+        "sha": "9c582d78ffaded30f5ea69e531488fd7a26e3b10",
+        "shortSha": "9c582d7",
+        "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/9c582d78ffaded30f5ea69e531488fd7a26e3b10",
+        "author": "diego-dev",
+        "date": "2026-12-14T15:05:00-03:00",
+        "localTime": "15:05",
+        "subject": "Revert \"Revert \"feat(snow): add holiday snow engine\"\"",
+        "files": [
+          "src/snow-engine.js"
+        ],
+        "excerpt": "Par detectado: 718dc39 («Revert \"feat(snow): add holiday snow engine\"») → 9c582d7 («Revert \"Revert \"feat(snow): add holiday snow engine\"\"»).",
+        "relatedCommits": [
+          {
+            "sha": "718dc395194d1acefd7947f70bebd0bea7c59050",
+            "shortSha": "718dc39",
+            "subject": "Revert \"feat(snow): add holiday snow engine\"",
+            "date": "2026-12-14T14:32:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/718dc395194d1acefd7947f70bebd0bea7c59050"
+          },
+          {
+            "sha": "9c582d78ffaded30f5ea69e531488fd7a26e3b10",
+            "shortSha": "9c582d7",
+            "subject": "Revert \"Revert \"feat(snow): add holiday snow engine\"\"",
+            "date": "2026-12-14T15:05:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/9c582d78ffaded30f5ea69e531488fd7a26e3b10"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "pattern": "revert-de-revert",
+        "elapsedMinutes": 33,
+        "resurrectedFilesCount": 1,
+        "deletedLines": 1,
+        "readdedLines": 1
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Esta vitrina celebra El Día que Borraste y Volviste a Pegar. El 14 de diciembre de 2026, en landing-navidad, snow-engine.js vivió un péndulo completo de revert tras revert en 33 minutos. Cuando borramos y resucitamos código sin red, el historial pierde claridad y regresan errores viejos. Lección del curador: prueba en ramas efímeras y valida con tests antes de revertir.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Usa ramas efímeras, feature flags y pruebas de humo antes de revertir en cadena",
+        "summary": "Se detectó un ciclo de «revert-de-revert» alrededor de 9c582d7 en diego-dev/landing-navidad. Aísla experimentos grandes en ramas cortas y valida con pruebas de integración antes de borrar o restaurar bloques completos.",
+        "whyItMatters": "Los reverts de reverts y archivos resucitados rompen la trazabilidad de git blame, reintroducen bugs ya resueltos y generan conflictos dolorosos en ramas paralelas.",
+        "targets": [
+          "src/snow-engine.js"
+        ],
+        "commands": [
+          "git log --oneline --graph -n 10 -- src/snow-engine.js",
+          "git diff 9c582d7~1 9c582d7 --stat",
+          "git switch -c feat/experimento-aislado"
+        ],
+        "checklist": [
+          {
+            "id": "byp-1",
+            "text": "Inspeccionar el historial de src/snow-engine.js para confirmar que ningún parche intermedio se perdió en el vaivén."
+          },
+          {
+            "id": "byp-2",
+            "text": "Añadir un test de humo o contrato que valide la funcionalidad antes de fusionar eliminaciones grandes."
+          },
+          {
+            "id": "byp-3",
+            "text": "Usar feature flags o ramas de preview en lugar de revertir y volver a aplicar commits en `main`."
+          },
+          {
+            "id": "byp-4",
+            "text": "Documentar en el mensaje de revert qué fallo concreto motivó la marcha atrás y qué condición exige reintroducirlo."
+          }
+        ],
+        "guardrail": "Habilitar entornos de preview y tests de integración automáticos en cada PR para detectar roturas antes de llegar a la rama principal."
+      },
+      "tags": [
+        "borrar-y-pegar",
+        "revert",
+        "doble-revert",
+        "pendulo"
+      ],
+      "firstCataloguedRound": 2
+    },
+    {
+      "id": "madrugada-panico--diego-dev-landing-navidad--64c2808",
+      "catalogNumber": "CAT-07",
+      "wing": "madrugada-panico",
+      "title": "Commit nocturno a las 02:18 (-03:00)",
+      "subtitle": "Señales de pánico detectadas (no funciona, deploy, hotfix) en plena madrugada",
+      "severity": "alta",
+      "shameScore": 78,
+      "curatorNote": "A las 02:18 hora local (-03:00), diego-dev envió «hotfix deploy countdown no funciona en safari» al repositorio diego-dev/landing-navidad. Las palabras clave de urgencia (no funciona, deploy, hotfix) confirman el pulso acelerado del momento. Ningún refactor memorable comenzó entre la una y las cinco y media de la mañana.",
+      "evidence": {
+        "repo": "diego-dev/landing-navidad",
+        "sha": "64c2808cb1070c338dd8612777c6814c52cd2381",
+        "shortSha": "64c2808",
+        "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/64c2808cb1070c338dd8612777c6814c52cd2381",
+        "author": "diego-dev",
+        "date": "2026-12-19T02:18:40-03:00",
+        "localTime": "02:18",
+        "subject": "hotfix deploy countdown no funciona en safari",
+        "files": [
+          "src/countdown.js"
+        ],
+        "excerpt": "Hora local del autor: 02:18 (-03:00) el 2026-12-19. Mensaje: «hotfix deploy countdown no funciona en safari».",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 18,
+        "localTime": "02:18",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 3,
+        "totalLines": 1
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 23,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Entramos a la sala Madrugada de Pánico. El 19 de diciembre de 2026, a las 02:18 hora local, alguien empujó cambios en landing-navidad tocando countdown.js mientras el resto del mundo dormía. El cansancio nocturno rara vez trae claridad técnica y suele multiplicar los sobresaltos. Lección del curador: mitiga con rollback o feature flags y deja los refactors para la luz del día.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Congela cambios de madrugada: runbooks, feature flags y revisión diurna",
+        "summary": "El commit 64c2808 nació a las 02:18 hora local en diego-dev/landing-navidad. Cuando surja un incidente nocturno, prioriza mitigación reversible (rollback o feature flag) y deja los refactors para la luz del día.",
+        "whyItMatters": "La fatiga entre la 01:00 y las 05:30 multiplica los errores de omisión, los despliegues sin tests y las regresiones secundarias que empeoran un incidente activo.",
+        "targets": [
+          "src/countdown.js"
+        ],
+        "commands": [
+          "git show 64c2808",
+          "git revert --no-edit 64c2808",
+          "git log --since=\"1 day ago\" --stat -- src/countdown.js"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Realizar una revisión fresca con luz del día sobre el diff completo de 64c2808."
+          },
+          {
+            "id": "mad-2",
+            "text": "Añadir un test automatizado que cubra el escenario exacto que disparó el cambio nocturno."
+          },
+          {
+            "id": "mad-3",
+            "text": "Documentar el incidente y su procedimiento de rollback en un runbook reproducible."
+          },
+          {
+            "id": "mad-4",
+            "text": "Proteger cambios arriesgados detrás de feature flags o despliegues canary reversibles en segundos."
+          }
+        ],
+        "guardrail": "Exigir revisión de pares y checks de CI obligatorios en la rama principal, junto con despliegues con rollback en un clic para evitar cirugía directa de madrugada."
+      },
+      "tags": [
+        "madrugada-panico",
+        "madrugada",
+        "nocturno",
+        "panico"
+      ],
+      "firstCataloguedRound": 2
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-propuesta-final-final-de",
+      "catalogNumber": "CAT-08",
+      "wing": "archivo-inmortal",
+      "title": "Copia fantasma «propuesta_final_final_definitivo.md»",
+      "subtitle": "Archivo con nomenclatura inmortal detectado en diego-dev/landing-navidad",
+      "severity": "media",
+      "shameScore": 72,
+      "curatorNote": "Git nació en 2005 para versionar archivos sin renombrarlos, pero «propuesta_final_final_definitivo.md» decidió no arriesgarse. Su sufijo delata el clásico miedo universal a borrar código antiguo. Una limpieza con git rm devolverá la paz al directorio.",
+      "evidence": {
+        "repo": "diego-dev/landing-navidad",
+        "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+        "shortSha": "eee3573",
+        "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+        "author": "diego-dev",
+        "date": "2026-12-09T18:45:00-03:00",
+        "localTime": "18:45",
+        "subject": "chore(assets): guardar versiones de respaldo del hero",
+        "files": [
+          "docs/propuesta_final_final_definitivo.md"
+        ],
+        "excerpt": "Archivos fantasma: docs/propuesta_final_final_definitivo.md. Clúster detectado (1): docs/propuesta_final_final_definitivo.md.",
+        "relatedCommits": [
+          {
+            "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+            "shortSha": "eee3573",
+            "subject": "chore(assets): guardar versiones de respaldo del hero",
+            "date": "2026-12-09T18:45:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/landing-navidad/commit/eee35731d5d4212f6c4ed8650167dbf70c69fde0"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "hauntedFilesCount": 1,
+        "siblingClusterSize": 1,
+        "patternsMatchedCount": 2
+      },
+      "audioguide": {
+        "language": "es",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-celeste-es",
+        "script": "Detente ante El Archivo que Nunca Duerme. El 9 de diciembre de 2026, en landing-navidad, apareció propuesta_final_final_definitivo.md como copia fantasma dentro del proyecto. Git guarda cada versión desde dos mil cinco, pero el miedo a borrar dejó duplicados rondando la carpeta. Lección del curador: conserva una sola fuente de verdad, elimina los respaldos viejos y confía en el historial.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Confía en el historial de Git y elimina las copias fantasma",
+        "summary": "Se detectaron 1 variantes o copias con sufijos fantasma (docs/propuesta_final_final_definitivo.md). Consolida una única fuente de verdad y deja que Git guarde las versiones anteriores.",
+        "whyItMatters": "Mantener copias `_old`, `_backup` o `_final_final_v2` provoca ediciones en el archivo equivocado, bugs fantasma en producción y deuda cognitiva para todo el equipo.",
+        "targets": [
+          "docs/propuesta_final_final_definitivo.md"
+        ],
+        "commands": [
+          "git log --stat -- docs/propuesta_final_final_definitivo.md",
+          "git rm docs/propuesta_final_final_definitivo.md",
+          "git tag archive/respaldo-antes-limpieza && git status"
+        ],
+        "checklist": [
+          {
+            "id": "arc-1",
+            "text": "Comparar con `git diff --no-index` la versión activa frente a docs/propuesta_final_final_definitivo.md para confirmar que no hay lógica perdida."
+          },
+          {
+            "id": "arc-2",
+            "text": "Crear un tag o rama de respaldo temporal solo si se requiere referencia rápida, en lugar de duplicar archivos."
+          },
+          {
+            "id": "arc-3",
+            "text": "Eliminar con `git rm` todas las copias `_final`, `_old`, `_bak`, `_copia` y `_v2` obsoletas."
+          },
+          {
+            "id": "arc-4",
+            "text": "Actualizar `.gitignore` para impedir que archivos `.bak`, `.orig` y `.tmp` entren al índice."
+          }
+        ],
+        "guardrail": "Agregar una regla en CI y `.gitignore` que bloquee archivos nuevos con patrones `*final_final*`, `*_old*`, `*_backup*`, `*_copia*`, `*.bak` y `*.orig`."
+      },
+      "tags": [
+        "archivo-inmortal",
+        "copia-fantasma",
+        "higiene-archivos",
+        "final-final",
+        "suffix-definitivo"
+      ],
+      "firstCataloguedRound": 2
+    }
+  ]
+}

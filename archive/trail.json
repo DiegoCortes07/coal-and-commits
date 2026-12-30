@@ -1,0 +1,141 @@
+{
+  "museum": "El Museo de los Horrores",
+  "version": 1,
+  "generatedAt": "2026-12-30T21:26:34.480Z",
+  "source": "demo",
+  "owner": "diego-dev",
+  "receiptSha256": "dc878df44f8296a8b29dc0254101f630f7e5e2ca1d6ea4b87e970ab7fdc6aa2d",
+  "boxArchive": {
+    "archived": false,
+    "fileId": null,
+    "filename": "museo-dossier-2026-12-30-2a164836.json",
+    "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f",
+    "archivedAt": "2026-12-30T21:26:45.927Z"
+  },
+  "rounds": [
+    {
+      "roundId": "ronda-001",
+      "roundNumber": 1,
+      "timestamp": "2026-12-29T03:15:00.000Z",
+      "source": "demo",
+      "reposInspected": 1,
+      "commitsAudited": 9,
+      "newExhibits": 4,
+      "alreadyCatalogued": 0,
+      "totalExhibitsAfter": 4,
+      "connectorsUsed": [
+        "local-git-replay"
+      ],
+      "boxArchive": {
+        "archived": false,
+        "fileId": null,
+        "filename": "museo-dossier-2026-12-30-a3656527.json",
+        "sha256": "a3656527a047f9df7c030b72626b065c4fad785fca7f432e3e9740a4fdb369d3"
+      },
+      "note": "Ronda inaugural (demo reproducible): auditoría forense de diego-dev/checkout-legacy con 4 vitrinas detectadas y secretos censurados en origen."
+    },
+    {
+      "roundId": "ronda-002",
+      "roundNumber": 2,
+      "timestamp": "2026-12-30T21:26:34.480Z",
+      "source": "demo",
+      "reposInspected": 1,
+      "commitsAudited": 6,
+      "newExhibits": 4,
+      "alreadyCatalogued": 0,
+      "totalExhibitsAfter": 8,
+      "connectorsUsed": [
+        "local-git-replay"
+      ],
+      "boxArchive": {
+        "archived": false,
+        "fileId": null,
+        "filename": "museo-dossier-2026-12-30-2a164836.json",
+        "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f"
+      },
+      "note": "Ronda nocturna #2 (demo reproducible): incorporación de diego-dev/landing-navidad completando las 6 vitrinas del museo."
+    }
+  ],
+  "catalog": [
+    {
+      "id": "boveda-censurada--diego-dev-checkout-legacy--9a7c970",
+      "catalogNumber": "CAT-01",
+      "wing": "boveda-censurada",
+      "severity": "critica",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "9a7c97049a2d4dcb54eb6b43637dcb3490751f44",
+      "date": "2026-11-12T22:15:00-03:00",
+      "redacted": true
+    },
+    {
+      "id": "fix-eterno--diego-dev-checkout-legacy--3903d02-racha-5",
+      "catalogNumber": "CAT-02",
+      "wing": "fix-eterno",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "3903d0245619a0619539519e9c68783901041851",
+      "date": "2026-10-21T16:25:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-hero-final-v2-css",
+      "catalogNumber": "CAT-03",
+      "wing": "archivo-inmortal",
+      "severity": "alta",
+      "repo": "diego-dev/landing-navidad",
+      "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+      "date": "2026-12-09T18:45:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "gran-commit-unico--diego-dev-checkout-legacy--e03b7a1",
+      "catalogNumber": "CAT-04",
+      "wing": "gran-commit-unico",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "e03b7a1d533c8a051fe071b9d1f113d9380e27c4",
+      "date": "2026-10-14T19:22:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diego-dev-checkout-legacy--18e4b1d",
+      "catalogNumber": "CAT-05",
+      "wing": "madrugada-panico",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "18e4b1d23534d34a37479e5f4c4de1a6db77baa0",
+      "date": "2026-11-06T03:42:18-03:00",
+      "redacted": false
+    },
+    {
+      "id": "borrar-y-pegar--diego-dev-landing-navidad--9c582d7-revert-doble",
+      "catalogNumber": "CAT-06",
+      "wing": "borrar-y-pegar",
+      "severity": "alta",
+      "repo": "diego-dev/landing-navidad",
+      "sha": "9c582d78ffaded30f5ea69e531488fd7a26e3b10",
+      "date": "2026-12-14T15:05:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diego-dev-landing-navidad--64c2808",
+      "catalogNumber": "CAT-07",
+      "wing": "madrugada-panico",
+      "severity": "alta",
+      "repo": "diego-dev/landing-navidad",
+      "sha": "64c2808cb1070c338dd8612777c6814c52cd2381",
+      "date": "2026-12-19T02:18:40-03:00",
+      "redacted": false
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-propuesta-final-final-de",
+      "catalogNumber": "CAT-08",
+      "wing": "archivo-inmortal",
+      "severity": "media",
+      "repo": "diego-dev/landing-navidad",
+      "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+      "date": "2026-12-09T18:45:00-03:00",
+      "redacted": false
+    }
+  ]
+}
