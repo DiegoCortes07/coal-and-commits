@@ -1,7 +1,7 @@
 /* ==========================================================================
-   El Museo de los Horrores — Handcrafted Christmas Gifts Gallery Controller
-   6 Pixel-Art Wrapped Gifts Under the Tree · Cream Holiday Postcard Dialog
-   240x140 Pixel Dioramas · Audioguide + Autopilot Tour · 24h Clock · Zero-Trust
+   El Museo de los Horrores — Interactive Festive Pixel Museum Controller
+   Permanent warm holiday aesthetic with 6 wrapped gifts (no sweaters, no clock)
+   Interactive sky/tree/moon FX, confetti, animated dioramas, quick dilemma quiz
    Zero external dependencies · Classic IIFE (works over file:// and HTTP)
    ========================================================================== */
 (function (global) {
@@ -9,7 +9,7 @@
 
   var STORAGE_ABSOLVED = 'museo-absolved-v1';
   var STORAGE_OPENED = 'museo-opened-gifts-v1';
-  var STORAGE_SWEATER = 'museo-sweater-mode-v1';
+  var STORAGE_QUIZ = 'museo-quiz-v1';
 
   var SHORT_GIFT_LABELS = {
     'gran-commit-unico': '01 MONOLITO',
@@ -20,15 +20,72 @@
     'boveda-censurada': '06 BÓVEDA',
   };
 
+  var TREE_QUIPS = [
+    'El curador dice: cada commit absuelto hace brillar más la estrella del árbol.',
+    'Dicen que si tocas la estrella 3 veces, tus próximos PRs pasan CI al primer intento.',
+    'El Sprite patrulla tus repos en silencio, sin guardar ni una sola contraseña en disco.',
+    '¿Un commit llamado "update" en Nochebuena? El museo nunca olvida.',
+  ];
+
+  var MOON_QUIPS = [
+    'Pide un deseo: que nunca más despliegues a producción a las 03:42 AM.',
+    'Estrella fugaz detectada: ideal para recordar que Git tiene ramas y no hace falta "final_v2".',
+    'Bajo esta luna nacieron los mejores hotfixes… y las peores resacas de ingeniería.',
+  ];
+
+  var WING_DILEMMAS = {
+    'gran-commit-unico': {
+      question: 'Tienes 10 archivos modificados en 3 módulos distintos antes de cerrar el día. ¿Qué haces?',
+      options: [
+        { id: 'a', label: 'git add . && git commit -m "update"', correct: false, feedback: '¡Directo a la Sala I! Un monolito sin contexto hace imposible revisar o revertir.' },
+        { id: 'b', label: 'Separar por intención con git add -p y Conventional Commits', correct: true, feedback: '¡Exacto! Commits atómicos hacen que git blame y los code reviews sean una delicia.' },
+      ],
+    },
+    'fix-eterno': {
+      question: 'Tu arreglo en producción falló dos veces seguidas en CI. ¿Cuál es el siguiente paso?',
+      options: [
+        { id: 'a', label: 'Empujar "fix3 ahora si" esperando que esta vez pase', correct: false, feedback: 'Así nacen las rachas eternas de la Sala II. El historial se vuelve ruido.' },
+        { id: 'b', label: 'Reproducir local con un test RED→GREEN antes de hacer push', correct: true, feedback: '¡Bien! Un solo commit verificado vale por diez "otra vez".' },
+      ],
+    },
+    'archivo-inmortal': {
+      question: 'Necesitas guardar una versión anterior de hero.css por si hay que volver atrás.',
+      options: [
+        { id: 'a', label: 'Crear hero_old.css y hero_final_v2.css en el repo', correct: false, feedback: '¡Fantasma invocado! En 2 semanas nadie sabrá qué archivo importa la app.' },
+        { id: 'b', label: 'Usar una rama o tag en Git y dejar un único hero.css', correct: true, feedback: '¡Correcto! Git ya guarda cada versión sin duplicar archivos muertos.' },
+      ],
+    },
+    'madrugada-panico': {
+      question: 'Son las 03:42 AM y detectas un bug no crítico en un módulo sensible.',
+      options: [
+        { id: 'a', label: 'Hotfix directo a main sin pruebas ni revisión', correct: false, feedback: 'La fatiga de madrugada multiplica regresiones. ¡Hola, Sala IV!' },
+        { id: 'b', label: 'Mitigar con feature flag / rollback y corregir en horario despierto', correct: true, feedback: '¡Excelente criterio! Dormir salva más despliegues que el café de las 3 AM.' },
+      ],
+    },
+    'borrar-y-pegar': {
+      question: 'Un cambio recién integrado rompió una vista y no está clara la causa raíz.',
+      options: [
+        { id: 'a', label: 'Revertir, re-revertir y volver a pegar archivos a mano', correct: false, feedback: 'El péndulo de la Sala V confunde el historial y reintroduce bugs.' },
+        { id: 'b', label: 'Un revert limpio + git bisect en rama aparte antes de re-aplicar', correct: true, feedback: '¡Impecable! Una sola reversión ordenada y diagnóstico reproducible.' },
+      ],
+    },
+    'boveda-censurada': {
+      question: 'Acabas de subir una clave real en .env.production a un repositorio público.',
+      options: [
+        { id: 'a', label: 'Borrar la línea en otro commit y hacer git push', correct: false, feedback: 'La clave sigue viva en el historial de Git para siempre. Nunca basta con borrarla.' },
+        { id: 'b', label: 'Rotar la clave YA + purgar historial + moverla al gateway del Sprite', correct: true, feedback: '¡Perfecto! Rotación inmediata primero; y con Sprites Connectors nunca toca el repo.' },
+      ],
+    },
+  };
+
   var state = {
     report: null,
     serverLive: false,
     openedWings: {},
     absolvedMap: {},
-    sweaterMode: false,
-    selectedHour: null,
+    quizMap: {}, // { [wingId]: optionId }
     openExhibitId: null,
-    activeStep: 'audio', // 'audio' | 'evidence' | 'lesson'
+    activeStep: 'audio',
     searchQuery: '',
     searchSeverity: 'all',
     searchStatus: 'all',
@@ -37,9 +94,12 @@
     tourOrder: [],
     tourIndex: 0,
     audioState: null,
+    quipIdx: 0,
   };
 
   var toastTimer = null;
+  var bubbleTimer = null;
+  var lastSparkleTs = 0;
 
   // ---------------------------------------------------------------------------
   // Strict XSS & URL Safety Helpers
@@ -75,7 +135,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Safe Persistence & Clipboard
+  // Persistence, Toasts & Curator Speech Bubble
   // ---------------------------------------------------------------------------
 
   function readStorage(key, fallback) {
@@ -99,9 +159,16 @@
     el.textContent = msg;
     el.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      el.hidden = true;
-    }, 2600);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  function showCuratorBubble(text) {
+    var el = document.getElementById('curator-bubble');
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { el.hidden = true; }, 4200);
   }
 
   function copyText(text, okMsg) {
@@ -136,12 +203,6 @@
   // Data Helpers
   // ---------------------------------------------------------------------------
 
-  function extractHour(iso) {
-    if (typeof iso !== 'string') return null;
-    var m = iso.match(/T(\d{2}):/);
-    return m ? Number(m[1]) : null;
-  }
-
   function isExhibitAbsolved(exhibit) {
     var list = (exhibit && exhibit.lesson && exhibit.lesson.checklist) || [];
     if (!list.length) return false;
@@ -156,13 +217,7 @@
 
   function getExhibitsForWing(wingId) {
     var list = (state.report && state.report.exhibits) || [];
-    return list.filter(function (ex) {
-      if (ex.wing !== wingId) return false;
-      if (state.selectedHour !== null) {
-        return extractHour(ex.evidence && ex.evidence.date) === state.selectedHour;
-      }
-      return true;
-    });
+    return list.filter(function (ex) { return ex.wing === wingId; });
   }
 
   function getExhibitById(id) {
@@ -176,7 +231,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Render Main Christmas Scene & 6 Pixel Wrapped Gifts
+  // Render Christmas World & 6 Animated Wrapped Gifts
   // ---------------------------------------------------------------------------
 
   function renderWorld() {
@@ -191,15 +246,7 @@
     var srcEl = document.getElementById('source-label');
     if (srcEl) srcEl.textContent = sourceNames[r.source] || String(r.source || '').toUpperCase();
 
-    var introEl = document.getElementById('intro-line');
-    if (introEl) {
-      introEl.textContent = state.sweaterMode
-        ? 'Edición Suéter Feo: abre un suéter tejido y absuelve tus peores commits.'
-        : 'Desenvuelve tus commits más vergonzosos de GitHub bajo el árbol.';
-    }
-
     updateCounters();
-    renderFilterBanner();
     renderGifts();
   }
 
@@ -212,29 +259,42 @@
     var absCount = countAbsolvedExhibits();
 
     var oEl = document.getElementById('opened-counter');
-    if (oEl) {
-      oEl.textContent =
-        openedCount + '/' + wings.length + (state.sweaterMode ? ' SUÉTERES ABIERTOS' : ' REGALOS ABIERTOS');
-    }
+    if (oEl) oEl.textContent = openedCount + '/' + wings.length + ' REGALOS ABIERTOS';
     var aEl = document.getElementById('absolved-counter');
     if (aEl) aEl.textContent = absCount + '/' + totalEx + ' ABSUELTAS';
+
+    if (global.MuseoScene && typeof global.MuseoScene.setAbsolvedRatio === 'function') {
+      global.MuseoScene.setAbsolvedRatio(totalEx > 0 ? absCount / totalEx : 0);
+    }
   }
 
-  function renderFilterBanner() {
-    var el = document.getElementById('active-filter-banner');
-    if (!el) return;
-    if (state.selectedHour === null) {
-      el.hidden = true;
-      el.innerHTML = '';
+  function showGiftPeek(wingId) {
+    var peek = document.getElementById('gift-peek');
+    if (!peek) return;
+    var wing = getWingMeta(wingId);
+    var list = getExhibitsForWing(wingId);
+    if (!list.length) {
+      peek.hidden = true;
       return;
     }
-    el.hidden = false;
-    el.innerHTML =
-      '<span>FILTRO HORARIO: ' +
-      escapeHtml(String(state.selectedHour).padStart(2, '0') + ':00') +
-      '</span><button type="button" id="banner-clear-hour">VER TODOS</button>';
-    var btn = document.getElementById('banner-clear-hour');
-    if (btn) btn.addEventListener('click', function () { setHourFilter(null); });
+    var ex = list[0];
+    peek.innerHTML =
+      '<span>SALA ' +
+      escapeHtml(wing.roman) +
+      ' · ' +
+      escapeHtml(wing.title.toUpperCase()) +
+      '</span>' +
+      '<small>' +
+      escapeHtml(ex.title) +
+      ' · ' +
+      escapeHtml(ex.evidence.repo + '@' + ex.evidence.shortSha) +
+      '</small>';
+    peek.hidden = false;
+  }
+
+  function hideGiftPeek() {
+    var peek = document.getElementById('gift-peek');
+    if (peek) peek.hidden = true;
   }
 
   function renderGifts() {
@@ -251,7 +311,7 @@
         var isOpened = Boolean(state.openedWings[wing.id]);
         var allAbsolved = count > 0 && list.every(isExhibitAbsolved);
         var isSpot = tourWingId === wing.id;
-        var isDim = (tourWingId && !isSpot) || (state.selectedHour !== null && count === 0);
+        var isDim = Boolean(tourWingId && !isSpot);
 
         var cls = ['gift'];
         if (isOpened) cls.push('opened');
@@ -265,21 +325,20 @@
         return (
           '<button type="button" class="' +
           cls.join(' ') +
+          '" style="--i:' +
+          idx +
           '" data-wing="' +
           escapeHtml(wing.id) +
           '" data-idx="' +
           idx +
-          '" aria-label="Abrir regalo: ' +
+          '" aria-label="Abrir regalo ' +
+          (idx + 1) +
+          ': ' +
           escapeHtml(wing.title) +
-          ' (' +
-          count +
-          ' pieza' +
-          (count === 1 ? '' : 's') +
-          ')">' +
-          '<svg class="box" aria-hidden="true"><use href="' +
+          '">' +
+          '<svg aria-hidden="true"><use href="' +
           boxSymbol +
           '"/></svg>' +
-          '<svg class="knit" aria-hidden="true"><use href="#jumper"/></svg>' +
           '<span class="gift-tag">' +
           escapeHtml(shortTag) +
           '</span>' +
@@ -293,15 +352,33 @@
 
     container.querySelectorAll('.gift').forEach(function (btn) {
       var wingId = btn.getAttribute('data-wing');
-      btn.addEventListener('mouseenter', function () { updateHintForWing(wingId); });
-      btn.addEventListener('focus', function () { updateHintForWing(wingId); });
-      btn.addEventListener('mouseleave', resetHint);
-      btn.addEventListener('click', function () {
+      btn.addEventListener('mouseenter', function () {
+        updateHintForWing(wingId);
+        showGiftPeek(wingId);
+      });
+      btn.addEventListener('focus', function () {
+        updateHintForWing(wingId);
+        showGiftPeek(wingId);
+      });
+      btn.addEventListener('mouseleave', function () {
+        resetHint();
+        hideGiftPeek();
+      });
+      btn.addEventListener('blur', hideGiftPeek);
+      btn.addEventListener('click', function (ev) {
         var list = getExhibitsForWing(wingId);
         if (!list.length) {
-          showToast('Sin piezas en este regalo para la hora seleccionada.');
+          showToast('Este regalo aún no tiene piezas catalogadas.');
           return;
         }
+        var rect = btn.getBoundingClientRect();
+        var cx = ev.clientX || rect.left + rect.width / 2;
+        var cy = ev.clientY || rect.top + rect.height / 2;
+        if (global.MuseoScene) global.MuseoScene.triggerConfettiAt(cx, cy);
+        if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
+          global.MuseoAudio.playChime();
+        }
+        hideGiftPeek();
         openExhibitDialog(list[0].id, 'audio');
       });
     });
@@ -313,7 +390,7 @@
     var wing = getWingMeta(wingId);
     var list = getExhibitsForWing(wingId);
     if (!list.length) {
-      el.textContent = wing.title.toUpperCase() + ' — SIN HALLAZGOS EN ESTA HORA';
+      el.textContent = wing.title.toUpperCase() + ' — SIN HALLAZGOS';
       return;
     }
     var ex = list[0];
@@ -337,9 +414,7 @@
       el.textContent = 'VISITA GUIADA · ' + cur.catalogNumber + ' — ' + cur.title.toUpperCase();
       return;
     }
-    el.textContent = state.sweaterMode
-      ? 'ELIGE UN SUÉTER PARA ABRIR SU VITRINA'
-      : 'ELIGE UN REGALO PARA ABRIR SU VITRINA';
+    el.textContent = 'ELIGE UN REGALO (1–6) O TOCA LA ESTRELLA Y LA LUNA';
   }
 
   // ---------------------------------------------------------------------------
@@ -349,26 +424,28 @@
   function closeDialogById(id) {
     var dlg = document.getElementById(id);
     if (dlg && dlg.open) dlg.close();
-    if (id === 'exhibit-dialog') state.openExhibitId = null;
+    if (id === 'exhibit-dialog') {
+      state.openExhibitId = null;
+      if (global.MuseoScene && typeof global.MuseoScene.stopDioramaLoop === 'function') {
+        global.MuseoScene.stopDioramaLoop();
+      }
+    }
   }
 
   function closeAllDialogs() {
-    ['exhibit-dialog', 'search-dialog', 'clock-dialog', 'provenance-dialog'].forEach(closeDialogById);
+    ['exhibit-dialog', 'search-dialog', 'provenance-dialog'].forEach(closeDialogById);
   }
 
   function openDialogById(id) {
     closeAllDialogs();
     var dlg = document.getElementById(id);
     if (!dlg) return;
-    if (typeof dlg.showModal === 'function') {
-      dlg.showModal();
-    } else {
-      dlg.setAttribute('open', '');
-    }
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
   }
 
   // ---------------------------------------------------------------------------
-  // Dialog 1: Unwrapped Gift Storybook (Cream Postcard + 3-Step Pixel Stage)
+  // Dialog 1: Unwrapped Gift Storybook (Postcard + Animated Diorama + Dilemma)
   // ---------------------------------------------------------------------------
 
   function openExhibitDialog(exhibitId, step) {
@@ -398,7 +475,6 @@
     var srcTag = document.getElementById('dialog-source-tag');
     if (srcTag) srcTag.textContent = ex.evidence.repo + '@' + ex.evidence.shortSha;
 
-    // Wing multi-piece tabs (if wing has > 1 exhibit)
     var pieceTabs = '';
     if (wingExhibits.length > 1) {
       pieceTabs =
@@ -425,8 +501,14 @@
     var ag = ex.audioguide || {};
     var durStr = global.MuseoAudio ? global.MuseoAudio.formatTime(ag.estimatedSeconds || 20) : '00:20';
     var audioLabel = ag.file ? 'DEEPGRAM AURA-2' : 'VOZ NAVEGADOR';
-    var voices = global.MuseoAudio && typeof global.MuseoAudio.getVoices === 'function' ? global.MuseoAudio.getVoices() : [];
-    var currentVoicePref = (state.audioState && state.audioState.selectedVoice) || (global.MuseoAudio && global.MuseoAudio.getState().selectedVoice) || 'auto';
+    var voices =
+      global.MuseoAudio && typeof global.MuseoAudio.getVoices === 'function'
+        ? global.MuseoAudio.getVoices()
+        : [];
+    var currentVoicePref =
+      (state.audioState && state.audioState.selectedVoice) ||
+      (global.MuseoAudio && global.MuseoAudio.getState().selectedVoice) ||
+      'auto';
     var voiceOptionsHtml =
       '<option value="auto"' +
       (currentVoicePref === 'auto' ? ' selected' : '') +
@@ -436,14 +518,13 @@
       '>Solo subtítulos (sin voz robótica)</option>' +
       voices
         .map(function (v) {
-          var badge = v.natural ? '★ ' : '';
           return (
             '<option value="' +
             escapeHtml(v.id) +
             '"' +
             (currentVoicePref === v.id ? ' selected' : '') +
             '>' +
-            escapeHtml(badge + v.name + ' (' + v.lang + ')') +
+            escapeHtml((v.natural ? '★ ' : '') + v.name + ' (' + v.lang + ')') +
             '</option>'
           );
         })
@@ -477,7 +558,11 @@
     }
 
     var lesson = ex.lesson || {};
+    var checklist = lesson.checklist || [];
     var savedChecks = state.absolvedMap[ex.id] || {};
+    var doneCount = checklist.filter(function (c) { return Boolean(savedChecks[c.id]); }).length;
+    var pctDone = checklist.length ? Math.round((doneCount / checklist.length) * 100) : 0;
+
     var cmdsHtml = (lesson.commands || [])
       .map(function (cmd, i) {
         return (
@@ -490,7 +575,7 @@
       })
       .join('');
 
-    var checksHtml = (lesson.checklist || [])
+    var checksHtml = checklist
       .map(function (item) {
         var done = Boolean(savedChecks[item.id]);
         return (
@@ -506,6 +591,44 @@
         );
       })
       .join('');
+
+    // Interactive mini-dilemma ("¿Qué harías tú?")
+    var dilemma = WING_DILEMMAS[ex.wing];
+    var pickedOpt = state.quizMap[ex.wing] || null;
+    var dilemmaHtml = '';
+    if (dilemma) {
+      var pickedObj = dilemma.options.find(function (o) { return o.id === pickedOpt; });
+      dilemmaHtml =
+        '<div class="quiz-box">' +
+        '<div class="quiz-title">✦ Reto rápido del curador · ¿Qué harías tú?</div>' +
+        '<p class="dialog-copy">' +
+        escapeHtml(dilemma.question) +
+        '</p>' +
+        '<div class="quiz-options">' +
+        dilemma.options
+          .map(function (opt) {
+            var cls = 'quiz-opt';
+            if (pickedOpt === opt.id) cls += opt.correct ? ' is-correct' : ' is-wrong';
+            return (
+              '<button type="button" class="' +
+              cls +
+              '" data-quiz-opt="' +
+              escapeHtml(opt.id) +
+              '">' +
+              escapeHtml(opt.label) +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        (pickedObj
+          ? '<p class="quiz-feedback">' +
+            (pickedObj.correct ? '✓ ' : '✗ ') +
+            escapeHtml(pickedObj.feedback) +
+            '</p>'
+          : '') +
+        '</div>';
+    }
 
     var shareSnippet = buildShareSnippet(ex);
     var postcardSvg = buildPostcardSvg(ex);
@@ -553,7 +676,7 @@
           ? '<span class="stamp-badge is-critica">CENSURADO EN ORIGEN · 0 SECRETOS EXPUESTOS</span>'
           : '') +
       '</section>' +
-      // RIGHT COLUMN: Tactile 3-Step Exhibit Stage
+      // RIGHT COLUMN: 3-Step Animated Diorama & Interactive Stage
       '<section class="arcade-panel" aria-label="Inspección del regalo">' +
       '<nav class="timeline" aria-label="Pasos de inspección">' +
       '<button type="button" data-step="audio" aria-pressed="' +
@@ -566,11 +689,14 @@
       (state.activeStep === 'lesson' ? 'true' : 'false') +
       '">03 <span>Lección</span></button>' +
       '</nav>' +
-      // Step 1: Pixel Diorama + Audioguide
+      // Step 1: Live Animated Pixel Diorama + Audioguide
       '<div class="step-panel" data-panel="audio"' +
       (state.activeStep !== 'audio' ? ' hidden' : '') +
       '>' +
-      '<div class="diorama-frame"><canvas id="exhibit-canvas" width="240" height="140" aria-hidden="true"></canvas></div>' +
+      '<div class="diorama-frame" id="diorama-frame" title="Haz clic para agitar el diorama">' +
+      '<canvas id="exhibit-canvas" width="240" height="140" aria-hidden="true"></canvas>' +
+      '<span class="diorama-shake-hint">CLIC PARA AGITAR</span>' +
+      '</div>' +
       '<div class="audio-box">' +
       '<div class="audio-row">' +
       '<button type="button" id="stage-audio-play" class="audio-play">▶ ESCUCHAR AUDIOGUÍA</button>' +
@@ -588,7 +714,7 @@
           '<select id="stage-audio-voice" class="voice-select">' +
           voiceOptionsHtml +
           '</select></div>' +
-          '<p class="voice-hint">En modo offline escuchas la voz local del navegador (en Edge/Chrome busca voces ★ Natural/Google, o elige «Solo subtítulos»). En Fly.io Sprite usa Deepgram Aura-2 en MP3.</p>'
+          '<p class="voice-hint">Modo offline: elige una voz ★ Natural/Google o «Solo subtítulos». En Fly.io Sprite usa Deepgram Aura-2 en MP3.</p>'
         : '') +
       '<p id="stage-audio-script" class="audio-script">' +
       escapeHtml(ag.script || '') +
@@ -615,10 +741,11 @@
       '</pre>' +
       relatedHtml +
       '</div>' +
-      // Step 3: Engineering Lesson + Absolution + @flydotio Postcard
+      // Step 3: Interactive Dilemma + Lesson + Absolution + @flydotio Postcard
       '<div class="step-panel" data-panel="lesson"' +
       (state.activeStep !== 'lesson' ? ' hidden' : '') +
       '>' +
+      dilemmaHtml +
       '<h3 class="lesson-h3">' +
       escapeHtml(lesson.title || 'Lección de ingeniería') +
       '</h3>' +
@@ -633,6 +760,13 @@
           '</div>'
         : '') +
       cmdsHtml +
+      '<div class="abs-meter-row"><span>PROGRESO DE ABSOLUCIÓN</span><div class="abs-meter-bar"><div class="abs-meter-fill" style="width:' +
+      pctDone +
+      '%"></div></div><span>' +
+      doneCount +
+      '/' +
+      checklist.length +
+      '</span></div>' +
       '<div class="check-list">' +
       checksHtml +
       '</div>' +
@@ -647,14 +781,12 @@
       '<button type="button" id="btn-download-svg" class="flat-btn">DESCARGAR PLACA .SVG</button>' +
       '</div></div></details>' +
       '</div>' +
-      // Footer Walk Controls
       '<div class="story-controls">' +
       '<button type="button" id="dialog-prev">← Pieza anterior</button>' +
       '<button type="button" id="dialog-next">Siguiente pieza →</button>' +
       '</div>' +
       '</section>';
 
-    // Paint the bespoke 240x140 pixel-art diorama right onto #exhibit-canvas
     var dioCanvas = document.getElementById('exhibit-canvas');
     if (dioCanvas && global.MuseoScene && typeof global.MuseoScene.paintExhibitDiorama === 'function') {
       global.MuseoScene.paintExhibitDiorama(dioCanvas, ex.wing, ex);
@@ -684,6 +816,33 @@
       });
     });
 
+    // Click diorama to shake it interactively!
+    var dioFrame = document.getElementById('diorama-frame');
+    if (dioFrame) {
+      dioFrame.addEventListener('click', function () {
+        if (global.MuseoScene) global.MuseoScene.shakeDiorama();
+        if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
+          global.MuseoAudio.playChime();
+        }
+      });
+    }
+
+    // Quick dilemma quiz interaction
+    document.querySelectorAll('[data-quiz-opt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var optId = btn.getAttribute('data-quiz-opt');
+        state.quizMap[ex.wing] = optId;
+        writeStorage(STORAGE_QUIZ, state.quizMap);
+        var dilemma = WING_DILEMMAS[ex.wing];
+        var chosen = dilemma && dilemma.options.find(function (o) { return o.id === optId; });
+        if (chosen && chosen.correct) {
+          if (global.MuseoAudio) global.MuseoAudio.playChime();
+          showToast('✓ ¡Respuesta de ingeniería impecable!');
+        }
+        renderExhibitDialog(ex);
+      });
+    });
+
     var copySha = document.getElementById('btn-copy-sha');
     if (copySha) copySha.addEventListener('click', function () { copyText(ex.evidence.sha, 'SHA completo copiado'); });
 
@@ -702,7 +861,9 @@
         state.absolvedMap[ex.id][cid] = Boolean(box.checked);
         writeStorage(STORAGE_ABSOLVED, state.absolvedMap);
         if (isExhibitAbsolved(ex)) {
-          showToast('✓ Pieza ' + ex.catalogNumber + ' absuelta bajo el árbol');
+          if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
+          if (global.MuseoAudio) global.MuseoAudio.playChime();
+          showToast('✓ Pieza ' + ex.catalogNumber + ' absuelta — la estrella brilla más');
         }
         renderExhibitDialog(ex);
         updateCounters();
@@ -768,7 +929,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Audioguide Sync & Autopilot Night Tour (S3, S9.1)
+  // Audioguide Sync & Autopilot Night Tour
   // ---------------------------------------------------------------------------
 
   function syncAudioUI() {
@@ -869,6 +1030,7 @@
           if (state.tourIndex + 1 < state.tourOrder.length) playTourStep(state.tourIndex + 1);
           else {
             stopTour();
+            if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
             showToast('Visita guiada finalizada');
           }
         },
@@ -910,7 +1072,6 @@
       var params = new URLSearchParams();
       if (q) params.set('q', q);
       if (sev) params.set('severity', sev);
-      if (state.selectedHour !== null) params.set('hour', String(state.selectedHour));
       fetch('/api/search?' + params.toString())
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (data) {
@@ -928,11 +1089,7 @@
     var list = (state.report && state.report.exhibits) || [];
     var items =
       global.MuseoSearch && typeof global.MuseoSearch.search === 'function'
-        ? (global.MuseoSearch.search(list, {
-            q: q,
-            severity: sev,
-            hour: state.selectedHour !== null ? state.selectedHour : undefined,
-          }).results || []).map(function (r) { return r.exhibit; })
+        ? (global.MuseoSearch.search(list, { q: q, severity: sev }).results || []).map(function (r) { return r.exhibit; })
         : list;
     renderSearchResults(items);
   }
@@ -986,115 +1143,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Dialog 3: 24h Circadian Clock (S9.3)
-  // ---------------------------------------------------------------------------
-
-  function setHourFilter(hour) {
-    state.selectedHour = hour;
-    renderFilterBanner();
-    renderGifts();
-    renderClock();
-    if (hour !== null) showToast('Filtrando regalos por hora ' + String(hour).padStart(2, '0') + ':00');
-  }
-
-  function renderClock() {
-    var mount = document.getElementById('seismograph-mount');
-    if (!mount || !state.report) return;
-    var stats = state.report.stats || {};
-    var hours =
-      Array.isArray(stats.hourlyAllCommits) && stats.hourlyAllCommits.length === 24
-        ? stats.hourlyAllCommits
-        : stats.byHour || Array.from({ length: 24 }, function () { return 0; });
-    var maxV = Math.max(1, Math.max.apply(null, hours));
-    var cx = 170;
-    var cy = 170;
-    var innerR = 48;
-    var maxBar = 74;
-    var lblR = 142;
-
-    var parts = [
-      '<svg viewBox="0 0 340 340" role="img" aria-label="Reloj circadiano 24 horas">',
-      '<circle cx="170" cy="170" r="136" fill="#091328" stroke="#476088" stroke-width="2"/>',
-      '<circle cx="170" cy="170" r="48" fill="#122242" stroke="#ffda82" stroke-width="1.5"/>',
-    ];
-
-    var a1 = ((1 / 24) * 360 - 90) * (Math.PI / 180);
-    var a2 = ((5.7 / 24) * 360 - 90) * (Math.PI / 180);
-    parts.push(
-      '<path d="M170 170 L' +
-        (cx + Math.cos(a1) * 134).toFixed(1) +
-        ' ' +
-        (cy + Math.sin(a1) * 134).toFixed(1) +
-        ' A134 134 0 0 1 ' +
-        (cx + Math.cos(a2) * 134).toFixed(1) +
-        ' ' +
-        (cy + Math.sin(a2) * 134).toFixed(1) +
-        ' Z" fill="#c93b4730" stroke="#ff7c7655"/>',
-    );
-
-    for (var h = 0; h < 24; h += 1) {
-      var ang = ((h / 24) * 360 - 90) * (Math.PI / 180);
-      var cnt = hours[h] || 0;
-      var len = cnt > 0 ? 14 + (cnt / maxV) * (maxBar - 14) : 6;
-      var night = h >= 1 && h <= 5;
-      var sel = state.selectedHour === h;
-      var stroke = sel ? '#96edd4' : night ? (cnt > 0 ? '#ff6961' : '#7b3944') : cnt > 0 ? '#ffda82' : '#354d75';
-      parts.push(
-        '<g class="seismo-hour-hit" data-hour="' +
-          h +
-          '" role="button" tabindex="0">' +
-          '<line x1="' +
-          (cx + Math.cos(ang) * (innerR + 4)).toFixed(1) +
-          '" y1="' +
-          (cy + Math.sin(ang) * (innerR + 4)).toFixed(1) +
-          '" x2="' +
-          (cx + Math.cos(ang) * (innerR + 4 + len)).toFixed(1) +
-          '" y2="' +
-          (cy + Math.sin(ang) * (innerR + 4 + len)).toFixed(1) +
-          '" stroke="' +
-          stroke +
-          '" stroke-width="' +
-          (cnt > 0 ? '7' : '3') +
-          '"/>' +
-          (h % 2 === 0 || sel
-            ? '<text x="' +
-              (cx + Math.cos(ang) * lblR).toFixed(1) +
-              '" y="' +
-              (cy + Math.sin(ang) * lblR + 3.5).toFixed(1) +
-              '" text-anchor="middle" fill="' +
-              (sel ? '#96edd4' : night ? '#ff9e90' : '#bdd0ec') +
-              '" font-family="Consolas, monospace" font-size="10" font-weight="bold">' +
-              String(h).padStart(2, '0') +
-              '</text>'
-            : '') +
-          '</g>',
-      );
-    }
-
-    parts.push(
-      '<text x="170" y="168" text-anchor="middle" fill="#fff0d4" font-family="Consolas, monospace" font-size="14" font-weight="bold">' +
-        (state.selectedHour !== null ? String(state.selectedHour).padStart(2, '0') + ':00' : '24H') +
-        '</text>',
-      '<text x="170" y="184" text-anchor="middle" fill="#bdd0ec" font-family="Consolas, monospace" font-size="9">' +
-        escapeXml((stats.totalCommitsAudited || 0) + ' COMMITS') +
-        '</text></svg>',
-    );
-
-    mount.innerHTML = parts.join('');
-    mount.querySelectorAll('[data-hour]').forEach(function (node) {
-      node.addEventListener('click', function () {
-        var h = Number(node.getAttribute('data-hour'));
-        setHourFilter(state.selectedHour === h ? null : h);
-        closeDialogById('clock-dialog');
-      });
-    });
-
-    var clr = document.getElementById('btn-clear-hour');
-    if (clr) clr.hidden = state.selectedHour === null;
-  }
-
-  // ---------------------------------------------------------------------------
-  // Dialog 4: Zero-Trust Sprite Provenance & Nightly Rounds (S6, S9.5)
+  // Dialog 3: Zero-Trust Sprite Provenance & Nightly Rounds
   // ---------------------------------------------------------------------------
 
   function openProvenanceDialog() {
@@ -1161,7 +1210,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Postcard & Remediation Export (S9.4, S9.6)
+  // Shareable Postcard & Markdown Export
   // ---------------------------------------------------------------------------
 
   function buildShareSnippet(ex) {
@@ -1193,29 +1242,29 @@
     var lesson = ((ex.lesson && ex.lesson.title) || '').slice(0, 72);
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Placa compartible">' +
-      '<rect width="960" height="500" fill="#0d1a34"/>' +
-      '<rect x="24" y="24" width="912" height="452" fill="#fff4d2" stroke="#536c94" stroke-width="4"/>' +
+      '<rect width="960" height="500" fill="#1a102b"/>' +
+      '<rect x="24" y="24" width="912" height="452" fill="#fff4d2" stroke="#8a6494" stroke-width="4"/>' +
       '<rect x="24" y="24" width="912" height="14" fill="' +
-      (isVault ? '#c93b47' : '#b04c42') +
+      (isVault ? '#c93b47' : '#ac1641') +
       '"/>' +
-      '<text x="64" y="96" fill="#8f3d31" font-family="Consolas, monospace" font-size="18" font-weight="bold">EL MUSEO DE LOS HORRORES · ' +
+      '<text x="64" y="96" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">EL MUSEO DE LOS HORRORES · ' +
       escapeXml(ex.catalogNumber + ' · SALA ' + wing.roman) +
       '</text>' +
-      '<text x="64" y="142" fill="#385879" font-family="Consolas, monospace" font-size="20" font-weight="bold">' +
+      '<text x="64" y="142" fill="#4f3566" font-family="Consolas, monospace" font-size="20" font-weight="bold">' +
       escapeXml(wing.title) +
       '</text>' +
-      '<text x="64" y="220" fill="#1e2738" font-family="Georgia, serif" font-size="38" font-weight="bold">' +
+      '<text x="64" y="220" fill="#22172e" font-family="Georgia, serif" font-size="38" font-weight="bold">' +
       escapeXml(title) +
       '</text>' +
-      '<rect x="64" y="264" width="832" height="92" fill="#10203d"/>' +
-      '<text x="88" y="302" fill="#ffda82" font-family="Consolas, monospace" font-size="18" font-weight="bold">EVIDENCIA: ' +
+      '<rect x="64" y="264" width="832" height="92" fill="#1f1233"/>' +
+      '<text x="88" y="302" fill="#ffda7a" font-family="Consolas, monospace" font-size="18" font-weight="bold">EVIDENCIA: ' +
       escapeXml(ex.evidence.repo + '@' + ex.evidence.shortSha) +
       '</text>' +
-      '<text x="88" y="336" fill="#eff6ff" font-family="Consolas, monospace" font-size="16">Lección: ' +
+      '<text x="88" y="336" fill="#fff6ee" font-family="Consolas, monospace" font-size="16">Lección: ' +
       escapeXml(lesson) +
       '</text>' +
-      '<text x="64" y="432" fill="#52627a" font-family="Consolas, monospace" font-size="16">Fly.io Sprite · Cero tokens en disco · Censurado en origen</text>' +
-      '<text x="896" y="432" text-anchor="end" fill="#8f3d31" font-family="Consolas, monospace" font-size="18" font-weight="bold">@flydotio · #FlyHackmas</text>' +
+      '<text x="64" y="432" fill="#5e4b6e" font-family="Consolas, monospace" font-size="16">Fly.io Sprite · Cero tokens en disco · Censurado en origen</text>' +
+      '<text x="896" y="432" text-anchor="end" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">@flydotio · #FlyHackmas</text>' +
       '</svg>'
     );
   }
@@ -1270,21 +1319,65 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Sweater Mode & Global Wiring
+  // Random Surprise Gift & Interactive World Events
   // ---------------------------------------------------------------------------
 
-  function applySweaterMode(enabled) {
-    state.sweaterMode = Boolean(enabled);
-    document.body.classList.toggle('sweater-on', state.sweaterMode);
-    var btn = document.getElementById('btn-sweater-toggle');
-    if (btn) btn.setAttribute('aria-pressed', state.sweaterMode ? 'true' : 'false');
-    if (global.MuseoScene) global.MuseoScene.setSweaterMode(state.sweaterMode);
-    writeStorage(STORAGE_SWEATER, state.sweaterMode);
-    renderWorld();
-    resetHint();
+  function openSurpriseGift() {
+    var r = state.report;
+    if (!r || !r.exhibits || !r.exhibits.length) return;
+    var wings = (r.wings || []).filter(function (w) { return getExhibitsForWing(w.id).length > 0; });
+    var unopened = wings.filter(function (w) { return !state.openedWings[w.id]; });
+    var pool = unopened.length ? unopened : wings;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
+    var btn = document.querySelector('.gift[data-wing="' + pick.id + '"]');
+    if (btn && global.MuseoScene) {
+      var rect = btn.getBoundingClientRect();
+      global.MuseoScene.triggerConfettiAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+    if (global.MuseoAudio) global.MuseoAudio.playChime();
+    var ex = getExhibitsForWing(pick.id)[0];
+    if (ex) openExhibitDialog(ex.id, 'audio');
   }
 
   function bindGlobalEvents() {
+    // Interactive scenic hotspots: Tree Star & Moon!
+    var treeSpot = document.getElementById('hotspot-tree');
+    if (treeSpot) {
+      treeSpot.addEventListener('click', function () {
+        if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
+        if (global.MuseoAudio) global.MuseoAudio.playChime();
+        showCuratorBubble(TREE_QUIPS[state.quipIdx % TREE_QUIPS.length]);
+        state.quipIdx += 1;
+      });
+    }
+
+    var moonSpot = document.getElementById('hotspot-moon');
+    if (moonSpot) {
+      moonSpot.addEventListener('click', function () {
+        if (global.MuseoScene) global.MuseoScene.triggerShootingStar();
+        if (global.MuseoAudio) global.MuseoAudio.playChime();
+        showCuratorBubble(MOON_QUIPS[state.quipIdx % MOON_QUIPS.length]);
+        state.quipIdx += 1;
+      });
+    }
+
+    // Soft pointer snow-sparkles & click sparkles on the open winter background
+    var world = document.getElementById('world');
+    if (world) {
+      world.addEventListener('pointermove', function (ev) {
+        var now = Date.now();
+        if (now - lastSparkleTs < 55) return;
+        lastSparkleTs = now;
+        if (global.MuseoScene) global.MuseoScene.spawnPointerSparkle(ev.clientX, ev.clientY);
+      });
+      world.addEventListener('click', function (ev) {
+        if (ev.target === world && global.MuseoScene) {
+          global.MuseoScene.triggerConfettiAt(ev.clientX, ev.clientY);
+        }
+      });
+    }
+
     var tourBtn = document.getElementById('btn-tour-toggle');
     if (tourBtn) {
       tourBtn.addEventListener('click', function () {
@@ -1292,24 +1385,14 @@
         else startTour();
       });
     }
+    var randBtn = document.getElementById('btn-random-gift');
+    if (randBtn) randBtn.addEventListener('click', openSurpriseGift);
     var sBtn = document.getElementById('btn-open-search');
     if (sBtn) sBtn.addEventListener('click', openSearchDialog);
-    var cBtn = document.getElementById('btn-open-clock');
-    if (cBtn) cBtn.addEventListener('click', function () { renderClock(); openDialogById('clock-dialog'); });
     var pBtn = document.getElementById('btn-open-provenance');
     if (pBtn) pBtn.addEventListener('click', openProvenanceDialog);
     var eBtn = document.getElementById('btn-export-plan');
     if (eBtn) eBtn.addEventListener('click', exportRemediationMarkdown);
-    var swBtn = document.getElementById('btn-sweater-toggle');
-    if (swBtn) {
-      swBtn.addEventListener('click', function () {
-        applySweaterMode(!state.sweaterMode);
-        showToast(state.sweaterMode ? 'Modo Suéter Feo activado' : 'Modo Regalos bajo el árbol restaurado');
-      });
-    }
-
-    var clrH = document.getElementById('btn-clear-hour');
-    if (clrH) clrH.addEventListener('click', function () { setHourFilter(null); });
 
     document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1317,14 +1400,18 @@
       });
     });
 
-    // Backdrop click on native <dialog>
     document.querySelectorAll('dialog').forEach(function (dlg) {
       dlg.addEventListener('click', function (ev) {
-        if (ev.target === dlg) dlg.close();
+        if (ev.target === dlg) closeDialogById(dlg.id);
+      });
+      dlg.addEventListener('close', function () {
+        if (dlg.id === 'exhibit-dialog') {
+          state.openExhibitId = null;
+          if (global.MuseoScene) global.MuseoScene.stopDioramaLoop();
+        }
       });
     });
 
-    // Tour buttons
     var tPrev = document.getElementById('tour-prev');
     if (tPrev) tPrev.addEventListener('click', function () { playTourStep(state.tourIndex - 1); });
     var tNext = document.getElementById('tour-next');
@@ -1346,7 +1433,6 @@
       });
     }
 
-    // Search filters
     var sInp = document.getElementById('search-input');
     if (sInp) {
       sInp.addEventListener('input', function () {
@@ -1369,15 +1455,31 @@
       });
     });
 
+    // Keyboard shortcuts: / search, 1..6 unwrap gifts, arrows inside dialog
     document.addEventListener('keydown', function (ev) {
       var tag = (ev.target && ev.target.tagName) || '';
-      var typing = tag === 'INPUT' || tag === 'TEXTAREA';
-      if (ev.key === '/' && !typing) {
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (typing) return;
+
+      if (ev.key === '/') {
         ev.preventDefault();
         openSearchDialog();
-      } else if (state.openExhibitId && !typing) {
+        return;
+      }
+      if (state.openExhibitId) {
         if (ev.key === 'ArrowLeft') stepDialogExhibit(-1);
         else if (ev.key === 'ArrowRight') stepDialogExhibit(1);
+        return;
+      }
+      if (/^[1-6]$/.test(ev.key) && state.report && state.report.wings) {
+        var wing = state.report.wings[Number(ev.key) - 1];
+        if (wing) {
+          var list = getExhibitsForWing(wing.id);
+          if (list.length) {
+            if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
+            openExhibitDialog(list[0].id, 'audio');
+          }
+        }
       }
     });
   }
@@ -1395,12 +1497,13 @@
   function boot() {
     state.absolvedMap = readStorage(STORAGE_ABSOLVED, {});
     state.openedWings = readStorage(STORAGE_OPENED, {});
-    state.sweaterMode = Boolean(readStorage(STORAGE_SWEATER, false));
+    state.quizMap = readStorage(STORAGE_QUIZ, {});
 
     var canvasEl = document.getElementById('hall-canvas');
+    var fxEl = document.getElementById('fx-canvas');
     var marqueeEl = document.getElementById('marquee');
     if (global.MuseoScene) {
-      global.MuseoScene.init(canvasEl, marqueeEl);
+      global.MuseoScene.init(canvasEl, fxEl, marqueeEl);
     }
 
     if (global.MuseoAudio && typeof global.MuseoAudio.subscribe === 'function') {
@@ -1415,7 +1518,6 @@
     loadMuseumData().then(function (loaded) {
       state.report = loaded.report;
       state.serverLive = loaded.serverLive;
-      applySweaterMode(state.sweaterMode);
       renderWorld();
     });
   }

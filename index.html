@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#091526" />
+    <meta name="theme-color" content="#160b24" />
     <title>El Museo de los Horrores — Fly.io Hack-mas</title>
     <meta
       name="description"
@@ -12,7 +12,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1936'/%3E%3Crect x='5' y='11' width='22' height='15' fill='%23df534c'/%3E%3Crect x='3' y='9' width='26' height='5' fill='%23df534c'/%3E%3Crect x='14' y='9' width='4' height='17' fill='%23ffd05c'/%3E%3Crect x='9' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3Crect x='18' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b0e2a'/%3E%3Crect x='5' y='11' width='22' height='15' fill='%23df534c'/%3E%3Crect x='3' y='9' width='26' height='5' fill='%23df534c'/%3E%3Crect x='14' y='9' width='4' height='17' fill='%23ffd05c'/%3E%3Crect x='9' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3Crect x='18' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="web/styles.css" />
     <script defer src="museum-data.js"></script>
@@ -21,15 +21,14 @@
     <script defer src="web/audio.js"></script>
     <script defer src="web/app.js"></script>
   </head>
-  <body>
+  <body class="festive-default">
     <a class="skip-link" href="#gifts">Saltar a los regalos</a>
 
-    <!-- Crisp pixel-art SVG symbols for wrapped gifts, vaulted gift, and knitted holiday sweaters -->
+    <!-- Crisp pixel-art SVG symbols for wrapped gifts and vaulted gift -->
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <!-- Standard Pixel-Art Wrapped Christmas Gift -->
       <symbol id="gift-box" viewBox="0 0 40 36">
         <g shape-rendering="crispEdges">
-          <path fill="#0d1b38" d="M3 13h34v19H3zM1 11h38v8H1zM5 32h30v2H5z" />
+          <path fill="#130a24" d="M3 13h34v19H3zM1 11h38v8H1zM5 32h30v2H5z" />
           <path fill="currentColor" d="M5 18h30v13H5zM3 12h34v5H3z" />
           <path
             fill="#2c103b"
@@ -38,7 +37,7 @@
           />
           <path
             fill="#fff"
-            opacity=".44"
+            opacity=".46"
             d="M3 12h28v1H3zM5 20h1v9H5zM8 22h2v2H8zM12 26h2v2h-2zM25 24h2v2h-2z"
           />
           <path fill="#a34942" d="M17 18h7v13h-7zM16 12h9v5h-9z" />
@@ -53,7 +52,6 @@
         </g>
       </symbol>
 
-      <!-- Special Hazard-Sealed Vault Gift (La Bóveda Censurada) -->
       <symbol id="gift-vault" viewBox="0 0 40 36">
         <g shape-rendering="crispEdges">
           <path fill="#140812" d="M3 13h34v19H3zM1 11h38v8H1zM5 32h30v2H5z" />
@@ -66,41 +64,31 @@
           <path fill="#fff3b5" d="M10 4h4v1h-4zM27 4h4v1h-4z" />
         </g>
       </symbol>
-
-      <!-- Pixel-Art Knitted Ugly Holiday Sweater (Modo Suéter Feo) -->
-      <symbol id="jumper" viewBox="0 0 40 36">
-        <g shape-rendering="crispEdges">
-          <path fill="#101938" d="M11 3h18v2h4v2h3v4h2v5h2v10h-8v7H8v-7H0V16h2v-5h2V7h3V5h4Z" />
-          <path
-            fill="currentColor"
-            d="M12 5h16v2h4v2h2v3h2v5h2v7h-6v-5h-2v12H10V19H8v5H2v-7h2v-5h2V9h2V7h4Z"
-          />
-          <path
-            fill="#48143f"
-            opacity=".48"
-            d="M10 14h2v14h-2zM27 11h3v18h-3zM32 17h4v5h-4zM4 16h4v6H4z"
-          />
-          <path
-            fill="#fff1cb"
-            d="M8 9h6v2H8zm18 0h6v2h-6zM4 14h5v2H4zm27 0h5v2h-5zM2 21h6v3H2zm30 0h6v3h-6zM10 26h20v2H10z"
-          />
-          <path fill="#af303f" d="M14 4h12v3h-2v2h-8V7h-2zM10 28h20v3H10z" />
-          <path fill="#ffce5c" d="M14 4h12v2H14zM10 23h20v2H10zm2-9h2v2h-2zm14 0h2v2h-2z" />
-          <path
-            fill="#fff2c8"
-            d="M19 11h2v3h2v-2h2v3h-2v2h3v2h-3v2h2v1h-4v-3h-2v3h-4v-1h2v-2h-3v-2h3v-2h-2v-3h2v2h2z"
-          />
-          <path fill="#ae313d" d="M19 16h2v2h-2z" />
-        </g>
-      </symbol>
     </svg>
 
     <!-- ====================================================================
-         FULL-VIEWPORT PIXEL CHRISTMAS MUSEUM SCENE (100svh)
+         FULL-VIEWPORT INTERACTIVE CHRISTMAS PIXEL SCENE (100svh)
          ==================================================================== -->
-    <main class="world" aria-label="El Museo de los Horrores">
+    <main class="world" id="world" aria-label="El Museo de los Horrores">
       <canvas id="hall-canvas" aria-hidden="true"></canvas>
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
       <div class="flurries" aria-hidden="true"></div>
+
+      <!-- Interactive Scenic Hotspots (Moon & Christmas Tree Star!) -->
+      <button
+        id="hotspot-tree"
+        type="button"
+        class="scenic-hotspot hotspot-tree"
+        title="Haz clic en la estrella del árbol para encender un destello navideño"
+        aria-label="Encender destello en la estrella del árbol"
+      ></button>
+      <button
+        id="hotspot-moon"
+        type="button"
+        class="scenic-hotspot hotspot-moon"
+        title="Haz clic en la luna para pedir una estrella fugaz"
+        aria-label="Lanzar estrella fugaz desde la luna"
+      ></button>
 
       <!-- Minimal Crisp Skyline -->
       <header class="skyline" role="banner">
@@ -108,7 +96,7 @@
         <span class="opened-note" aria-live="polite">
           <span id="opened-counter">0/6 REGALOS ABIERTOS</span>
           <span class="skyline-sep">·</span>
-          <span id="absolved-counter">0 ABSUELTOS</span>
+          <span id="absolved-counter">0 ABSUELTAS</span>
         </span>
       </header>
 
@@ -117,39 +105,41 @@
         <canvas id="marquee" width="260" height="18" aria-hidden="true"></canvas>
       </h1>
       <p id="intro-line" class="intro-line">
-        Desenvuelve tus commits más vergonzosos de GitHub.
+        Desenvuelve tus commits más vergonzosos de GitHub bajo el árbol.
       </p>
-      <div id="active-filter-banner" class="filter-ribbon" hidden></div>
+
+      <!-- Curator Floating Speech Bubble (triggered on tree/moon/absove interactions) -->
+      <div id="curator-bubble" class="curator-bubble" hidden role="status" aria-live="polite"></div>
+
+      <!-- Floating Gift Peek Plaque (smooth preview on gift hover/focus) -->
+      <div id="gift-peek" class="gift-peek" hidden aria-hidden="true"></div>
 
       <!-- 6 Tactile Pixel-Art Wrapped Christmas Gifts Under the Tree -->
-      <div id="gifts" class="gifts" role="group" aria-label="Elige un regalo bajo el árbol">
+      <div id="gifts" class="gifts" role="group" aria-label="Elige un regalo bajo el árbol (o pulsa teclas 1 a 6)">
         <!-- Rendered by web/app.js -->
       </div>
 
       <!-- Single Crisp Interactive Whisper Hint -->
       <p class="game-hint" aria-live="polite">
-        <b aria-hidden="true">▶</b> <span id="hint">ELIGE UN REGALO PARA ABRIR SU VITRINA</span>
+        <b aria-hidden="true">▶</b> <span id="hint">ELIGE UN REGALO (1–6) O TOCA LA ESTRELLA Y LA LUNA</span>
       </p>
 
-      <!-- Ultra-Clean Minimal Footer Bar -->
+      <!-- Clean Minimal Footer Bar -->
       <footer class="demo-note" role="toolbar" aria-label="Controles del museo">
         <button id="btn-tour-toggle" type="button" aria-pressed="false">
           <b aria-hidden="true">▶</b> <span id="tour-btn-label">VISITA GUIADA</span>
         </button>
+        <button id="btn-random-gift" type="button" title="Abrir un regalo al azar">
+          ✦ SORPRÉNDEME
+        </button>
         <button id="btn-open-search" type="button" aria-haspopup="dialog" title="Buscar piezas (atajo /)">
           BUSCAR (/)
-        </button>
-        <button id="btn-open-clock" type="button" aria-haspopup="dialog" title="Reloj 24h de madrugadas">
-          RELOJ 24H
         </button>
         <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Trazabilidad del Sprite y Rondas Nocturnas">
           SPRITE Y RONDAS <b aria-hidden="true">ⓘ</b>
         </button>
         <button id="btn-export-plan" type="button" title="Descargar plan-de-remediacion.md">
           PLAN .MD ↓
-        </button>
-        <button id="btn-sweater-toggle" type="button" aria-pressed="false" aria-label="Modo Suéter Feo">
-          <svg aria-hidden="true"><use href="#jumper" /></svg> SUÉTER FEO
         </button>
       </footer>
     </main>
@@ -176,7 +166,7 @@
     </aside>
 
     <!-- ====================================================================
-         DIALOG 1: UNWRAPPED GIFT STORYBOOK (POSTCARD + 3-STEP EXHIBIT STAGE)
+         DIALOG 1: UNWRAPPED GIFT STORYBOOK (POSTCARD + 3-STEP ANIMATED STAGE)
          ==================================================================== -->
     <dialog id="exhibit-dialog" aria-labelledby="dialog-title">
       <article class="story">
@@ -229,29 +219,7 @@
     </dialog>
 
     <!-- ====================================================================
-         DIALOG 3: 24H CIRCADIAN CLOCK (S9.3)
-         ==================================================================== -->
-    <dialog id="clock-dialog" class="compact-dialog" aria-labelledby="clock-title">
-      <header class="ribbon">
-        <span>✦ FORENSE TEMPORAL · OFFSET DEL AUTOR</span>
-        <button type="button" class="close" data-close-dialog="clock-dialog" aria-label="Cerrar reloj">×</button>
-      </header>
-      <section class="dialog-pad clock-pad">
-        <h2 id="clock-title" class="dialog-h2">Reloj Circadiano 24h</h2>
-        <p class="dialog-copy">
-          Haz clic en una hora para resaltar bajo el árbol únicamente los regalos con commits en esa franja.
-        </p>
-        <div id="seismograph-mount" class="seismograph-mount"></div>
-        <div class="clock-legend">
-          <span><i class="dot dot-night"></i> Madrugada maldita (01:00–05:30)</span>
-          <span><i class="dot dot-day"></i> Horario diurno</span>
-        </div>
-        <button id="btn-clear-hour" type="button" class="flat-btn" hidden>Mostrar todas las horas</button>
-      </section>
-    </dialog>
-
-    <!-- ====================================================================
-         DIALOG 4: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS (S6, S9.5)
+         DIALOG 3: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS (S6, S9.5)
          ==================================================================== -->
     <dialog id="provenance-dialog" class="compact-dialog" aria-labelledby="prov-title">
       <header class="ribbon">

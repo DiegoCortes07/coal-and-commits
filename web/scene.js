@@ -1,9 +1,9 @@
 /* ==========================================================================
-   El Museo de los Horrores — Handcrafted Pixel-Art Christmas Museum Scene
-   Low-resolution pixel canvas (image-rendering: pixelated):
-   - Full-viewport snowy Christmas Eve winter hall & lit fir tree
-   - Crisp 5-pixel bitmap marquee ("MUSEO DE LOS HORRORES")
-   - Bespoke 240x140 pixel-art diorama painter for each of the 6 horror wings
+   El Museo de los Horrores — Living Interactive Pixel Christmas Scene
+   - Warm plum-to-rose-gold festive dusk palette as permanent default
+   - Smooth 60fps FX overlay (twinkling tree lights, rising cottage chimney
+     smoke, shooting stars, pointer snow-sparkles, pixel confetti bursts!)
+   - Live animated 240x140 pixel-art dioramas inside unwrapped gifts
    Zero external dependencies · Classic IIFE (works over file:// and HTTP)
    ========================================================================== */
 (function (global) {
@@ -11,12 +11,34 @@
 
   var hallCanvas = null;
   var pen = null;
+  var fxCanvas = null;
+  var fxPen = null;
+
   var H = 320;
   var W = 568;
   var center = 284;
   var seed = 251226;
-  var sweaterMode = false;
   var activeGiftIndex = -1;
+  var absolvedRatio = 0; // 0..1 brightens tree star & lights as pieces are absolved!
+  var reducedMotion = false;
+
+  // Dynamic FX state (lives on fxCanvas at low pixel resolution for crisp pixel particles!)
+  var fairyLights = [];
+  var chimneys = [];
+  var particles = [];
+  var shootingStars = [];
+  var treePulse = 0;
+  var rafId = 0;
+  var timeSec = 0;
+  var lastTs = 0;
+
+  // Animated 240x140 diorama loop inside open gift dialog
+  var dioramaCanvas = null;
+  var dioramaWing = null;
+  var dioramaExhibit = null;
+  var dioramaShake = 0;
+  var dioramaRaf = 0;
+  var dioramaTime = 0;
 
   function random() {
     seed = (seed * 16807) % 2147483647;
@@ -42,44 +64,43 @@
     box(ctx, x - radius, y - radius, 2 * radius, 2 * radius, light);
   }
 
+  // ---------------------------------------------------------------------------
+  // Static Festive Base Layer (Painted on resize, warm plum-rose-gold default!)
+  // ---------------------------------------------------------------------------
+
   function paintWinterSky() {
     var dusk = pen.createLinearGradient(0, 0, 0, 215);
-    var stops = sweaterMode
-      ? ['#140a24', '#2d153e', '#5d244c', '#a8475a', '#f7b286']
-      : ['#081029', '#132454', '#2c417d', '#6d6296', '#ebae87'];
-    stops.forEach(function (c, i) {
+    ['#140a24', '#2d153e', '#5d244c', '#a8475a', '#f7b286'].forEach(function (c, i) {
       dusk.addColorStop(i / 4, c);
     });
     box(pen, 0, 0, W, H, dusk);
 
-    // Pixel stars (keep title marquee zone calm)
     for (var i = 0; i < W; i += 1) {
       var sx = random() * W;
       var sy = random() * 145;
       if (Math.abs(sx - center) < 126 && sy < 74) continue;
-      if (i % 21 === 0) {
+      if (i % 20 === 0) {
         glow(pen, sx, sy, 7, '#ffbe8a60');
         box(pen, sx - 1, sy, 3, 1, '#ffe2ad');
         box(pen, sx, sy - 2, 1, 5, '#fff8dc');
       } else {
-        box(pen, sx, sy, 1, 1, i % 4 === 0 ? '#fff3d4' : '#9ebff588');
+        box(pen, sx, sy, 1, 1, i % 4 === 0 ? '#fff3d4' : '#f2c4e088');
       }
     }
 
     // Crescent winter moon
     var mx = Math.round(W * 0.84);
     var my = W < 360 ? 96 : 52;
-    glow(pen, mx, my, 52, '#ffcf7d66');
-    disc(pen, mx, my, 12, '#ffd085');
-    disc(pen, mx - 1, my - 1, 11, '#fff3c4');
-    disc(pen, mx + 4, my - 4, 10, sweaterMode ? '#2b153c' : '#182b60');
+    glow(pen, mx, my, 54, '#ffd4856e');
+    disc(pen, mx, my, 12, '#ffd485');
+    disc(pen, mx - 1, my - 1, 11, '#fff5c8');
+    disc(pen, mx + 4, my - 4, 10, '#2c153d');
 
-    // Soft twilight cloud bands
     for (var c = 0; c < W / 6; c += 1) {
       var cx = random() * W;
       var cy = 84 + random() * 78;
-      box(pen, cx, cy, random() * 44, 1, '#f7c1cc34');
-      box(pen, cx + 6, cy - 1, random() * 18, 1, '#f7c1cc22');
+      box(pen, cx, cy, random() * 44, 1, '#ffd4d838');
+      box(pen, cx + 6, cy - 1, random() * 18, 1, '#ffd4d824');
     }
   }
 
@@ -92,6 +113,7 @@
   }
 
   function paintMountainVillage() {
+    chimneys = [];
     for (var x = 0; x < W; x += 1) {
       var t = x * 0.017;
       var ridge =
@@ -100,85 +122,91 @@
         16 * Math.abs(Math.sin(t * 2.2)) +
         random() * 2;
       var edge = Math.sin(t * 2 + 1.3) > 0;
-      box(pen, x, ridge, 1, 115, edge ? '#4d5d94' : '#3a467d');
+      box(pen, x, ridge, 1, 115, edge ? '#594278' : '#433163');
       box(
         pen,
         x,
         ridge,
         1,
         5 + Math.sin(x * 0.22) * 3 + random() * 2,
-        edge ? '#c8cee9' : '#8fa1d4',
+        edge ? '#e0cbe8' : '#a896c9',
       );
       var y = 166 + Math.sin(t * 1.7) * 11;
-      box(pen, x, y, 1, 72, '#2d376b');
-      if (x % 3 === 0) paintPine(x, y + 4, 6 + random() * 11, '#2d376b', '#4d6094');
+      box(pen, x, y, 1, 72, '#342654');
+      if (x % 3 === 0) paintPine(x, y + 4, 6 + random() * 11, '#342654', '#5c4b82');
     }
 
-    // Distant museum gallery pavilions / snowy gables with warm lit windows
     for (var px = 0; px < W; px += 9) {
-      paintPine(px, 204, 16 + random() * 28, '#192b52', '#496399');
+      paintPine(px, 204, 16 + random() * 28, '#231c42', '#5b4c80');
     }
+
     for (var gx = 16; gx < W; gx += 32) {
       if (Math.abs(gx - center) < 58) continue;
       var sz = 8 + Math.round(5 * random());
       var gh = Math.round(sz * 0.72);
       var gy = 202 + Math.round(random() * 4);
       var red = gx % 2 === 0;
-      box(pen, gx - sz, gy - gh, sz * 2, gh, red ? '#8b434b' : '#583f63');
-      box(pen, gx - sz, gy - gh, sz, gh, '#34294c');
+      box(pen, gx - sz, gy - gh, sz * 2, gh, red ? '#933e49' : '#613c5d');
+      box(pen, gx - sz, gy - gh, sz, gh, '#3b2447');
+      // Chimney
+      var chX = gx + Math.round(sz * 0.35);
+      var chY = gy - gh * 2 - 3;
+      box(pen, chX, chY, 3, gh, '#4b2d47');
+      box(pen, chX - 1, chY, 5, 2, '#f0e2f7');
+      chimneys.push({ x: chX + 1, y: chY - 1, phase: random() * 6.28 });
+
       for (var ri = 0; ri < gh + 3; ri += 1) {
         var rr = Math.round(ri * 1.25);
-        box(pen, gx - rr, gy - 2 * gh - 3 + ri, 2 * rr + 1, 1, '#442848');
-        box(pen, gx - rr, gy - 2 * gh - 4 + ri, rr * 2 + 1, 1, '#b6c5ea');
-        box(pen, gx - rr, gy - 2 * gh - 4 + ri, rr + 1, 1, '#faf0e2');
+        box(pen, gx - rr, gy - 2 * gh - 3 + ri, 2 * rr + 1, 1, '#492544');
+        box(pen, gx - rr, gy - 2 * gh - 4 + ri, rr * 2 + 1, 1, '#c8b8e2');
+        box(pen, gx - rr, gy - 2 * gh - 4 + ri, rr + 1, 1, '#fdf0e4');
       }
       for (var wx = -sz + 2; wx < sz - 2; wx += 5) {
-        if (random() < 0.18) continue;
-        box(pen, gx + wx, gy - gh + 2, 3, gh - 4, '#ffb258');
-        box(pen, gx + wx, gy - gh + 2, 2, 2, '#fffbb8');
-        glow(pen, gx + wx + 1, gy - gh + 3, 8, '#ffa85570');
+        if (random() < 0.16) continue;
+        box(pen, gx + wx, gy - gh + 2, 3, gh - 4, '#ffb65c');
+        box(pen, gx + wx, gy - gh + 2, 2, 2, '#fffcc0');
+        glow(pen, gx + wx + 1, gy - gh + 3, 8, '#ffa85578');
       }
-      box(pen, gx - sz - 2, gy, 2 * sz + 4, 2, '#dce1fa');
+      box(pen, gx - sz - 2, gy, 2 * sz + 4, 2, '#ecdcf8');
     }
 
-    // Snowy courtyard foreground leading up to the grand museum tree
-    box(pen, 0, 206, W, 114, '#7d98cd');
+    // Snowy courtyard foreground
+    box(pen, 0, 206, W, 114, '#8b8ec2');
     for (var s = 0; s < W; s += 1) {
-      box(pen, random() * W, 208 + random() * 18, random() * 14, 1, s % 3 ? '#bfd2f2' : '#657cb0');
+      box(pen, random() * W, 208 + random() * 18, random() * 14, 1, s % 3 ? '#d4c9ef' : '#7376ab');
     }
     for (var fx = 0; fx < W; fx += 1) {
       var edgeDist = Math.abs(fx - center) / Math.max(1, center);
       var bankY = 220 + Math.sin(fx * 0.028) * 5 - edgeDist * 10;
-      box(pen, fx, bankY, 1, 110, '#4f6aa6');
-      box(pen, fx, bankY, 1, 4, '#bfd6f4');
+      box(pen, fx, bankY, 1, 110, '#5a5f99');
+      box(pen, fx, bankY, 1, 4, '#d1cef0');
       if (edgeDist > 0.62 && fx % 14 === 0) {
-        paintPine(fx, bankY + 4, 14 + random() * Math.pow(edgeDist, 3) * 76, '#112546', '#46689c');
+        paintPine(fx, bankY + 4, 14 + random() * Math.pow(edgeDist, 3) * 76, '#1b1d42', '#52578f');
       }
       var frontY = 229 + Math.cos(fx * 0.024) * 3 - edgeDist * 8;
-      box(pen, fx, frontY, 1, 95, '#9ab8e2');
-      box(pen, fx, frontY, 1, 4, '#f2effb');
+      box(pen, fx, frontY, 1, 95, '#a7b1df');
+      box(pen, fx, frontY, 1, 4, '#f6effb');
     }
     for (var d = 0; d < W / 2; d += 1) {
-      box(pen, random() * W, 232 + random() * 52, 1 + random() * 7, 1, '#cde0f5');
+      box(pen, random() * W, 232 + random() * 52, 1 + random() * 7, 1, '#dddaf7');
     }
 
-    // Soft cozy dark gradient at the floor so gift tags & footer stay crisp
     var floorFade = pen.createLinearGradient(0, 234, 0, H);
-    floorFade.addColorStop(0, '#0f224d00');
-    floorFade.addColorStop(0.68, '#0c1a3ddd');
-    floorFade.addColorStop(1, '#070f28');
+    floorFade.addColorStop(0, '#18103800');
+    floorFade.addColorStop(0.68, '#160d30dd');
+    floorFade.addColorStop(1, '#0e0720');
     box(pen, 0, 234, W, H - 234, floorFade);
   }
 
   function paintGrandChristmasTree() {
-    // Warm hearth-gold halo behind the museum Christmas tree
-    glow(pen, center, 152, 114, sweaterMode ? '#ff8b6077' : '#ffb86475');
+    fairyLights = [];
+    glow(pen, center, 152, 118, '#ff98607e');
 
     // Trunk
-    box(pen, center - 8, 192, 17, 42, '#5c3645');
-    box(pen, center - 8, 192, 6, 42, '#3d2230');
+    box(pen, center - 8, 192, 17, 42, '#5c3442');
+    box(pen, center - 8, 192, 6, 42, '#3d1f2d');
 
-    // Five layered pine tiers with irregular snow tips
+    // Five layered pine tiers with snow-dusted tips
     for (var tier = 4; tier >= 0; tier -= 1) {
       var r = 22 + tier * 11;
       var y = 88 + tier * 16;
@@ -193,16 +221,17 @@
           Math.cos(x * 0.19) * 2 +
           random() * 2 -
           d * 4;
-        box(pen, center + x, top, 1, hem - top + 4, '#0c2038');
-        box(pen, center + x, top, 1, hem - top, '#0f414d');
-        box(pen, center + x, top, 1, (hem - top) * 0.74, x < 0 ? '#146662' : '#125157');
-        box(pen, center + x, top, 1, (hem - top) * 0.35, '#298879');
-        if (d > 0.44) box(pen, center + x, top, 1, 1 + random() * 2, '#bbe3dc');
+        box(pen, center + x, top, 1, hem - top + 4, '#0c2036');
+        box(pen, center + x, top, 1, hem - top, '#0f444e');
+        box(pen, center + x, top, 1, (hem - top) * 0.74, x < 0 ? '#156a62' : '#125358');
+        box(pen, center + x, top, 1, (hem - top) * 0.35, '#2b8f7c');
+        if (d > 0.44) box(pen, center + x, top, 1, 1 + random() * 2, '#c4eae1');
         if (random() < 0.34) box(pen, center + x, hem - 7, 1, 5, '#0e3145');
       }
     }
 
-    // Golden garland swags & glowing pixel fairy lights
+    // Golden garlands + record fairy light coordinates for gentle live twinkling!
+    var bulbPalette = ['#ffcf5a', '#ff736a', '#6df0d8', '#ffe994'];
     for (var k = 0; k < 5; k += 1) {
       var radius = 14 + k * 10;
       for (var gx = -radius; gx <= radius; gx += 1) {
@@ -213,14 +242,19 @@
           ((k % 2 ? 1 : -1) * 4 * gx) / radius;
         box(pen, center + gx, gy, 1, 1, '#d9934a');
         if ((gx + radius) % 7 === 0) {
-          glow(pen, center + gx, gy, 8, '#ffa629a8');
+          fairyLights.push({
+            x: center + gx,
+            y: gy,
+            color: bulbPalette[(k * 5 + Math.abs(gx)) % bulbPalette.length],
+            phase: (k * 1.3 + gx * 0.17) % 6.28,
+          });
+          glow(pen, center + gx, gy, 7, '#ffa62998');
           box(pen, center + gx - 1, gy - 1, 3, 3, '#ffce58');
           box(pen, center + gx, gy - 1, 1, 2, '#fffcd4');
         }
       }
     }
 
-    // Festive glass baubles
     var baubles = [
       [0, 107, 0],
       [-10, 127, 1],
@@ -247,8 +281,8 @@
       box(pen, center + b[0] - 2, b[1] - 2, 2, 2, '#fff7cf');
     });
 
-    // Shining pixel star atop the tree
-    glow(pen, center, 86, 34, '#ffda59aa');
+    // Base star shape
+    glow(pen, center, 86, 36, '#ffda59aa');
     var star = [
       '      *',
       '     ***',
@@ -268,13 +302,6 @@
         }
       }
     });
-
-    // Subtle highlight puddle if Autopilot Tour spotlights one of the 6 gifts
-    if (activeGiftIndex >= 0 && activeGiftIndex < 6) {
-      var span = Math.min(W * 0.78, 340);
-      var gxSpot = center - span / 2 + (span / 5) * activeGiftIndex;
-      glow(pen, gxSpot, 245, 36, '#ffe08280');
-    }
   }
 
   function paintHall() {
@@ -285,11 +312,164 @@
     W = Math.max(320, Math.round((cw / Math.max(1, ch)) * H));
     hallCanvas.width = W;
     hallCanvas.height = H;
+    if (fxCanvas) {
+      fxCanvas.width = W;
+      fxCanvas.height = H;
+    }
     center = Math.round(W / 2);
 
     paintWinterSky();
     paintMountainVillage();
     paintGrandChristmasTree();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Live 60fps Pixel FX Layer (Twinkling Lights, Chimney Smoke, Shooting Stars,
+  // Pointer Sparkles & Pixel Confetti Bursts!)
+  // ---------------------------------------------------------------------------
+
+  function toSceneCoords(clientX, clientY) {
+    if (!fxCanvas) return { x: center, y: H * 0.5 };
+    var rect = fxCanvas.getBoundingClientRect();
+    var rx = (clientX - rect.left) / Math.max(1, rect.width);
+    var ry = (clientY - rect.top) / Math.max(1, rect.height);
+    return { x: rx * W, y: ry * H };
+  }
+
+  function spawnSparkles(sceneX, sceneY, count, palette) {
+    var colors = palette || ['#fff8c4', '#ffd062', '#ff7c75', '#8af0d8'];
+    for (var i = 0; i < count; i += 1) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 14 + Math.random() * 58;
+      particles.push({
+        x: sceneX,
+        y: sceneY,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 24,
+        gravity: 68,
+        life: 0.55 + Math.random() * 0.75,
+        maxLife: 1.25,
+        size: Math.random() < 0.4 ? 2 : 1,
+        color: colors[i % colors.length],
+      });
+    }
+    if (particles.length > 260) {
+      particles.splice(0, particles.length - 260);
+    }
+  }
+
+  function triggerShootingStar(startX, startY) {
+    var sx = typeof startX === 'number' ? startX : W * (0.68 + Math.random() * 0.24);
+    var sy = typeof startY === 'number' ? startY : 24 + Math.random() * 44;
+    shootingStars.push({
+      x: sx,
+      y: sy,
+      vx: -145 - Math.random() * 55,
+      vy: 42 + Math.random() * 24,
+      life: 0.75,
+      maxLife: 0.75,
+    });
+  }
+
+  function triggerTreeBurst() {
+    treePulse = 1.0;
+    spawnSparkles(center, 85, 28, ['#fff8b8', '#ffd25a', '#ff756c', '#7ef2d4']);
+    spawnSparkles(center, 155, 18, ['#ffe694', '#ffbb4a', '#ffffff']);
+  }
+
+  function triggerConfettiAt(clientX, clientY) {
+    var pt = toSceneCoords(clientX, clientY);
+    spawnSparkles(pt.x, pt.y, 26, ['#ffd25a', '#ff645e', '#6df0c8', '#fff5cc', '#c78cff']);
+  }
+
+  function renderFx(dt) {
+    if (!fxPen || !fxCanvas) return;
+    fxPen.clearRect(0, 0, W, H);
+
+    // 1. Gentle twinkling tree fairy lights + dynamic star pulse
+    if (treePulse > 0) treePulse = Math.max(0, treePulse - dt * 1.4);
+    var starRadius = 26 + absolvedRatio * 20 + treePulse * 26 + Math.sin(timeSec * 2.4) * 4;
+    glow(fxPen, center, 86, starRadius, '#ffe278' + (treePulse > 0.05 ? 'bb' : '66'));
+
+    for (var i = 0; i < fairyLights.length; i += 1) {
+      var bulb = fairyLights[i];
+      var wave = 0.5 + 0.5 * Math.sin(timeSec * 2.6 + bulb.phase);
+      if (wave > 0.45 || treePulse > 0.2) {
+        var alphaHex = wave > 0.8 || treePulse > 0.2 ? 'cc' : '70';
+        glow(fxPen, bulb.x, bulb.y, 6 + wave * 3 + treePulse * 4, bulb.color + alphaHex);
+        box(fxPen, bulb.x - 1, bulb.y - 1, 2, 2, '#fffbe0');
+      }
+    }
+
+    // 2. Spotlight pool beneath active Autopilot Tour gift
+    if (activeGiftIndex >= 0 && activeGiftIndex < 6) {
+      var span = Math.min(W * 0.78, 340);
+      var gxSpot = center - span / 2 + (span / 5) * activeGiftIndex;
+      glow(fxPen, gxSpot, 244, 34 + Math.sin(timeSec * 3) * 4, '#ffe18480');
+    }
+
+    // 3. Soft pixel chimney smoke rising gently from snowy cottages
+    for (var c = 0; c < chimneys.length; c += 1) {
+      var ch = chimneys[c];
+      for (var puff = 0; puff < 3; puff += 1) {
+        var cycle = (timeSec * 0.35 + ch.phase + puff * 0.33) % 1;
+        var sx = ch.x + Math.sin(cycle * 5 + ch.phase) * 3 + cycle * 4;
+        var sy = ch.y - cycle * 18;
+        var alpha = (1 - cycle) * 0.34;
+        fxPen.fillStyle = 'rgba(246, 234, 248, ' + alpha.toFixed(2) + ')';
+        fxPen.fillRect(Math.round(sx), Math.round(sy), cycle > 0.5 ? 2 : 1, cycle > 0.5 ? 2 : 1);
+      }
+    }
+
+    // 4. Occasional ambient shooting stars
+    if (!reducedMotion && Math.random() < dt * 0.14 && shootingStars.length < 2) {
+      triggerShootingStar();
+    }
+    for (var s = shootingStars.length - 1; s >= 0; s -= 1) {
+      var st = shootingStars[s];
+      st.x += st.vx * dt;
+      st.y += st.vy * dt;
+      st.life -= dt;
+      if (st.life <= 0) {
+        shootingStars.splice(s, 1);
+        continue;
+      }
+      var ratio = st.life / st.maxLife;
+      fxPen.strokeStyle = 'rgba(255, 245, 200, ' + (ratio * 0.9).toFixed(2) + ')';
+      fxPen.lineWidth = 1.5;
+      fxPen.beginPath();
+      fxPen.moveTo(st.x, st.y);
+      fxPen.lineTo(st.x - st.vx * 0.12, st.y - st.vy * 0.12);
+      fxPen.stroke();
+      box(fxPen, st.x, st.y, 2, 2, '#fffbe0');
+    }
+
+    // 5. Sparkles & pixel confetti particles
+    for (var p = particles.length - 1; p >= 0; p -= 1) {
+      var pt = particles[p];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += pt.gravity * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) {
+        particles.splice(p, 1);
+        continue;
+      }
+      fxPen.globalAlpha = Math.min(1, pt.life / 0.45);
+      box(fxPen, pt.x, pt.y, pt.size, pt.size, pt.color);
+    }
+    fxPen.globalAlpha = 1;
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    timeSec += dt;
+    renderFx(dt);
+    if (!reducedMotion) {
+      rafId = global.requestAnimationFrame(tick);
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -324,12 +504,10 @@
     var text = 'MUSEO DE LOS HORRORES';
     var charW = 6;
     var scale = 2;
-    var totalW = text.length * charW * scale + 4;
-    var totalH = 18;
-    canvasEl.width = totalW;
-    canvasEl.height = totalH;
+    canvasEl.width = text.length * charW * scale + 4;
+    canvasEl.height = 18;
     var ctx = canvasEl.getContext('2d');
-    ctx.clearRect(0, 0, totalW, totalH);
+    ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
 
     for (var i = 0; i < text.length; i += 1) {
       var glyph = BITMAP_FONT[text[i]] || BITMAP_FONT[' '];
@@ -340,11 +518,9 @@
           if (bits & (1 << (4 - bit))) {
             var px = ox + bit * scale;
             var py = 2 + row * scale;
-            // Deep midnight drop shadow
-            ctx.fillStyle = '#0c1538';
+            ctx.fillStyle = '#2d0c24';
             ctx.fillRect(px + 2, py + 2, scale, scale);
-            // Warm gold-to-cream pixel shading
-            ctx.fillStyle = row < 2 ? '#fff8d4' : row < 5 ? '#ffd46c' : '#e39b3b';
+            ctx.fillStyle = row < 2 ? '#fff9dc' : row < 5 ? '#ffd66e' : '#e69d3c';
             ctx.fillRect(px, py, scale, scale);
           }
         }
@@ -353,120 +529,119 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Bespoke 240x140 Pixel-Art Diorama Painter for Each of the 6 Horror Wings
-  // Painted right inside the unwrapped gift dialog (zero generic AI SVGs!)
+  // Live Animated 240x140 Pixel-Art Diorama Inside Unwrapped Gift Dialog
   // ---------------------------------------------------------------------------
 
-  function paintExhibitDiorama(canvasEl, wingId, exhibit) {
-    if (!canvasEl || !canvasEl.getContext) return;
-    canvasEl.width = 240;
-    canvasEl.height = 140;
-    var ctx = canvasEl.getContext('2d');
+  function drawDioramaFrame(ctx, wingId, exhibit, t, shakeAmt) {
+    var ox = shakeAmt > 0 ? Math.round((Math.random() - 0.5) * shakeAmt * 6) : 0;
+    var oy = shakeAmt > 0 ? Math.round((Math.random() - 0.5) * shakeAmt * 4) : 0;
 
-    // Cozy museum showcase room backdrop
+    ctx.save();
+    ctx.clearRect(0, 0, 240, 140);
+    ctx.translate(ox, oy);
+
     var bg = ctx.createLinearGradient(0, 0, 0, 140);
     if (wingId === 'boveda-censurada') {
-      bg.addColorStop(0, '#1e0b16');
-      bg.addColorStop(1, '#0d0710');
+      bg.addColorStop(0, '#240c1b');
+      bg.addColorStop(1, '#100712');
     } else {
-      bg.addColorStop(0, '#132446');
-      bg.addColorStop(1, '#091328');
+      bg.addColorStop(0, '#241438');
+      bg.addColorStop(1, '#110b22');
     }
-    box(ctx, 0, 0, 240, 140, bg);
+    box(ctx, -6, -6, 252, 152, bg);
 
-    // Overhead spotlight cone
-    glow(ctx, 120, 26, 92, wingId === 'boveda-censurada' ? '#f04e5455' : '#ffcf7252');
-    // Subtle wooden gallery plinth & floor
-    box(ctx, 0, 108, 240, 32, '#14233e');
-    box(ctx, 0, 108, 240, 2, '#5a78a8');
-    box(ctx, 74, 96, 92, 16, '#223659');
+    // Animated spotlight breathing
+    var spotR = 88 + Math.sin(t * 2.2) * 8;
+    glow(ctx, 120, 26, spotR, wingId === 'boveda-censurada' ? '#f04e545c' : '#ffcf7255');
+
+    // Warm floor & pedestal
+    box(ctx, 0, 108, 240, 32, '#1f1636');
+    box(ctx, 0, 108, 240, 2, '#7d5c8c');
+    box(ctx, 74, 96, 92, 16, '#2d1e42');
     box(ctx, 72, 94, 96, 3, '#ffcf72');
 
-    // Little decorative holiday pine sprigs on the corners of the showcase
+    // Twinkling corner holiday pine sprigs
     for (var s = 0; s < 5; s += 1) {
       box(ctx, 8 + s * 4, 12 + (s % 2), 6, 3, '#1e735c');
       box(ctx, 226 - s * 4, 12 + (s % 2), 6, 3, '#1e735c');
     }
-    box(ctx, 14, 14, 2, 2, '#ff655c');
-    box(ctx, 224, 14, 2, 2, '#ffcf5c');
+    var blink = Math.sin(t * 4) > 0;
+    box(ctx, 14, 14, 2, 2, blink ? '#ff655c' : '#ffd25c');
+    box(ctx, 224, 14, 2, 2, blink ? '#ffd25c' : '#6ef0d2');
 
     if (wingId === 'gran-commit-unico') {
-      // Towering pixel obsidian monolith + tiny yellow sticky note "update"
-      box(ctx, 92, 22, 56, 72, '#1f2842');
-      box(ctx, 96, 20, 48, 74, '#2b3658');
-      box(ctx, 120, 20, 24, 74, '#182038');
-      // Glowing amber cracks
-      box(ctx, 106, 30, 3, 14, '#ffd468');
-      box(ctx, 109, 44, 6, 3, '#ffd468');
-      box(ctx, 115, 47, 3, 18, '#ffd468');
-      box(ctx, 112, 65, 3, 16, '#ff9c54');
-      // Stacked overflowing code lines spilling from sides
+      var bob = Math.round(Math.sin(t * 2) * 1.5);
+      box(ctx, 92, 22 + bob, 56, 72, '#22223d');
+      box(ctx, 96, 20 + bob, 48, 74, '#302d52');
+      box(ctx, 120, 20 + bob, 24, 74, '#1b1a33');
+      var crackCol = Math.sin(t * 4.5) > 0 ? '#ffe688' : '#ffaa44';
+      box(ctx, 106, 30 + bob, 3, 14, crackCol);
+      box(ctx, 109, 44 + bob, 6, 3, crackCol);
+      box(ctx, 115, 47 + bob, 3, 18, crackCol);
+      box(ctx, 112, 65 + bob, 3, 16, '#ff8b4a');
       for (var ln = 0; ln < 6; ln += 1) {
-        box(ctx, 64, 38 + ln * 8, 22, 3, ln % 2 ? '#6ee6b8' : '#ff7b72');
-        box(ctx, 154, 42 + ln * 8, 22, 3, ln % 2 ? '#ffcf6c' : '#8fb2eb');
+        var drift = Math.round(Math.sin(t * 3 + ln) * 2);
+        box(ctx, 62 + drift, 38 + ln * 8, 22, 3, ln % 2 ? '#6ee6b8' : '#ff7b72');
+        box(ctx, 156 - drift, 42 + ln * 8, 22, 3, ln % 2 ? '#ffcf6c' : '#b7a8eb');
       }
-      // Tiny yellow sticky note taped to front
-      box(ctx, 104, 48, 34, 20, '#ffe173');
-      box(ctx, 104, 66, 34, 2, '#c9932c');
+      box(ctx, 104, 48 + bob, 34, 20, '#ffe173');
+      box(ctx, 104, 66 + bob, 34, 2, '#c9932c');
       ctx.fillStyle = '#241808';
       ctx.font = 'bold 8px Consolas, monospace';
-      ctx.fillText('update', 107, 60);
+      ctx.fillText('update', 107, 60 + bob);
     } else if (wingId === 'fix-eterno') {
-      // Endless stack of pixel retry tags & circular arrow
       var tags = [
-        { y: 24, x: 76, w: 46, c: '#35507d', t: 'fix' },
-        { y: 38, x: 96, w: 50, c: '#485a8f', t: 'fix2' },
-        { y: 52, x: 80, w: 66, c: '#8f3b4a', t: 'otra vez' },
-        { y: 66, x: 100, w: 64, c: '#c44b52', t: 'ahora si' },
+        { y: 24, x: 76, w: 46, c: '#3d3f75', t: 'fix' },
+        { y: 38, x: 96, w: 50, c: '#544a8a', t: 'fix2' },
+        { y: 52, x: 80, w: 66, c: '#963b4d', t: 'otra vez' },
+        { y: 66, x: 100, w: 64, c: '#c94b54', t: 'ahora si' },
         { y: 80, x: 88, w: 48, c: '#236e6b', t: 'typo' },
       ];
-      tags.forEach(function (tg) {
-        box(ctx, tg.x + 2, tg.y + 2, tg.w, 12, '#070f24');
-        box(ctx, tg.x, tg.y, tg.w, 12, tg.c);
-        box(ctx, tg.x, tg.y, tg.w, 1, '#fff3c9');
+      var activeIdx = Math.floor(t * 2.2) % tags.length;
+      tags.forEach(function (tg, i) {
+        var shift = i === activeIdx ? 4 : 0;
+        box(ctx, tg.x + 2 + shift, tg.y + 2, tg.w, 12, '#09071a');
+        box(ctx, tg.x + shift, tg.y, tg.w, 12, tg.c);
+        box(ctx, tg.x + shift, tg.y, tg.w, 1, i === activeIdx ? '#ffffff' : '#fff3c9');
         ctx.fillStyle = '#fff8e2';
         ctx.font = 'bold 8px Consolas, monospace';
-        ctx.fillText(tg.t, tg.x + 6, tg.y + 9);
+        ctx.fillText(tg.t, tg.x + 6 + shift, tg.y + 9);
       });
-      // Circular loop rails on left/right
       box(ctx, 64, 30, 3, 56, '#ffd264');
       box(ctx, 174, 30, 3, 56, '#ffd264');
       box(ctx, 64, 28, 12, 3, '#ffd264');
       box(ctx, 165, 84, 12, 3, '#ffd264');
     } else if (wingId === 'archivo-inmortal') {
-      // Three layered ghostly pixel files floating above pedestal
       var ghosts = [
-        { x: 70, y: 36, body: '#28456c', rim: '#7ec0e8', lbl: '_old' },
-        { x: 124, y: 34, body: '#2e5575', rim: '#99e6f0', lbl: '_v2' },
-        { x: 96, y: 22, body: '#376c82', rim: '#d9fbff', lbl: 'final2' },
+        { x: 70, y: 36, ph: 0, body: '#363b69', rim: '#88c2f0', lbl: '_old' },
+        { x: 124, y: 34, ph: 2.1, body: '#355175', rim: '#99e6f0', lbl: '_v2' },
+        { x: 96, y: 22, ph: 4.2, body: '#396b82', rim: '#e0fcff', lbl: 'final2' },
       ];
       ghosts.forEach(function (g) {
-        box(ctx, g.x, g.y, 44, 54, g.body);
-        box(ctx, g.x, g.y, 34, 2, g.rim);
-        box(ctx, g.x, g.y, 2, 54, g.rim);
-        box(ctx, g.x + 34, g.y, 10, 10, g.rim);
-        // Ghost eyes
-        box(ctx, g.x + 12, g.y + 20, 5, 6, '#091426');
-        box(ctx, g.x + 26, g.y + 20, 5, 6, '#091426');
-        box(ctx, g.x + 13, g.y + 21, 2, 2, '#d9fbff');
-        box(ctx, g.x + 27, g.y + 21, 2, 2, '#d9fbff');
-        // Ghost wavy hem
-        box(ctx, g.x + 6, g.y + 52, 8, 4, '#0b1830');
-        box(ctx, g.x + 24, g.y + 52, 8, 4, '#0b1830');
+        var fy = Math.round(g.y + Math.sin(t * 2.4 + g.ph) * 4);
+        box(ctx, g.x, fy, 44, 54, g.body);
+        box(ctx, g.x, fy, 34, 2, g.rim);
+        box(ctx, g.x, fy, 2, 54, g.rim);
+        box(ctx, g.x + 34, fy, 10, 10, g.rim);
+        box(ctx, g.x + 12, fy + 20, 5, 6, '#091426');
+        box(ctx, g.x + 26, fy + 20, 5, 6, '#091426');
+        box(ctx, g.x + 13, fy + 21, 2, 2, '#d9fbff');
+        box(ctx, g.x + 27, fy + 21, 2, 2, '#d9fbff');
+        box(ctx, g.x + 6, fy + 52, 8, 4, '#130c24');
+        box(ctx, g.x + 24, fy + 52, 8, 4, '#130c24');
         ctx.fillStyle = '#ffe596';
         ctx.font = 'bold 8px Consolas, monospace';
-        ctx.fillText(g.lbl, g.x + 6, g.y + 44);
+        ctx.fillText(g.lbl, g.x + 6, fy + 44);
       });
     } else if (wingId === 'madrugada-panico') {
-      // Glowing retro digital alarm clock frozen at author's local hour + steaming coffee
-      var clockLabel =
+      var rawClock =
         (exhibit && exhibit.evidence && exhibit.evidence.localTime && exhibit.evidence.localTime.slice(0, 5)) ||
         '03:42';
-      // Window moon on top-right
+      var showColon = Math.floor(t * 2) % 2 === 0;
+      var clockLabel = showColon ? rawClock : rawClock.replace(':', ' ');
       disc(ctx, 196, 30, 10, '#ffe394');
-      disc(ctx, 200, 27, 9, '#122243');
-      // Alarm clock chassis
-      box(ctx, 64, 42, 92, 48, '#233252');
+      disc(ctx, 200, 27, 9, '#221335');
+      box(ctx, 64, 42, 92, 48, '#2b2447');
       box(ctx, 66, 40, 88, 4, '#ffcf72');
       box(ctx, 74, 34, 20, 6, '#e04f56');
       box(ctx, 72, 50, 76, 32, '#140910');
@@ -475,46 +650,58 @@
       ctx.fillStyle = '#ff5a5f';
       ctx.font = 'bold 22px Consolas, monospace';
       ctx.fillText(clockLabel, 78, 73);
-      // Coffee mug with pixel steam
-      box(ctx, 166, 68, 22, 22, '#e8dcc4');
-      box(ctx, 188, 73, 5, 11, '#e8dcc4');
-      box(ctx, 188, 75, 3, 7, '#0d1b36');
+      // Coffee mug with rising animated steam
+      box(ctx, 166, 68, 22, 22, '#f0e2c8');
+      box(ctx, 188, 73, 5, 11, '#f0e2c8');
+      box(ctx, 188, 75, 3, 7, '#160d26');
       box(ctx, 169, 71, 16, 4, '#5a2e1f');
-      box(ctx, 173, 56, 2, 9, '#c7d9f5');
-      box(ctx, 180, 52, 2, 12, '#c7d9f5');
+      var st1 = Math.round((t * 14) % 14);
+      var st2 = Math.round(((t * 14) + 7) % 14);
+      box(ctx, 173 + Math.round(Math.sin(t * 3) * 1.5), 64 - st1, 2, 5, '#e8d8f5');
+      box(ctx, 180 + Math.round(Math.cos(t * 3) * 1.5), 64 - st2, 2, 5, '#e8d8f5');
     } else if (wingId === 'borrar-y-pegar') {
-      // Pixel tombstone rising from trash bin with golden Revert <-> Re-add arrows
-      box(ctx, 94, 36, 52, 58, '#4a5c7e');
-      box(ctx, 98, 30, 44, 64, '#657aa1');
-      box(ctx, 102, 26, 36, 6, '#8da4cc');
-      box(ctx, 120, 26, 22, 68, '#435578');
+      var swing = Math.round(Math.sin(t * 2.5) * 6);
+      box(ctx, 94 + swing, 36, 52, 58, '#4e4c73');
+      box(ctx, 98 + swing, 30, 44, 64, '#6b6594');
+      box(ctx, 102 + swing, 26, 36, 6, '#9c94c9');
+      box(ctx, 120 + swing, 26, 22, 68, '#47436b');
       ctx.fillStyle = '#fff5d4';
       ctx.font = 'bold 10px Consolas, monospace';
-      ctx.fillText('R.I.P.', 103, 52);
+      ctx.fillText('R.I.P.', 103 + swing, 52);
       ctx.fillStyle = '#99f0da';
       ctx.font = 'bold 8px Consolas, monospace';
-      ctx.fillText('REVERT', 105, 68);
+      ctx.fillText('REVERT', 105 + swing, 68);
       ctx.fillStyle = '#ffb3a8';
-      ctx.fillText('RE-ADD', 105, 80);
-      // Ping-pong pixel arrows
-      box(ctx, 52, 54, 32, 4, '#ffd264');
-      box(ctx, 56, 50, 4, 12, '#ffd264');
-      box(ctx, 156, 68, 32, 4, '#99f0da');
-      box(ctx, 180, 64, 4, 12, '#99f0da');
+      ctx.fillText('RE-ADD', 105 + swing, 80);
+      box(ctx, 48, 54, 32, 4, '#ffd264');
+      box(ctx, 52, 50, 4, 12, '#ffd264');
+      box(ctx, 160, 68, 32, 4, '#99f0da');
+      box(ctx, 184, 64, 4, 12, '#99f0da');
     } else {
-      // Armored pixel vault door with spinning steel handle & hazard tape
-      box(ctx, 76, 18, 88, 76, '#36222c');
-      box(ctx, 80, 22, 80, 68, '#22141c');
+      // Vault door with animated laser scan & pulsing alarm
+      box(ctx, 76, 18, 88, 76, '#3b202d');
+      box(ctx, 80, 22, 80, 68, '#22121d');
       box(ctx, 80, 22, 80, 2, '#f0545a');
-      disc(ctx, 120, 52, 20, '#4f3540');
+      disc(ctx, 120, 52, 20, '#543242');
       disc(ctx, 120, 52, 16, '#1a0f16');
-      box(ctx, 118, 36, 4, 32, '#ffd068');
-      box(ctx, 104, 50, 32, 4, '#ffd068');
+      // Subtle animated wheel spokes
+      if (Math.floor(t * 2) % 2 === 0) {
+        box(ctx, 118, 36, 4, 32, '#ffd068');
+        box(ctx, 104, 50, 32, 4, '#ffd068');
+      } else {
+        box(ctx, 109, 41, 22, 22, '#ffd068');
+        disc(ctx, 120, 52, 10, '#1a0f16');
+        box(ctx, 118, 36, 4, 32, '#ffd068');
+      }
       disc(ctx, 120, 52, 5, '#e85258');
+      // Sweeping crimson laser line
+      var laserY = 26 + Math.round(((Math.sin(t * 2.4) + 1) / 2) * 44);
+      box(ctx, 82, laserY, 76, 1, '#ff4757cc');
       // Pulsing alarm beacon
-      glow(ctx, 150, 30, 14, '#ff404899');
-      box(ctx, 148, 28, 5, 5, '#ff595e');
-      // Hazard black & yellow censorship bar
+      var alarmOn = Math.sin(t * 5) > 0;
+      if (alarmOn) glow(ctx, 150, 30, 16, '#ff4048aa');
+      box(ctx, 148, 28, 5, 5, alarmOn ? '#ff6266' : '#8a232b');
+      // Hazard bar
       for (var hx = 74; hx < 166; hx += 12) {
         box(ctx, hx, 76, 6, 10, '#ffd052');
         box(ctx, hx + 6, 76, 6, 10, '#160d12');
@@ -524,17 +711,74 @@
       ctx.font = 'bold 7px Consolas, monospace';
       ctx.fillText('CENSURADO', 98, 83);
     }
+
+    ctx.restore();
   }
 
-  function init(canvasEl, marqueeEl) {
+  function stopDioramaLoop() {
+    if (dioramaRaf && typeof global.cancelAnimationFrame === 'function') {
+      global.cancelAnimationFrame(dioramaRaf);
+    }
+    dioramaRaf = 0;
+    dioramaCanvas = null;
+  }
+
+  function paintExhibitDiorama(canvasEl, wingId, exhibit) {
+    stopDioramaLoop();
+    if (!canvasEl || !canvasEl.getContext) return;
+    canvasEl.width = 240;
+    canvasEl.height = 140;
+    dioramaCanvas = canvasEl;
+    dioramaWing = wingId;
+    dioramaExhibit = exhibit;
+    dioramaShake = 0;
+    var ctx = canvasEl.getContext('2d');
+
+    function step() {
+      if (!dioramaCanvas || !dioramaCanvas.isConnected) {
+        stopDioramaLoop();
+        return;
+      }
+      dioramaTime += 0.032;
+      if (dioramaShake > 0) dioramaShake = Math.max(0, dioramaShake - 0.08);
+      drawDioramaFrame(ctx, dioramaWing, dioramaExhibit, dioramaTime, dioramaShake);
+      if (!reducedMotion && typeof global.requestAnimationFrame === 'function') {
+        dioramaRaf = global.requestAnimationFrame(step);
+      }
+    }
+    drawDioramaFrame(ctx, wingId, exhibit, dioramaTime, 0);
+    if (!reducedMotion && typeof global.requestAnimationFrame === 'function') {
+      dioramaRaf = global.requestAnimationFrame(step);
+    }
+  }
+
+  function shakeDiorama() {
+    dioramaShake = 1.0;
+    if (reducedMotion && dioramaCanvas && dioramaCanvas.getContext) {
+      drawDioramaFrame(dioramaCanvas.getContext('2d'), dioramaWing, dioramaExhibit, dioramaTime + 0.5, 0);
+    }
+  }
+
+  function init(canvasEl, fxEl, marqueeEl) {
     hallCanvas = canvasEl;
+    fxCanvas = fxEl;
+    reducedMotion =
+      typeof global.matchMedia === 'function' &&
+      global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (hallCanvas && hallCanvas.getContext) {
       pen = hallCanvas.getContext('2d');
+      if (fxCanvas && fxCanvas.getContext) fxPen = fxCanvas.getContext('2d');
       paintHall();
       if (typeof global.ResizeObserver === 'function') {
         new global.ResizeObserver(paintHall).observe(hallCanvas);
       } else {
         global.addEventListener('resize', paintHall);
+      }
+      if (!reducedMotion && typeof global.requestAnimationFrame === 'function') {
+        rafId = global.requestAnimationFrame(tick);
+      } else {
+        renderFx(0.016);
       }
     }
     if (marqueeEl) {
@@ -546,14 +790,21 @@
     init: init,
     setSpotlight: function (idx) {
       activeGiftIndex = typeof idx === 'number' ? idx : -1;
-      paintHall();
     },
-    setHover: function () {},
-    setSweaterMode: function (enabled) {
-      sweaterMode = Boolean(enabled);
-      paintHall();
+    setAbsolvedRatio: function (ratio) {
+      absolvedRatio = Math.max(0, Math.min(1, Number(ratio) || 0));
+    },
+    triggerTreeBurst: triggerTreeBurst,
+    triggerShootingStar: triggerShootingStar,
+    triggerConfettiAt: triggerConfettiAt,
+    spawnPointerSparkle: function (clientX, clientY) {
+      if (reducedMotion) return;
+      var pt = toSceneCoords(clientX, clientY);
+      spawnSparkles(pt.x, pt.y, 1, ['#fff8d4', '#ffd268', '#ffdce8']);
     },
     paintExhibitDiorama: paintExhibitDiorama,
+    shakeDiorama: shakeDiorama,
+    stopDioramaLoop: stopDioramaLoop,
     redraw: paintHall,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
