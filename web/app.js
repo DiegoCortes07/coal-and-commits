@@ -1,7 +1,7 @@
 /* ==========================================================================
-   El Museo de los Horrores — Interactive Festive Pixel Museum Controller
-   Permanent warm holiday aesthetic with 6 wrapped gifts (no sweaters, no clock)
-   Interactive sky/tree/moon FX, confetti, animated dioramas, quick dilemma quiz
+   Coal & Commits — Interactive Festive Pixel Gallery Controller (English)
+   Warm winter twilight scene · 6 wrapped pixel gifts under the tree
+   Live scene FX, confetti, animated dioramas, quick engineering dilemmas
    Zero external dependencies · Classic IIFE (works over file:// and HTTP)
    ========================================================================== */
 (function (global) {
@@ -11,69 +11,76 @@
   var STORAGE_OPENED = 'museo-opened-gifts-v1';
   var STORAGE_QUIZ = 'museo-quiz-v1';
 
+  var SEVERITY_DISPLAY = {
+    critica: 'CRITICAL',
+    alta: 'HIGH',
+    media: 'MEDIUM',
+    baja: 'LOW',
+  };
+
   var SHORT_GIFT_LABELS = {
-    'gran-commit-unico': '01 MONOLITO',
-    'fix-eterno': '02 FIX ETERNO',
+    'gran-commit-unico': '01 MONOLITH',
+    'fix-eterno': '02 ETERNAL FIX',
     'archivo-inmortal': '03 FINAL_V2',
-    'madrugada-panico': '04 03:42 AM',
-    'borrar-y-pegar': '05 REVERT',
-    'boveda-censurada': '06 BÓVEDA',
+    'madrugada-panico': '04 3 AM PANIC',
+    'borrar-y-pegar': '05 REVERT LOOP',
+    'boveda-censurada': '06 THE VAULT',
   };
 
   var TREE_QUIPS = [
-    'El curador dice: cada commit absuelto hace brillar más la estrella del árbol.',
-    'Dicen que si tocas la estrella 3 veces, tus próximos PRs pasan CI al primer intento.',
-    'El Sprite patrulla tus repos en silencio, sin guardar ni una sola contraseña en disco.',
-    '¿Un commit llamado "update" en Nochebuena? El museo nunca olvida.',
+    'Curator note: every absolved commit makes the Christmas star shine a little brighter.',
+    'Legend says clicking the star three times makes your next CI pipeline pass on the first try.',
+    'The Sprite patrols your public repos quietly — zero tokens or credentials ever touch disk.',
+    'A commit named "update" on Christmas Eve? Santa definitely keeps git log.',
   ];
 
   var MOON_QUIPS = [
-    'Pide un deseo: que nunca más despliegues a producción a las 03:42 AM.',
-    'Estrella fugaz detectada: ideal para recordar que Git tiene ramas y no hace falta "final_v2".',
-    'Bajo esta luna nacieron los mejores hotfixes… y las peores resacas de ingeniería.',
+    'Make a holiday wish: never ship an unreviewed hotfix to production at 3:42 AM again.',
+    'Shooting star spotted — a gentle reminder that Git has branches so you never need "final_v2".',
+    'Beneath this moon the bravest hotfixes were born… and the finest postmortems followed.',
   ];
 
   var WING_DILEMMAS = {
     'gran-commit-unico': {
-      question: 'Tienes 10 archivos modificados en 3 módulos distintos antes de cerrar el día. ¿Qué haces?',
+      question: 'You have 10 edited files across 3 unrelated modules before signing off. What do you do?',
       options: [
-        { id: 'a', label: 'git add . && git commit -m "update"', correct: false, feedback: '¡Directo a la Sala I! Un monolito sin contexto hace imposible revisar o revertir.' },
-        { id: 'b', label: 'Separar por intención con git add -p y Conventional Commits', correct: true, feedback: '¡Exacto! Commits atómicos hacen que git blame y los code reviews sean una delicia.' },
+        { id: 'a', label: 'git add . && git commit -m "update"', correct: false, feedback: 'Straight onto the Naughty List! A giant monolith makes code review and reverts painful.' },
+        { id: 'b', label: 'Split by intent with git add -p and Conventional Commits', correct: true, feedback: 'Spot on! Atomic commits keep git blame readable and pull requests effortless to review.' },
       ],
     },
     'fix-eterno': {
-      question: 'Tu arreglo en producción falló dos veces seguidas en CI. ¿Cuál es el siguiente paso?',
+      question: 'Your fix just failed CI twice in a row. What is your next move?',
       options: [
-        { id: 'a', label: 'Empujar "fix3 ahora si" esperando que esta vez pase', correct: false, feedback: 'Así nacen las rachas eternas de la Sala II. El historial se vuelve ruido.' },
-        { id: 'b', label: 'Reproducir local con un test RED→GREEN antes de hacer push', correct: true, feedback: '¡Bien! Un solo commit verificado vale por diez "otra vez".' },
+        { id: 'a', label: 'Push "fix3 pls work" and cross your fingers', correct: false, feedback: 'That is how Wing II streaks are born — pure commit-history noise.' },
+        { id: 'b', label: 'Reproduce locally with a failing RED→GREEN test before pushing', correct: true, feedback: 'Nice! One verified commit beats ten "trying again" pushes.' },
       ],
     },
     'archivo-inmortal': {
-      question: 'Necesitas guardar una versión anterior de hero.css por si hay que volver atrás.',
+      question: 'You want to keep an older version of hero.css just in case you need to roll back.',
       options: [
-        { id: 'a', label: 'Crear hero_old.css y hero_final_v2.css en el repo', correct: false, feedback: '¡Fantasma invocado! En 2 semanas nadie sabrá qué archivo importa la app.' },
-        { id: 'b', label: 'Usar una rama o tag en Git y dejar un único hero.css', correct: true, feedback: '¡Correcto! Git ya guarda cada versión sin duplicar archivos muertos.' },
+        { id: 'a', label: 'Commit hero_old.css and hero_final_v2.css alongside it', correct: false, feedback: 'Ghost files summoned! Two weeks later nobody knows which stylesheet is actually live.' },
+        { id: 'b', label: 'Use a Git branch or tag and keep a single clean hero.css', correct: true, feedback: 'Exactly right — Git already stores every historical version for free.' },
       ],
     },
     'madrugada-panico': {
-      question: 'Son las 03:42 AM y detectas un bug no crítico en un módulo sensible.',
+      question: 'It is 3:42 AM and you spot a non-critical bug in a sensitive checkout module.',
       options: [
-        { id: 'a', label: 'Hotfix directo a main sin pruebas ni revisión', correct: false, feedback: 'La fatiga de madrugada multiplica regresiones. ¡Hola, Sala IV!' },
-        { id: 'b', label: 'Mitigar con feature flag / rollback y corregir en horario despierto', correct: true, feedback: '¡Excelente criterio! Dormir salva más despliegues que el café de las 3 AM.' },
+        { id: 'a', label: 'Push a direct hotfix to main with zero tests or review', correct: false, feedback: 'Sleep deprivation multiplies regressions. Welcome to Wing IV!' },
+        { id: 'b', label: 'Mitigate via feature flag / rollback and ship the fix well-rested', correct: true, feedback: 'Great judgment! Sleep saves more deployments than 3 AM espresso.' },
       ],
     },
     'borrar-y-pegar': {
-      question: 'Un cambio recién integrado rompió una vista y no está clara la causa raíz.',
+      question: 'A freshly merged change broke a page and the root cause is still unclear.',
       options: [
-        { id: 'a', label: 'Revertir, re-revertir y volver a pegar archivos a mano', correct: false, feedback: 'El péndulo de la Sala V confunde el historial y reintroduce bugs.' },
-        { id: 'b', label: 'Un revert limpio + git bisect en rama aparte antes de re-aplicar', correct: true, feedback: '¡Impecable! Una sola reversión ordenada y diagnóstico reproducible.' },
+        { id: 'a', label: 'Revert, re-revert, and manually copy-paste files back in', correct: false, feedback: 'The Wing V pendulum confuses git history and silently reintroduces bugs.' },
+        { id: 'b', label: 'Do one clean revert + git bisect on a branch before re-applying', correct: true, feedback: 'Clean! One orderly revert followed by reproducible root-cause debugging.' },
       ],
     },
     'boveda-censurada': {
-      question: 'Acabas de subir una clave real en .env.production a un repositorio público.',
+      question: 'You accidentally pushed a live API key in .env.production to a public repo.',
       options: [
-        { id: 'a', label: 'Borrar la línea en otro commit y hacer git push', correct: false, feedback: 'La clave sigue viva en el historial de Git para siempre. Nunca basta con borrarla.' },
-        { id: 'b', label: 'Rotar la clave YA + purgar historial + moverla al gateway del Sprite', correct: true, feedback: '¡Perfecto! Rotación inmediata primero; y con Sprites Connectors nunca toca el repo.' },
+        { id: 'a', label: 'Delete the line in a follow-up commit and git push', correct: false, feedback: 'The key stays in Git history forever — bots scrape public pushes within seconds.' },
+        { id: 'b', label: 'Rotate the key NOW + purge history + move it to a Sprite Connector', correct: true, feedback: 'Textbook! Rotate immediately, scrub history, and keep secrets in the gateway.' },
       ],
     },
   };
@@ -83,13 +90,13 @@
     serverLive: false,
     openedWings: {},
     absolvedMap: {},
-    quizMap: {}, // { [wingId]: optionId }
+    quizMap: {},
     openExhibitId: null,
     activeStep: 'audio',
     searchQuery: '',
     searchSeverity: 'all',
     searchStatus: 'all',
-    searchModeLabel: 'ÍNDICE LOCAL',
+    searchModeLabel: 'LOCAL INDEX',
     tourActive: false,
     tourOrder: [],
     tourIndex: 0,
@@ -129,9 +136,13 @@
 
   function formatRedactedExcerpt(text) {
     var escaped = escapeHtml(text || '');
-    return escaped.replace(/\[CENSURADO[^\]]*\]/g, function (match) {
+    return escaped.replace(/\[(?:REDACTED|CENSURADO)[^\]]*\]/g, function (match) {
       return '<mark class="redaction-chip">' + match + '</mark>';
     });
+  }
+
+  function formatSeverity(sev) {
+    return SEVERITY_DISPLAY[sev] || String(sev || '').toUpperCase();
   }
 
   // ---------------------------------------------------------------------------
@@ -168,13 +179,13 @@
     el.textContent = text;
     el.hidden = false;
     if (bubbleTimer) clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(function () { el.hidden = true; }, 4200);
+    bubbleTimer = setTimeout(function () { el.hidden = true; }, 4400);
   }
 
   function copyText(text, okMsg) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       navigator.clipboard.writeText(text).then(
-        function () { showToast(okMsg || 'Copiado'); },
+        function () { showToast(okMsg || 'Copied'); },
         function () { fallbackCopy(text, okMsg); },
       );
     } else {
@@ -193,9 +204,9 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast(okMsg || 'Copiado');
+      showToast(okMsg || 'Copied');
     } catch (_err) {
-      showToast('No se pudo copiar automáticamente');
+      showToast('Could not copy automatically');
     }
   }
 
@@ -239,8 +250,8 @@
     if (!r) return;
 
     var sourceNames = {
-      demo: 'DEMO REPRODUCIBLE',
-      local: 'REPOS LOCALES',
+      demo: 'REPRODUCIBLE DEMO',
+      local: 'LOCAL REPOS',
       github: 'FLY.IO SPRITE · GITHUB',
     };
     var srcEl = document.getElementById('source-label');
@@ -259,9 +270,9 @@
     var absCount = countAbsolvedExhibits();
 
     var oEl = document.getElementById('opened-counter');
-    if (oEl) oEl.textContent = openedCount + '/' + wings.length + ' REGALOS ABIERTOS';
+    if (oEl) oEl.textContent = openedCount + '/' + wings.length + ' GIFTS OPENED';
     var aEl = document.getElementById('absolved-counter');
-    if (aEl) aEl.textContent = absCount + '/' + totalEx + ' ABSUELTAS';
+    if (aEl) aEl.textContent = absCount + '/' + totalEx + ' ABSOLVED';
 
     if (global.MuseoScene && typeof global.MuseoScene.setAbsolvedRatio === 'function') {
       global.MuseoScene.setAbsolvedRatio(totalEx > 0 ? absCount / totalEx : 0);
@@ -279,7 +290,7 @@
     }
     var ex = list[0];
     peek.innerHTML =
-      '<span>SALA ' +
+      '<span>WING ' +
       escapeHtml(wing.roman) +
       ' · ' +
       escapeHtml(wing.title.toUpperCase()) +
@@ -331,7 +342,7 @@
           escapeHtml(wing.id) +
           '" data-idx="' +
           idx +
-          '" aria-label="Abrir regalo ' +
+          '" aria-label="Unwrap gift ' +
           (idx + 1) +
           ': ' +
           escapeHtml(wing.title) +
@@ -343,7 +354,7 @@
           escapeHtml(shortTag) +
           '</span>' +
           '<span class="gift-count">' +
-          (count === 1 ? '1 PIEZA' : count + ' PIEZAS') +
+          (count === 1 ? '1 EXHIBIT' : count + ' EXHIBITS') +
           '</span>' +
           '</button>'
         );
@@ -368,7 +379,7 @@
       btn.addEventListener('click', function (ev) {
         var list = getExhibitsForWing(wingId);
         if (!list.length) {
-          showToast('Este regalo aún no tiene piezas catalogadas.');
+          showToast('No exhibits catalogued in this gift yet.');
           return;
         }
         var rect = btn.getBoundingClientRect();
@@ -390,12 +401,12 @@
     var wing = getWingMeta(wingId);
     var list = getExhibitsForWing(wingId);
     if (!list.length) {
-      el.textContent = wing.title.toUpperCase() + ' — SIN HALLAZGOS';
+      el.textContent = wing.title.toUpperCase() + ' — NO EXHIBITS FOUND';
       return;
     }
     var ex = list[0];
     el.textContent =
-      'DESENVOLVER ' +
+      'UNWRAP ' +
       ex.catalogNumber +
       ' · ' +
       wing.title.toUpperCase() +
@@ -411,21 +422,19 @@
     if (!el) return;
     if (state.tourActive && state.tourOrder[state.tourIndex]) {
       var cur = state.tourOrder[state.tourIndex];
-      el.textContent = 'VISITA GUIADA · ' + cur.catalogNumber + ' — ' + cur.title.toUpperCase();
+      el.textContent = 'GUIDED TOUR · ' + cur.catalogNumber + ' — ' + cur.title.toUpperCase();
       return;
     }
-    el.textContent = 'ELIGE UN REGALO (1–6) O TOCA LA ESTRELLA Y LA LUNA';
+    el.textContent = 'PICK A GIFT (1–6) OR CLICK THE STAR & MOON';
   }
 
   // ---------------------------------------------------------------------------
-  // Native <dialog> Helpers
+  // Native <dialog> Helpers (Preserves openExhibitId when stepping between pieces!)
   // ---------------------------------------------------------------------------
 
   function closeDialogById(id) {
     var dlg = document.getElementById(id);
-    if (dlg && dlg.open) {
-      dlg.close();
-    }
+    if (dlg && dlg.open) dlg.close();
     if (id === 'exhibit-dialog' && (!dlg || !dlg.open)) {
       state.openExhibitId = null;
       if (global.MuseoScene && typeof global.MuseoScene.stopDioramaLoop === 'function') {
@@ -473,16 +482,16 @@
     var isVault = ex.wing === 'boveda-censurada';
 
     var parcelNum = document.getElementById('dialog-parcel-num');
-    if (parcelNum) parcelNum.textContent = ex.catalogNumber + ' · ' + String(ex.severity || '').toUpperCase();
+    if (parcelNum) parcelNum.textContent = ex.catalogNumber + ' · ' + formatSeverity(ex.severity);
     var wingTag = document.getElementById('dialog-wing-tag');
-    if (wingTag) wingTag.textContent = 'SALA ' + wing.roman + ' · ' + wing.title.toUpperCase();
+    if (wingTag) wingTag.textContent = 'WING ' + wing.roman + ' · ' + wing.title.toUpperCase();
     var srcTag = document.getElementById('dialog-source-tag');
     if (srcTag) srcTag.textContent = ex.evidence.repo + '@' + ex.evidence.shortSha;
 
     var pieceTabs = '';
     if (wingExhibits.length > 1) {
       pieceTabs =
-        '<div class="piece-tabs" role="group" aria-label="Piezas en este regalo">' +
+        '<div class="piece-tabs" role="group" aria-label="Exhibits in this gift">' +
         wingExhibits
           .map(function (item) {
             return (
@@ -504,7 +513,7 @@
     var commitHref = safeGitHubUrl(ex.evidence && ex.evidence.commitUrl);
     var ag = ex.audioguide || {};
     var durStr = global.MuseoAudio ? global.MuseoAudio.formatTime(ag.estimatedSeconds || 20) : '00:20';
-    var audioLabel = ag.file ? 'DEEPGRAM AURA-2' : 'VOZ NAVEGADOR';
+    var audioLabel = ag.file ? 'DEEPGRAM AURA-2' : 'BROWSER VOICE';
     var voices =
       global.MuseoAudio && typeof global.MuseoAudio.getVoices === 'function'
         ? global.MuseoAudio.getVoices()
@@ -516,10 +525,10 @@
     var voiceOptionsHtml =
       '<option value="auto"' +
       (currentVoicePref === 'auto' ? ' selected' : '') +
-      '>Voz automática (mejor neural)</option>' +
+      '>Auto voice (best neural)</option>' +
       '<option value="silent"' +
       (currentVoicePref === 'silent' ? ' selected' : '') +
-      '>Solo subtítulos (sin voz robótica)</option>' +
+      '>Subtitles only (no speech)</option>' +
       voices
         .map(function (v) {
           return (
@@ -574,7 +583,7 @@
           escapeHtml(cmd) +
           '</code><button type="button" class="mini-btn" data-copy-cmd="' +
           i +
-          '">COPIAR</button></div>'
+          '">COPY</button></div>'
         );
       })
       .join('');
@@ -596,7 +605,6 @@
       })
       .join('');
 
-    // Interactive mini-dilemma ("¿Qué harías tú?")
     var dilemma = WING_DILEMMAS[ex.wing];
     var pickedOpt = state.quizMap[ex.wing] || null;
     var dilemmaHtml = '';
@@ -604,7 +612,7 @@
       var pickedObj = dilemma.options.find(function (o) { return o.id === pickedOpt; });
       dilemmaHtml =
         '<div class="quiz-box">' +
-        '<div class="quiz-title">✦ Reto rápido del curador · ¿Qué harías tú?</div>' +
+        '<div class="quiz-title">✦ Quick Curator Challenge · What would you do?</div>' +
         '<p class="dialog-copy">' +
         escapeHtml(dilemma.question) +
         '</p>' +
@@ -641,7 +649,7 @@
     if (!body) return;
 
     body.innerHTML =
-      // LEFT COLUMN: Cream Holiday Postcard & Origin
+      // LEFT COLUMN: Cream Holiday Postcard & Commit Origin
       '<section class="letter">' +
       '<div class="repo-label">' +
       escapeHtml(ex.evidence.repo) +
@@ -654,7 +662,7 @@
       (isVault ? ' is-vault' : '') +
       '">' +
       '<div class="postmark"><span>' +
-      escapeHtml(isVault ? 'BÓVEDA CENSURADA' : 'NOTA DEL CURADOR') +
+      escapeHtml(isVault ? 'SEALED VAULT' : 'CURATOR POSTCARD') +
       '</span><time>' +
       escapeHtml(ex.evidence.localTime || String(ex.evidence.date || '').slice(0, 10)) +
       '</time></div>' +
@@ -669,41 +677,41 @@
       '</div>' +
       '<div class="origin-line"><span>Commit:</span><code>' +
       escapeHtml(ex.evidence.shortSha) +
-      '</code><button type="button" id="btn-copy-sha" class="mini-btn">COPIAR SHA</button>' +
+      '</code><button type="button" id="btn-copy-sha" class="mini-btn">COPY SHA</button>' +
       (commitHref
-        ? '<a href="' + escapeHtml(commitHref) + '" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>'
+        ? '<a href="' + escapeHtml(commitHref) + '" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>'
         : '') +
       '</div>' +
       (absolved
-        ? '<span class="stamp-badge">✓ PIEZA ABSUELTA</span>'
+        ? '<span class="stamp-badge">✓ EXHIBIT ABSOLVED</span>'
         : isVault
-          ? '<span class="stamp-badge is-critica">CENSURADO EN ORIGEN · 0 SECRETOS EXPUESTOS</span>'
+          ? '<span class="stamp-badge is-critica">REDACTED AT INGESTION · 0 SECRETS EXPOSED</span>'
           : '') +
       '</section>' +
       // RIGHT COLUMN: 3-Step Animated Diorama & Interactive Stage
-      '<section class="arcade-panel" aria-label="Inspección del regalo">' +
-      '<nav class="timeline" aria-label="Pasos de inspección">' +
+      '<section class="arcade-panel" aria-label="Exhibit inspection">' +
+      '<nav class="timeline" aria-label="Inspection steps">' +
       '<button type="button" data-step="audio" aria-pressed="' +
       (state.activeStep === 'audio' ? 'true' : 'false') +
-      '">01 <span>Audioguía</span></button>' +
+      '">01 <span>Audioguide</span></button>' +
       '<button type="button" data-step="evidence" aria-pressed="' +
       (state.activeStep === 'evidence' ? 'true' : 'false') +
-      '">02 <span>Evidencia</span></button>' +
+      '">02 <span>Evidence</span></button>' +
       '<button type="button" data-step="lesson" aria-pressed="' +
       (state.activeStep === 'lesson' ? 'true' : 'false') +
-      '">03 <span>Lección</span></button>' +
+      '">03 <span>Lesson</span></button>' +
       '</nav>' +
-      // Step 1: Live Animated Pixel Diorama + Audioguide
+      // Step 1: Animated Pixel Diorama + Audioguide
       '<div class="step-panel" data-panel="audio"' +
       (state.activeStep !== 'audio' ? ' hidden' : '') +
       '>' +
-      '<div class="diorama-frame" id="diorama-frame" title="Haz clic para agitar el diorama">' +
+      '<div class="diorama-frame" id="diorama-frame" title="Click to shake the diorama">' +
       '<canvas id="exhibit-canvas" width="240" height="140" aria-hidden="true"></canvas>' +
-      '<span class="diorama-shake-hint">CLIC PARA AGITAR</span>' +
+      '<span class="diorama-shake-hint">CLICK TO SHAKE</span>' +
       '</div>' +
       '<div class="audio-box">' +
       '<div class="audio-row">' +
-      '<button type="button" id="stage-audio-play" class="audio-play">▶ ESCUCHAR AUDIOGUÍA</button>' +
+      '<button type="button" id="stage-audio-play" class="audio-play">▶ PLAY AUDIOGUIDE</button>' +
       '<button type="button" id="stage-audio-speed" class="audio-speed">1.0x</button>' +
       '<span id="stage-audio-time" class="muted-mono">00:00 / ' +
       escapeHtml(durStr) +
@@ -714,11 +722,11 @@
       '</div>' +
       '<div class="audio-track"><div id="stage-audio-fill" class="audio-fill"></div></div>' +
       (!ag.file
-        ? '<div class="voice-picker-row"><label for="stage-audio-voice" class="muted-mono">VOZ:</label>' +
+        ? '<div class="voice-picker-row"><label for="stage-audio-voice" class="muted-mono">VOICE:</label>' +
           '<select id="stage-audio-voice" class="voice-select">' +
           voiceOptionsHtml +
           '</select></div>' +
-          '<p class="voice-hint">Modo offline: elige una voz ★ Natural/Google o «Solo subtítulos». En Fly.io Sprite usa Deepgram Aura-2 en MP3.</p>'
+          '<p class="voice-hint">Offline demo uses your browser voice (pick a ★ Natural/Google voice or Subtitles only). Inside a Fly.io Sprite it generates Deepgram Aura-2 MP3 audio.</p>'
         : '') +
       '<p id="stage-audio-script" class="audio-script">' +
       escapeHtml(ag.script || '') +
@@ -730,10 +738,10 @@
       (state.activeStep !== 'evidence' ? ' hidden' : '') +
       '>' +
       '<div class="kv-grid">' +
-      '<div class="kv-cell"><span>Mensaje del commit</span><strong>' +
+      '<div class="kv-cell"><span>Commit message</span><strong>' +
       formatRedactedExcerpt(ex.evidence.subject) +
       '</strong></div>' +
-      '<div class="kv-cell"><span>Reloj local / Vergüenza</span><strong>' +
+      '<div class="kv-cell"><span>Author local clock / Score</span><strong>' +
       escapeHtml(ex.evidence.localTime || ex.evidence.date) +
       ' · ' +
       escapeHtml(ex.shameScore) +
@@ -751,7 +759,7 @@
       '>' +
       dilemmaHtml +
       '<h3 class="lesson-h3">' +
-      escapeHtml(lesson.title || 'Lección de ingeniería') +
+      escapeHtml(lesson.title || 'Engineering lesson') +
       '</h3>' +
       '<p class="dialog-copy">' +
       escapeHtml(lesson.summary || '') +
@@ -764,7 +772,7 @@
           '</div>'
         : '') +
       cmdsHtml +
-      '<div class="abs-meter-row"><span>PROGRESO DE ABSOLUCIÓN</span><div class="abs-meter-bar"><div class="abs-meter-fill" style="width:' +
+      '<div class="abs-meter-row"><span>ABSOLUTION PROGRESS</span><div class="abs-meter-bar"><div class="abs-meter-fill" style="width:' +
       pctDone +
       '%"></div></div><span>' +
       doneCount +
@@ -774,20 +782,20 @@
       '<div class="check-list">' +
       checksHtml +
       '</div>' +
-      '<details class="share-details"><summary>Placa compartible para @flydotio (SVG + texto)</summary>' +
+      '<details class="share-details"><summary>Shareable @flydotio postcard (SVG + copy)</summary>' +
       '<div class="share-body">' +
       postcardSvg +
       '<textarea readonly>' +
       escapeHtml(shareSnippet) +
       '</textarea>' +
       '<div class="audio-row">' +
-      '<button type="button" id="btn-copy-share" class="flat-btn">COPIAR TEXTO @FLYDOTIO</button>' +
-      '<button type="button" id="btn-download-svg" class="flat-btn">DESCARGAR PLACA .SVG</button>' +
+      '<button type="button" id="btn-copy-share" class="flat-btn">COPY @FLYDOTIO POST</button>' +
+      '<button type="button" id="btn-download-svg" class="flat-btn">DOWNLOAD CARD .SVG</button>' +
       '</div></div></details>' +
       '</div>' +
       '<div class="story-controls">' +
-      '<button type="button" id="dialog-prev">← Pieza anterior</button>' +
-      '<button type="button" id="dialog-next">Siguiente pieza →</button>' +
+      '<button type="button" id="dialog-prev">← Previous exhibit</button>' +
+      '<button type="button" id="dialog-next">Next exhibit →</button>' +
       '</div>' +
       '</section>';
 
@@ -820,7 +828,6 @@
       });
     });
 
-    // Click diorama to shake it interactively!
     var dioFrame = document.getElementById('diorama-frame');
     if (dioFrame) {
       dioFrame.addEventListener('click', function () {
@@ -831,7 +838,6 @@
       });
     }
 
-    // Quick dilemma quiz interaction
     document.querySelectorAll('[data-quiz-opt]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var optId = btn.getAttribute('data-quiz-opt');
@@ -841,20 +847,20 @@
         var chosen = dilemma && dilemma.options.find(function (o) { return o.id === optId; });
         if (chosen && chosen.correct) {
           if (global.MuseoAudio) global.MuseoAudio.playChime();
-          showToast('✓ ¡Respuesta de ingeniería impecable!');
+          showToast('✓ Nice List engineering choice!');
         }
         renderExhibitDialog(ex);
       });
     });
 
     var copySha = document.getElementById('btn-copy-sha');
-    if (copySha) copySha.addEventListener('click', function () { copyText(ex.evidence.sha, 'SHA completo copiado'); });
+    if (copySha) copySha.addEventListener('click', function () { copyText(ex.evidence.sha, 'Full SHA copied'); });
 
     var cmds = (ex.lesson && ex.lesson.commands) || [];
     document.querySelectorAll('[data-copy-cmd]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var i = Number(btn.getAttribute('data-copy-cmd'));
-        if (cmds[i]) copyText(cmds[i], 'Comando copiado');
+        if (cmds[i]) copyText(cmds[i], 'Command copied');
       });
     });
 
@@ -867,7 +873,7 @@
         if (isExhibitAbsolved(ex)) {
           if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
           if (global.MuseoAudio) global.MuseoAudio.playChime();
-          showToast('✓ Pieza ' + ex.catalogNumber + ' absuelta — la estrella brilla más');
+          showToast('✓ ' + ex.catalogNumber + ' absolved — the star shines brighter');
         }
         renderExhibitDialog(ex);
         updateCounters();
@@ -901,20 +907,20 @@
         global.MuseoAudio.setVoice(voiceSelect.value);
         showToast(
           voiceSelect.value === 'silent'
-            ? 'Modo solo subtítulos activado'
-            : 'Voz de audioguía actualizada',
+            ? 'Subtitles-only mode enabled'
+            : 'Audioguide voice updated',
         );
       });
     }
 
     var copyShare = document.getElementById('btn-copy-share');
-    if (copyShare) copyShare.addEventListener('click', function () { copyText(buildShareSnippet(ex), 'Texto @flydotio copiado'); });
+    if (copyShare) copyShare.addEventListener('click', function () { copyText(buildShareSnippet(ex), '@flydotio post copied'); });
 
     var dlSvg = document.getElementById('btn-download-svg');
     if (dlSvg) {
       dlSvg.addEventListener('click', function () {
-        downloadFile('placa-' + ex.catalogNumber + '.svg', buildPostcardSvg(ex), 'image/svg+xml;charset=utf-8');
-        showToast('Placa SVG descargada');
+        downloadFile('postcard-' + ex.catalogNumber + '.svg', buildPostcardSvg(ex), 'image/svg+xml;charset=utf-8');
+        showToast('Postcard SVG downloaded');
       });
     }
 
@@ -945,10 +951,10 @@
       if (playBtn) {
         playBtn.textContent =
           st.status === 'playing'
-            ? '❚❚ PAUSAR AUDIOGUÍA'
+            ? '❚❚ PAUSE AUDIOGUIDE'
             : st.status === 'paused'
-              ? '▶ REANUDAR'
-              : '▶ ESCUCHAR AUDIOGUÍA';
+              ? '▶ RESUME'
+              : '▶ PLAY AUDIOGUIDE';
       }
       var fill = document.getElementById('stage-audio-fill');
       if (fill) fill.style.width = Math.round((st.progress || 0) * 100) + '%';
@@ -982,7 +988,7 @@
         ts.textContent = st.sentences[st.activeSentenceIndex] || st.script || '';
       }
       var tp = document.getElementById('tour-pause');
-      if (tp) tp.textContent = st.status === 'paused' ? 'Reanudar' : 'Pausar';
+      if (tp) tp.textContent = st.status === 'paused' ? 'Resume' : 'Pause';
     }
   }
 
@@ -999,7 +1005,7 @@
     var btn = document.getElementById('btn-tour-toggle');
     if (btn) btn.setAttribute('aria-pressed', 'true');
     var lbl = document.getElementById('tour-btn-label');
-    if (lbl) lbl.textContent = 'DETENER VISITA';
+    if (lbl) lbl.textContent = 'STOP TOUR';
 
     playTourStep(0);
   }
@@ -1035,7 +1041,7 @@
           else {
             stopTour();
             if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
-            showToast('Visita guiada finalizada');
+            showToast('Guided tour complete');
           }
         },
       });
@@ -1051,13 +1057,13 @@
     var btn = document.getElementById('btn-tour-toggle');
     if (btn) btn.setAttribute('aria-pressed', 'false');
     var lbl = document.getElementById('tour-btn-label');
-    if (lbl) lbl.textContent = 'VISITA GUIADA';
+    if (lbl) lbl.textContent = 'GUIDED TOUR';
     renderGifts();
     resetHint();
   }
 
   // ---------------------------------------------------------------------------
-  // Dialog 2: Search Archive (S5)
+  // Dialog 2: Search Archive
   // ---------------------------------------------------------------------------
 
   function openSearchDialog() {
@@ -1079,7 +1085,7 @@
       fetch('/api/search?' + params.toString())
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (data) {
-          state.searchModeLabel = data.mode === 'hybrid-pinecone' ? 'PINECONE HÍBRIDO' : 'API LOCAL';
+          state.searchModeLabel = data.mode === 'hybrid-pinecone' ? 'PINECONE HYBRID' : 'LOCAL API';
           renderSearchResults((data.results || []).map(function (x) { return x.exhibit || x; }));
         })
         .catch(function () { runLocalSearch(q, sev); });
@@ -1089,7 +1095,7 @@
   }
 
   function runLocalSearch(q, sev) {
-    state.searchModeLabel = 'ÍNDICE LOCAL';
+    state.searchModeLabel = 'LOCAL INDEX';
     var list = (state.report && state.report.exhibits) || [];
     var items =
       global.MuseoSearch && typeof global.MuseoSearch.search === 'function'
@@ -1108,12 +1114,12 @@
     var badge = document.getElementById('search-engine-badge');
     if (badge) badge.textContent = state.searchModeLabel;
     var sum = document.getElementById('search-summary');
-    if (sum) sum.textContent = filtered.length + ' pieza(s) encontrada(s)';
+    if (sum) sum.textContent = filtered.length + ' exhibit(s) found';
 
     var listEl = document.getElementById('search-results');
     if (!listEl) return;
     if (!filtered.length) {
-      listEl.innerHTML = '<p class="muted-mono">Sin resultados. Prueba «secreto», «3am», «revert», «fix» o «final».</p>';
+      listEl.innerHTML = '<p class="muted-mono">No matches. Try "secret", "3am", "revert", "fix", or "final".</p>';
       return;
     }
 
@@ -1128,13 +1134,13 @@
           ' · ' +
           escapeHtml(wing.title) +
           ' · ' +
-          escapeHtml(String(ex.severity).toUpperCase()) +
-          (isExhibitAbsolved(ex) ? ' · ✓ ABSUELTA' : '') +
+          escapeHtml(formatSeverity(ex.severity)) +
+          (isExhibitAbsolved(ex) ? ' · ✓ ABSOLVED' : '') +
           '</div><strong style="font-size:15px">' +
           escapeHtml(ex.title) +
           '</strong><div class="muted-mono">' +
           escapeHtml(ex.evidence.repo + '@' + ex.evidence.shortSha) +
-          '</div></div><span class="muted-mono" style="color:var(--mint)">ABRIR →</span></button>'
+          '</div></div><span class="muted-mono" style="color:var(--mint)">OPEN →</span></button>'
         );
       })
       .join('');
@@ -1159,21 +1165,21 @@
     var rounds = r.rounds || [];
 
     body.innerHTML =
-      '<h2 id="prov-title" class="dialog-h2">Trazabilidad Zero-Trust y Rondas Nocturnas</h2>' +
+      '<h2 id="prov-title" class="dialog-h2">Zero-Trust Provenance &amp; Nightly Rounds</h2>' +
       '<div class="prov-grid">' +
-      '<div class="prov-box"><strong>✓ Cero credenciales en el Sprite</strong><span>Los tokens viven exclusivamente en el gateway externo de Fly.io Sprites 2.</span></div>' +
-      '<div class="prov-box"><strong>✓ Gateway estricto</strong><span>' +
+      '<div class="prov-box"><strong>✓ Zero credentials on disk</strong><span>All access tokens stay inside the external Fly.io Sprites 2 gateway.</span></div>' +
+      '<div class="prov-box"><strong>✓ Strict internal gateway</strong><span>' +
       escapeHtml(prov.gatewayHost || 'http://sprite.internal/v1/gateway/*') +
       '</span></div>' +
-      '<div class="prov-box"><strong>✓ GitHub solo lectura (GET)</strong><span>Nunca modifica, clona ni hace push a tus repositorios.</span></div>' +
-      '<div class="prov-box"><strong>✓ Censura previa al guardado</strong><span>' +
+      '<div class="prov-box"><strong>✓ Read-only GitHub (GET)</strong><span>Never modifies, clones, or pushes to any repository.</span></div>' +
+      '<div class="prov-box"><strong>✓ Redacted before persistence</strong><span>' +
       escapeHtml(prov.secretsRedactedBeforePersist || 0) +
-      ' secreto(s) redactado(s) antes de persistir o narrar.</span></div>' +
+      ' secret(s) scrubbed before storing, speaking, or archiving.</span></div>' +
       '</div>' +
-      '<div class="kv-cell"><span>Recibo criptográfico (receipt.json SHA-256)</span><strong>' +
+      '<div class="kv-cell"><span>Catalog Integrity Receipt (receipt.json SHA-256)</span><strong>' +
       escapeHtml(r.receiptSha256 || '—') +
       '</strong></div>' +
-      '<h3 class="prov-h3">Conectores de Sprites 2</h3>' +
+      '<h3 class="prov-h3">Sprites 2 Connectors</h3>' +
       '<div class="prov-grid">' +
       connectors
         .map(function (c) {
@@ -1181,13 +1187,13 @@
             '<div class="prov-box"><strong>' +
             escapeHtml(String(c.provider).toUpperCase() + ' · ' + c.status) +
             '</strong><span>' +
-            escapeHtml(c.gatewayBaseUrl || c.detail || 'Offline / degradación local') +
+            escapeHtml(c.gatewayBaseUrl || c.detail || 'Offline / local fallback') +
             '</span></div>'
           );
         })
         .join('') +
       '</div>' +
-      '<h3 class="prov-h3">Bitácora de Rondas Nocturnas (' +
+      '<h3 class="prov-h3">Nightly Curatorial Rounds (' +
       rounds.length +
       ')</h3>' +
       rounds
@@ -1201,9 +1207,9 @@
             escapeHtml(rd.note || '') +
             '</p><div class="muted-mono" style="margin-top:4px">+' +
             escapeHtml(rd.newExhibits) +
-            ' nueva(s) · Total: ' +
+            ' new · Total: ' +
             escapeHtml(rd.totalExhibitsAfter) +
-            ' · Conectores: ' +
+            ' · Connectors: ' +
             escapeHtml((rd.connectorsUsed || []).join(', ')) +
             '</div></div>'
           );
@@ -1219,40 +1225,40 @@
 
   function buildShareSnippet(ex) {
     var wing = getWingMeta(ex.wing);
-    var title = ex.wing === 'boveda-censurada' ? 'Secreto detectado y censurado en origen' : ex.title;
+    var title = ex.wing === 'boveda-censurada' ? 'Sensitive secret caught and redacted at ingestion' : ex.title;
     return (
-      'El Museo de los Horrores · ' +
+      'Coal & Commits · ' +
       ex.catalogNumber +
-      ' (Sala ' +
+      ' (Wing ' +
       wing.roman +
       ': ' +
       wing.title +
-      ')\nPieza: «' +
+      ')\nExhibit: "' +
       title +
-      '»\nEvidencia: ' +
+      '"\nEvidence: ' +
       ex.evidence.repo +
       '@' +
       ex.evidence.shortSha +
-      '\nLección: ' +
-      ((ex.lesson && ex.lesson.title) || 'Buenas prácticas Git') +
-      '\nCurado en un Fly.io Sprite (cero tokens en disco) para @flydotio #FlyHackmas'
+      '\nLesson: ' +
+      ((ex.lesson && ex.lesson.title) || 'Git engineering hygiene') +
+      '\nCurated on a Fly.io Sprite (zero tokens on disk) for @flydotio #FlyHackmas'
     );
   }
 
   function buildPostcardSvg(ex) {
     var wing = getWingMeta(ex.wing);
     var isVault = ex.wing === 'boveda-censurada';
-    var title = (isVault ? 'Bóveda sellada: dato sensible censurado' : ex.title || '').slice(0, 56);
+    var title = (isVault ? 'Sealed Vault: sensitive credential redacted' : ex.title || '').slice(0, 56);
     var lesson = ((ex.lesson && ex.lesson.title) || '').slice(0, 72);
     return (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Placa compartible">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Shareable exhibit postcard">' +
       '<rect width="960" height="500" fill="#1a102b"/>' +
       '<rect x="24" y="24" width="912" height="452" fill="#fff4d2" stroke="#8a6494" stroke-width="4"/>' +
       '<rect x="24" y="24" width="912" height="14" fill="' +
       (isVault ? '#c93b47' : '#ac1641') +
       '"/>' +
-      '<text x="64" y="96" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">EL MUSEO DE LOS HORRORES · ' +
-      escapeXml(ex.catalogNumber + ' · SALA ' + wing.roman) +
+      '<text x="64" y="96" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">COAL &amp; COMMITS · ' +
+      escapeXml(ex.catalogNumber + ' · WING ' + wing.roman) +
       '</text>' +
       '<text x="64" y="142" fill="#4f3566" font-family="Consolas, monospace" font-size="20" font-weight="bold">' +
       escapeXml(wing.title) +
@@ -1261,13 +1267,13 @@
       escapeXml(title) +
       '</text>' +
       '<rect x="64" y="264" width="832" height="92" fill="#1f1233"/>' +
-      '<text x="88" y="302" fill="#ffda7a" font-family="Consolas, monospace" font-size="18" font-weight="bold">EVIDENCIA: ' +
+      '<text x="88" y="302" fill="#ffda7a" font-family="Consolas, monospace" font-size="18" font-weight="bold">VERIFIABLE EVIDENCE: ' +
       escapeXml(ex.evidence.repo + '@' + ex.evidence.shortSha) +
       '</text>' +
-      '<text x="88" y="336" fill="#fff6ee" font-family="Consolas, monospace" font-size="16">Lección: ' +
+      '<text x="88" y="336" fill="#fff6ee" font-family="Consolas, monospace" font-size="16">Lesson: ' +
       escapeXml(lesson) +
       '</text>' +
-      '<text x="64" y="432" fill="#5e4b6e" font-family="Consolas, monospace" font-size="16">Fly.io Sprite · Cero tokens en disco · Censurado en origen</text>' +
+      '<text x="64" y="432" fill="#5e4b6e" font-family="Consolas, monospace" font-size="16">Fly.io Sprite · Zero tokens on disk · Redacted at ingestion</text>' +
       '<text x="896" y="432" text-anchor="end" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">@flydotio · #FlyHackmas</text>' +
       '</svg>'
     );
@@ -1289,21 +1295,21 @@
     var r = state.report;
     if (!r) return;
     var lines = [
-      '# Plan de Remediación — El Museo de los Horrores',
+      '# Remediation Plan — Coal & Commits',
       '',
-      '- **Origen:** ' + r.source + ' (`' + r.owner + '`)',
-      '- **Recibo SHA-256:** `' + r.receiptSha256 + '`',
-      '- **Progreso:** ' + countAbsolvedExhibits() + '/' + r.exhibits.length + ' absueltas',
+      '- **Source:** ' + r.source + ' (`' + r.owner + '`)',
+      '- **Receipt SHA-256:** `' + r.receiptSha256 + '`',
+      '- **Absolution progress:** ' + countAbsolvedExhibits() + '/' + r.exhibits.length + ' absolved',
       '',
     ];
     r.exhibits.forEach(function (ex) {
       var wing = getWingMeta(ex.wing);
       var checks = state.absolvedMap[ex.id] || {};
       lines.push(
-        '## ' + ex.catalogNumber + ' · ' + ex.title + ' (' + (isExhibitAbsolved(ex) ? 'ABSUELTA' : 'Pendiente') + ')',
+        '## ' + ex.catalogNumber + ' · ' + ex.title + ' (' + (isExhibitAbsolved(ex) ? 'ABSOLVED' : 'Pending') + ')',
         '',
-        '- **Sala:** ' + wing.roman + ' — ' + wing.title,
-        '- **Evidencia:** `' + ex.evidence.repo + '@' + ex.evidence.sha + '` (' + ex.evidence.date + ')',
+        '- **Wing:** ' + wing.roman + ' — ' + wing.title,
+        '- **Evidence:** `' + ex.evidence.repo + '@' + ex.evidence.sha + '` (' + ex.evidence.date + ')',
         '',
       );
       if (ex.lesson && ex.lesson.commands && ex.lesson.commands.length) {
@@ -1318,8 +1324,8 @@
         lines.push('');
       }
     });
-    downloadFile('plan-de-remediacion.md', lines.join('\n'), 'text/markdown;charset=utf-8');
-    showToast('Descargado plan-de-remediacion.md');
+    downloadFile('remediation-plan.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+    showToast('Downloaded remediation-plan.md');
   }
 
   // ---------------------------------------------------------------------------
@@ -1345,7 +1351,6 @@
   }
 
   function bindGlobalEvents() {
-    // Interactive scenic hotspots: Tree Star & Moon!
     var treeSpot = document.getElementById('hotspot-tree');
     if (treeSpot) {
       treeSpot.addEventListener('click', function () {
@@ -1366,7 +1371,6 @@
       });
     }
 
-    // Soft pointer snow-sparkles & click sparkles on the open winter background
     var world = document.getElementById('world');
     if (world) {
       world.addEventListener('pointermove', function (ev) {
@@ -1459,7 +1463,6 @@
       });
     });
 
-    // Keyboard shortcuts: / search, 1..6 unwrap gifts, arrows inside dialog
     document.addEventListener('keydown', function (ev) {
       var tag = (ev.target && ev.target.tagName) || '';
       var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';

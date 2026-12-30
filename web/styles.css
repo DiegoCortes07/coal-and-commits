@@ -130,34 +130,17 @@ button {
   image-rendering: pixelated;
 }
 
-/* Permanent cozy Fair-Isle knitted holiday border & subtle wool weave */
-.world::before,
-.world::after {
+/* Subtle tactile woven texture across the winter sky (no top striped banner) */
+.world::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.world::before {
   z-index: 1;
   background:
-    linear-gradient(120deg, transparent 42%, #14082644 43% 57%, transparent 58%) 0 0 / 6px 5px,
-    linear-gradient(60deg, transparent 42%, #fff5d536 43% 57%, transparent 58%) 3px 0 / 6px 5px;
+    linear-gradient(120deg, transparent 43%, #14082636 45% 55%, transparent 57%) 0 0 / 6px 5px,
+    linear-gradient(60deg, transparent 43%, #fff5d528 45% 55%, transparent 57%) 3px 0 / 6px 5px;
   mix-blend-mode: overlay;
-}
-
-.world::after {
-  z-index: 5;
-  height: clamp(10px, 2cqh, 20px);
-  background: repeating-linear-gradient(
-    90deg,
-    #ac1641 0 14px,
-    #ffd166 14px 20px,
-    #1c7c54 20px 34px,
-    #fff1cb 34px 40px
-  );
-  border-bottom: 2px solid #1c0c2a;
 }
 
 .flurries {
@@ -211,22 +194,22 @@ button {
   background: radial-gradient(circle, rgba(255, 232, 148, 0.16), transparent 68%);
 }
 
-/* Minimal Crisp Skyline */
+/* Minimal Crisp Skyline — breathes cleanly right below top edge */
 .skyline {
   position: relative;
   z-index: 4;
   margin: 0 auto;
-  padding: clamp(18px, 3.6cqh, 34px) 3.8vw 0;
+  padding: clamp(14px, 2.4cqh, 24px) 3.8vw 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   color: #f4e2f8;
-  font-size: clamp(10.5px, 1.45cqh, 14px);
+  font-size: clamp(10.5px, 1.4cqh, 13.5px);
   font-weight: bold;
-  letter-spacing: 0.08em;
-  text-shadow: 0 2px #160926;
+  letter-spacing: 0.09em;
+  text-shadow: 0 2px 6px #120620;
 }
 
 .skyline b,
@@ -246,16 +229,16 @@ button {
 .world h1 {
   position: absolute;
   z-index: 3;
-  top: 9.2%;
+  top: 8.4%;
   width: 100%;
   line-height: 0;
   pointer-events: none;
 }
 
 #marquee {
-  width: min(88cqh, 92vw);
+  width: min(76cqh, 88vw);
   height: auto;
-  filter: drop-shadow(0 5px #9f1f42) drop-shadow(0 0 18px #ffdc5588);
+  filter: drop-shadow(0 4px #6b1432) drop-shadow(0 0 20px #ffdc6a66);
 }
 
 .intro-line,
@@ -418,12 +401,14 @@ button {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 3px auto 0;
-  padding: 2px 6px;
-  background: #1b0f2e;
-  border: 1px solid #8a5a8c;
-  color: #ffdfa1;
-  font: bold clamp(9.5px, 1.35cqh, 13px) var(--mono);
+  margin: 4px auto 0;
+  padding: 3px 8px;
+  background: #170c29e6;
+  border: 1px solid #9e74a8;
+  box-shadow: 0 2px #0c0518;
+  color: #ffe3a8;
+  font: bold clamp(9.5px, 1.3cqh, 12.5px) var(--mono);
+  letter-spacing: 0.04em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -473,34 +458,36 @@ button {
   padding: 0 12px;
 }
 
-/* Minimal Crisp Footer */
+/* Minimal Crisp Footer with subtle architectural bottom scrim */
 .demo-note {
-  bottom: max(0.8cqh, env(safe-area-inset-bottom));
+  bottom: max(0.9cqh, env(safe-area-inset-bottom));
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: clamp(8px, 2vw, 22px);
-  padding: 0 10px;
+  gap: clamp(8px, 2vw, 24px);
+  padding: 2px 12px;
 }
 
 .demo-note button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: clamp(30px, 4.6cqh, 40px);
-  background: transparent;
-  color: #f0dcf7;
-  border: 0;
-  padding: 4px 7px;
-  font: bold clamp(10px, 1.35cqh, 13.5px) var(--mono);
-  letter-spacing: 0.04em;
+  min-height: clamp(30px, 4.4cqh, 38px);
+  background: rgba(20, 10, 34, 0.42);
+  color: #f3e2f9;
+  border: 1px solid rgba(255, 224, 170, 0.16);
+  padding: 4px 11px;
+  font: bold clamp(10px, 1.3cqh, 12.5px) var(--mono);
+  letter-spacing: 0.06em;
 }
 
 .demo-note button:hover,
 .demo-note button[aria-pressed='true'] {
-  color: #ffdb8c;
-  transform: translateY(-1px);
+  color: #1f102b;
+  background: #ffda7a;
+  border-color: #ffda7a;
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================

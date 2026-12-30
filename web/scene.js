@@ -496,12 +496,13 @@
     T: [31, 4, 4, 4, 4, 4, 4],
     U: [17, 17, 17, 17, 17, 17, 14],
     V: [17, 17, 17, 17, 17, 10, 4],
+    '&': [12, 18, 20, 8, 21, 18, 13],
     ' ': [0, 0, 0, 0, 0, 0, 0],
   };
 
   function paintMarquee(canvasEl) {
     if (!canvasEl || !canvasEl.getContext) return;
-    var text = 'MUSEO DE LOS HORRORES';
+    var text = 'COAL & COMMITS';
     var charW = 6;
     var scale = 2;
     canvasEl.width = text.length * charW * scale + 4;
@@ -593,8 +594,8 @@
       var tags = [
         { y: 24, x: 76, w: 46, c: '#3d3f75', t: 'fix' },
         { y: 38, x: 96, w: 50, c: '#544a8a', t: 'fix2' },
-        { y: 52, x: 80, w: 66, c: '#963b4d', t: 'otra vez' },
-        { y: 66, x: 100, w: 64, c: '#c94b54', t: 'ahora si' },
+        { y: 52, x: 80, w: 66, c: '#963b4d', t: 'again' },
+        { y: 66, x: 100, w: 64, c: '#c94b54', t: 'pls work' },
         { y: 80, x: 88, w: 48, c: '#236e6b', t: 'typo' },
       ];
       var activeIdx = Math.floor(t * 2.2) % tags.length;
@@ -709,7 +710,7 @@
       box(ctx, 90, 77, 60, 8, '#160d12');
       ctx.fillStyle = '#ff9d98';
       ctx.font = 'bold 7px Consolas, monospace';
-      ctx.fillText('CENSURADO', 98, 83);
+      ctx.fillText('REDACTED', 100, 83);
     }
 
     ctx.restore();

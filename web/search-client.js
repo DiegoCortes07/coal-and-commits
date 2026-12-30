@@ -32,28 +32,28 @@
 
   var WING_META = {
     'gran-commit-unico': {
-      title: 'El Gran Commit Único',
-      subtitle: 'Monolitos de cientos de líneas bautizados con tres letras',
+      title: 'The Grand Monolith',
+      subtitle: 'Massive multi-file dumps baptized with a three-letter message',
     },
     'fix-eterno': {
-      title: 'El Fix Eterno',
-      subtitle: 'Cadenas consecutivas de fix, fix2, ahora sí y otra vez',
+      title: 'The Eternal Fix',
+      subtitle: 'Back-to-back streaks of fix, fix2, again, and pls work',
     },
     'archivo-inmortal': {
-      title: 'El Archivo que Nunca Duerme',
-      subtitle: 'Copias fantasma: final_final_v2, _old, _backup y _copia',
+      title: 'The File That Never Sleeps',
+      subtitle: 'Ghost copies: final_final_v2, _old, _backup, and _copy',
     },
     'madrugada-panico': {
-      title: 'Madrugada de Pánico',
-      subtitle: 'Commits nacidos entre la 01:00 y las 05:30 hora local',
+      title: '3 AM Panic',
+      subtitle: 'Commits authored between 01:00 and 05:30 local time',
     },
     'borrar-y-pegar': {
-      title: 'El Día que Borraste y Volviste a Pegar',
-      subtitle: 'Reverts de reverts y archivos borrados que resucitan al instante',
+      title: 'Delete, Regret, Paste',
+      subtitle: 'Reverts of reverts and deleted files resurrected minutes later',
     },
     'boveda-censurada': {
-      title: 'La Bóveda Censurada',
-      subtitle: 'Datos sensibles detectados, tachados y señalados sin exhibir su valor',
+      title: 'The Redacted Vault',
+      subtitle: 'Sensitive data caught, blacked out, and flagged without exposing its value',
     },
   };
 
@@ -61,51 +61,51 @@
     {
       wing: 'boveda-censurada',
       triggers: [
-        'secreto', 'secretos', 'clave', 'claves', 'token', 'tokens',
-        'env', 'dotenv', 'apikey', 'password', 'contrasena', 'credencial',
-        'credenciales', 'boveda', 'censurada', 'censurado', 'fuga', 'leak',
+        'secret', 'secrets', 'key', 'keys', 'token', 'tokens', 'vault', 'redacted',
+        'credential', 'credentials', 'leak', 'leaked', 'env', 'dotenv', 'apikey', 'password',
+        'secreto', 'secretos', 'clave', 'claves', 'contrasena', 'credencial', 'boveda', 'censurada', 'censurado', 'fuga',
       ],
-      expansions: ['boveda', 'censurada', 'credencial', 'secreto'],
+      expansions: ['vault', 'redacted', 'secret', 'credential', 'boveda'],
     },
     {
       wing: 'madrugada-panico',
       triggers: [
-        'noche', 'nocturno', 'nocturna', '3am', '2am', '4am', '1am', '5am',
-        'insomnio', 'madrugada', 'panico', 'desvelo', 'trasnoche',
+        'night', 'midnight', 'late', '3am', '2am', '4am', '1am', '5am', 'panic', 'insomnia', 'hotfix',
+        'noche', 'nocturno', 'madrugada', 'panico', 'desvelo',
       ],
-      expansions: ['madrugada', 'panico', 'nocturno'],
+      expansions: ['panic', '3am', 'midnight', 'madrugada', 'night'],
     },
     {
       wing: 'gran-commit-unico',
       triggers: [
-        'grande', 'gigante', 'monolito', 'masivo', 'enorme', 'mega',
-        'unico', 'titanic', 'update',
+        'monolith', 'giant', 'huge', 'massive', 'big', 'dump', 'mega', 'update', 'wip',
+        'grande', 'gigante', 'monolito', 'masivo', 'enorme', 'unico',
       ],
-      expansions: ['gran', 'commit', 'unico', 'monolito'],
+      expansions: ['monolith', 'grand', 'massive', 'update', 'monolito'],
     },
     {
       wing: 'fix-eterno',
       triggers: [
-        'repetido', 'bucle', 'fix', 'arreglo', 'arreglos', 'reintento',
-        'reintentos', 'eterno', 'racha', 'loop', 'parche',
+        'fix', 'fixes', 'eternal', 'loop', 'retry', 'retries', 'streak', 'typo', 'again', 'patch',
+        'repetido', 'bucle', 'arreglo', 'reintento', 'eterno', 'racha',
       ],
-      expansions: ['fix', 'eterno', 'racha', 'bucle'],
+      expansions: ['fix', 'eternal', 'streak', 'retry', 'loop'],
     },
     {
       wing: 'archivo-inmortal',
       triggers: [
-        'copia', 'copias', 'backup', 'respaldo', 'final', 'old', 'v2',
-        'v3', 'fantasma', 'duplicado', 'inmortal',
+        'ghost', 'copy', 'copies', 'backup', 'old', 'final', 'v2', 'v3', 'duplicate', 'sleeps', 'file',
+        'copia', 'respaldo', 'fantasma', 'duplicado', 'inmortal',
       ],
-      expansions: ['archivo', 'inmortal', 'final', 'backup', 'old'],
+      expansions: ['ghost', 'final', 'backup', 'old', 'copy'],
     },
     {
       wing: 'borrar-y-pegar',
       triggers: [
-        'revert', 'revertir', 'borrado', 'borrar', 'pegar', 'pendulo',
-        'resucita', 'eliminado', 'readd', 'deshacer',
+        'revert', 'reverted', 'delete', 'deleted', 'paste', 'regret', 'pendulum', 'resurrected', 'readd', 'undo',
+        'revertir', 'borrado', 'borrar', 'pegar', 'pendulo', 'deshacer',
       ],
-      expansions: ['borrar', 'pegar', 'revert', 'pendulo'],
+      expansions: ['revert', 'delete', 'paste', 'regret', 'pendulum'],
     },
   ];
 

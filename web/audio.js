@@ -129,13 +129,13 @@
     }
   }
 
-  function scoreSpanishVoice(voice) {
+  function scoreEnglishVoice(voice) {
     var name = String((voice && voice.name) || '').toLowerCase();
     var lang = String((voice && voice.lang) || '').toLowerCase();
-    if (lang.indexOf('es') !== 0) return -9999;
+    if (lang.indexOf('en') !== 0) return -9999;
 
     var score = 10;
-    // Strongly prefer neural / online / enhanced voices over robotic OS SAPI5 voices
+    // Strongly prefer neural / online / natural voices over robotic desktop SAPI5 voices
     if (name.indexOf('natural') >= 0 || name.indexOf('neural') >= 0) score += 140;
     if (name.indexOf('online') >= 0) score += 40;
     if (name.indexOf('google') >= 0) score += 110;
@@ -144,32 +144,30 @@
 
     // Penalize legacy robotic Windows desktop SAPI5 voices unless marked Natural/Online
     if (
-      /(helena|sabina|raul|pablo|laura|desktop)/i.test(name) &&
+      /(david|zira|mark|george|hazel|susan|desktop)/i.test(name) &&
       name.indexOf('natural') < 0 &&
       name.indexOf('online') < 0
     ) {
       score -= 90;
     }
 
-    // Prefer Chilean / LatAm / neutral Spanish accents
-    if (lang === 'es-cl') score += 28;
-    else if (lang === 'es-419' || lang === 'es-mx' || lang === 'es-ar') score += 22;
-    else if (lang === 'es-es' || lang === 'es-us') score += 14;
+    if (lang === 'en-us' || lang === 'en-gb') score += 26;
+    else if (lang === 'en-au' || lang === 'en-ca') score += 18;
 
     return score;
   }
 
-  function listSpanishVoices() {
+  function listPreferredVoices() {
     if (!global.speechSynthesis || typeof global.speechSynthesis.getVoices !== 'function') {
       return [];
     }
     var voices = global.speechSynthesis.getVoices() || [];
     return voices
       .filter(function (v) {
-        return String((v && v.lang) || '').toLowerCase().indexOf('es') === 0;
+        return String((v && v.lang) || '').toLowerCase().indexOf('en') === 0;
       })
       .map(function (v) {
-        return { voice: v, score: scoreSpanishVoice(v) };
+        return { voice: v, score: scoreEnglishVoice(v) };
       })
       .sort(function (a, b) {
         return b.score - a.score || String(a.voice.name).localeCompare(String(b.voice.name));
@@ -179,9 +177,9 @@
       });
   }
 
-  function pickSpanishVoice() {
+  function pickPreferredVoice() {
     if (selectedVoicePref === 'silent') return null;
-    var ranked = listSpanishVoices();
+    var ranked = listPreferredVoices();
     if (ranked.length === 0) return cachedSpanishVoice;
 
     if (selectedVoicePref && selectedVoicePref !== 'auto') {
@@ -201,7 +199,7 @@
   if (global.speechSynthesis && typeof global.speechSynthesis.addEventListener === 'function') {
     try {
       global.speechSynthesis.addEventListener('voiceschanged', function () {
-        pickSpanishVoice();
+        pickPreferredVoice();
         emit();
       });
     } catch (_err) {
@@ -286,9 +284,9 @@
     try {
       stopSpeech();
       var utterance = new global.SpeechSynthesisUtterance(state.script);
-      var voice = pickSpanishVoice();
+      var voice = pickPreferredVoice();
       if (voice) utterance.voice = voice;
-      utterance.lang = (voice && voice.lang) || 'es-CL';
+      utterance.lang = (voice && voice.lang) || 'en-US';
       utterance.rate = state.rate;
       utterance.pitch = 1.0;
 
@@ -590,7 +588,7 @@
     try {
       if (global.localStorage) global.localStorage.setItem(VOICE_STORAGE_KEY, selectedVoicePref);
     } catch (_err) {}
-    pickSpanishVoice();
+    pickPreferredVoice();
     if (state.status === 'playing' && state.exhibit && state.engine !== 'deepgram') {
       var curExhibit = state.exhibit;
       var curCb = state.onEndCallback;
@@ -601,7 +599,7 @@
   }
 
   function getVoices() {
-    return listSpanishVoices().map(function (v) {
+    return listPreferredVoices().map(function (v) {
       return {
         id: v.voiceURI || v.name,
         name: v.name,

@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#160b24" />
-    <title>El Museo de los Horrores — Fly.io Hack-mas</title>
+    <title>Coal &amp; Commits — Fly.io Hack-mas</title>
     <meta
       name="description"
-      content="Agente curador en Fly.io Sprite: desenvuelve tus commits más vergonzosos de GitHub bajo el árbol con evidencia real, audioguía y lecciones de ingeniería."
+      content="Personal holiday curator on a Fly.io Sprite: unwrap your naughtiest GitHub commits under the tree with real evidence, voice audioguides, and engineering lessons."
     />
     <link
       rel="icon"
@@ -21,10 +21,10 @@
     <script defer src="web/audio.js"></script>
     <script defer src="web/app.js"></script>
   </head>
-  <body class="festive-default">
-    <a class="skip-link" href="#gifts">Saltar a los regalos</a>
+  <body>
+    <a class="skip-link" href="#gifts">Skip to gifts</a>
 
-    <!-- Crisp pixel-art SVG symbols for wrapped gifts and vaulted gift -->
+    <!-- Crisp pixel-art SVG symbols for wrapped holiday gifts and the sealed vault gift -->
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
       <symbol id="gift-box" viewBox="0 0 40 36">
         <g shape-rendering="crispEdges">
@@ -69,99 +69,99 @@
     <!-- ====================================================================
          FULL-VIEWPORT INTERACTIVE CHRISTMAS PIXEL SCENE (100svh)
          ==================================================================== -->
-    <main class="world" id="world" aria-label="El Museo de los Horrores">
+    <main class="world" id="world" aria-label="Coal and Commits">
       <canvas id="hall-canvas" aria-hidden="true"></canvas>
       <canvas id="fx-canvas" aria-hidden="true"></canvas>
       <div class="flurries" aria-hidden="true"></div>
 
-      <!-- Interactive Scenic Hotspots (Moon & Christmas Tree Star!) -->
+      <!-- Interactive Scenic Hotspots (Christmas Tree Star & Crescent Moon) -->
       <button
         id="hotspot-tree"
         type="button"
         class="scenic-hotspot hotspot-tree"
-        title="Haz clic en la estrella del árbol para encender un destello navideño"
-        aria-label="Encender destello en la estrella del árbol"
+        title="Click the tree star for a holiday sparkle"
+        aria-label="Sparkle the Christmas tree star"
       ></button>
       <button
         id="hotspot-moon"
         type="button"
         class="scenic-hotspot hotspot-moon"
-        title="Haz clic en la luna para pedir una estrella fugaz"
-        aria-label="Lanzar estrella fugaz desde la luna"
+        title="Click the moon to summon a shooting star"
+        aria-label="Summon a shooting star from the moon"
       ></button>
 
-      <!-- Minimal Crisp Skyline -->
+      <!-- Clean Minimal Top Skyline -->
       <header class="skyline" role="banner">
-        <span><b aria-hidden="true">✦</b> FLY.IO HACK-MAS · <span id="source-label">CARGANDO</span></span>
+        <span><b aria-hidden="true">✦</b> FLY.IO HACK-MAS <span class="skyline-sep">·</span> <span id="source-label">LOADING</span></span>
         <span class="opened-note" aria-live="polite">
-          <span id="opened-counter">0/6 REGALOS ABIERTOS</span>
+          <span id="opened-counter">0/6 GIFTS OPENED</span>
           <span class="skyline-sep">·</span>
-          <span id="absolved-counter">0 ABSUELTAS</span>
+          <span id="absolved-counter">0 ABSOLVED</span>
         </span>
       </header>
 
       <!-- Handcrafted Pixel-Bitmap Title Marquee -->
-      <h1 aria-label="El Museo de los Horrores">
-        <canvas id="marquee" width="260" height="18" aria-hidden="true"></canvas>
+      <h1 aria-label="Coal and Commits">
+        <canvas id="marquee" width="220" height="18" aria-hidden="true"></canvas>
       </h1>
       <p id="intro-line" class="intro-line">
-        Desenvuelve tus commits más vergonzosos de GitHub bajo el árbol.
+        Unwrap your naughtiest GitHub commits under the tree.
       </p>
 
-      <!-- Curator Floating Speech Bubble (triggered on tree/moon/absove interactions) -->
+      <!-- Curator Floating Speech Bubble -->
       <div id="curator-bubble" class="curator-bubble" hidden role="status" aria-live="polite"></div>
 
-      <!-- Floating Gift Peek Plaque (smooth preview on gift hover/focus) -->
+      <!-- Floating Gift Peek Plaque -->
       <div id="gift-peek" class="gift-peek" hidden aria-hidden="true"></div>
 
       <!-- 6 Tactile Pixel-Art Wrapped Christmas Gifts Under the Tree -->
-      <div id="gifts" class="gifts" role="group" aria-label="Elige un regalo bajo el árbol (o pulsa teclas 1 a 6)">
+      <div id="gifts" class="gifts" role="group" aria-label="Choose a gift under the tree (or press keys 1 to 6)">
         <!-- Rendered by web/app.js -->
       </div>
 
       <!-- Single Crisp Interactive Whisper Hint -->
       <p class="game-hint" aria-live="polite">
-        <b aria-hidden="true">▶</b> <span id="hint">ELIGE UN REGALO (1–6) O TOCA LA ESTRELLA Y LA LUNA</span>
+        <b aria-hidden="true">▶</b> <span id="hint">PICK A GIFT (1–6) OR CLICK THE STAR &amp; MOON</span>
       </p>
 
       <!-- Clean Minimal Footer Bar -->
-      <footer class="demo-note" role="toolbar" aria-label="Controles del museo">
+      <footer class="demo-note" role="toolbar" aria-label="Museum controls">
         <button id="btn-tour-toggle" type="button" aria-pressed="false">
-          <b aria-hidden="true">▶</b> <span id="tour-btn-label">VISITA GUIADA</span>
+          <b aria-hidden="true">▶</b> <span id="tour-btn-label">GUIDED TOUR</span>
         </button>
-        <button id="btn-random-gift" type="button" title="Abrir un regalo al azar">
-          ✦ SORPRÉNDEME
+        <button id="btn-random-gift" type="button" title="Unwrap a surprise gift">
+          ✦ SURPRISE ME
         </button>
-        <button id="btn-open-search" type="button" aria-haspopup="dialog" title="Buscar piezas (atajo /)">
-          BUSCAR (/)
+        <button id="btn-open-search" type="button" aria-haspopup="dialog" title="Search exhibits (shortcut /)">
+          SEARCH (/)
         </button>
-        <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Trazabilidad del Sprite y Rondas Nocturnas">
-          SPRITE Y RONDAS <b aria-hidden="true">ⓘ</b>
+        <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Fly.io Sprite Zero-Trust provenance and night rounds">
+          SPRITE &amp; ROUNDS <b aria-hidden="true">ⓘ</b>
         </button>
-        <button id="btn-export-plan" type="button" title="Descargar plan-de-remediacion.md">
+        <button id="btn-export-plan" type="button" title="Download remediation-plan.md">
           PLAN .MD ↓
         </button>
       </footer>
     </main>
 
     <!-- ====================================================================
-         AUTOPILOT NIGHT TOUR RIBBON (S9.1)
+         AUTOPILOT NIGHT TOUR RIBBON
          ==================================================================== -->
-    <aside id="tour-bar" class="tour-bar" hidden aria-label="Visita guiada automática">
+    <aside id="tour-bar" class="tour-bar" hidden aria-label="Autopilot guided tour">
       <div class="tour-top">
-        <span class="tour-tag">✦ VISITA GUIADA</span>
+        <span class="tour-tag">✦ GUIDED TOUR</span>
         <span id="tour-step-count" class="tour-count">1 / 8</span>
         <strong id="tour-piece-title" class="tour-title">—</strong>
-        <button id="tour-open-current" type="button" class="tour-link">Abrir regalo ↗</button>
+        <button id="tour-open-current" type="button" class="tour-link">Open gift ↗</button>
       </div>
       <p id="tour-subtitle" class="tour-subtitle" aria-live="polite"></p>
       <div class="tour-controls">
         <div class="tour-track"><div id="tour-progress-fill" class="tour-fill"></div></div>
         <span id="tour-time" class="tour-time">00:00 / 00:20</span>
-        <button id="tour-prev" type="button" class="tour-btn" aria-label="Anterior">←</button>
-        <button id="tour-pause" type="button" class="tour-btn tour-btn-gold">Pausar</button>
-        <button id="tour-next" type="button" class="tour-btn" aria-label="Siguiente">→</button>
-        <button id="tour-stop" type="button" class="tour-btn">Salir</button>
+        <button id="tour-prev" type="button" class="tour-btn" aria-label="Previous">←</button>
+        <button id="tour-pause" type="button" class="tour-btn tour-btn-gold">Pause</button>
+        <button id="tour-next" type="button" class="tour-btn" aria-label="Next">→</button>
+        <button id="tour-stop" type="button" class="tour-btn">Exit</button>
       </div>
     </aside>
 
@@ -172,45 +172,45 @@
       <article class="story">
         <header class="ribbon">
           <span id="dialog-parcel-num">CAT-01</span>
-          <span id="dialog-wing-tag">SALA I</span>
+          <span id="dialog-wing-tag">WING I</span>
           <span id="dialog-source-tag"></span>
-          <button type="button" class="close" data-close-dialog="exhibit-dialog" aria-label="Volver al árbol">×</button>
+          <button type="button" class="close" data-close-dialog="exhibit-dialog" aria-label="Back to tree">×</button>
         </header>
         <div id="dialog-body" class="inside"></div>
       </article>
     </dialog>
 
     <!-- ====================================================================
-         DIALOG 2: SEARCH ARCHIVE (S5)
+         DIALOG 2: SEARCH ARCHIVE
          ==================================================================== -->
     <dialog id="search-dialog" class="compact-dialog" aria-labelledby="search-title">
       <header class="ribbon">
-        <span>✦ ARCHIVO DEL MUSEO · BÚSQUEDA</span>
-        <span id="search-engine-badge" class="ribbon-sub">ÍNDICE LOCAL</span>
-        <button type="button" class="close" data-close-dialog="search-dialog" aria-label="Cerrar búsqueda">×</button>
+        <span>✦ MUSEUM ARCHIVE · SEARCH</span>
+        <span id="search-engine-badge" class="ribbon-sub">LOCAL INDEX</span>
+        <button type="button" class="close" data-close-dialog="search-dialog" aria-label="Close search">×</button>
       </header>
       <section class="dialog-pad">
-        <h2 id="search-title" class="dialog-h2">Buscar piezas</h2>
+        <h2 id="search-title" class="dialog-h2">Search exhibits</h2>
         <div class="search-row">
           <input
             id="search-input"
             type="search"
             class="search-field"
-            placeholder="secreto, 3am, madrugada, revert, fix, final, SHA…"
+            placeholder="secret, 3am, midnight, revert, fix, final, SHA…"
             autocomplete="off"
           />
         </div>
         <div class="filter-bar">
-          <div class="filter-group" role="group" aria-label="Severidad">
-            <button type="button" class="seg-btn is-active" data-severity="all">Todas</button>
-            <button type="button" class="seg-btn" data-severity="critica">Crítica</button>
-            <button type="button" class="seg-btn" data-severity="alta">Alta</button>
-            <button type="button" class="seg-btn" data-severity="media">Media</button>
+          <div class="filter-group" role="group" aria-label="Severity">
+            <button type="button" class="seg-btn is-active" data-severity="all">All</button>
+            <button type="button" class="seg-btn" data-severity="critica">Critical</button>
+            <button type="button" class="seg-btn" data-severity="alta">High</button>
+            <button type="button" class="seg-btn" data-severity="media">Medium</button>
           </div>
-          <div class="filter-group" role="group" aria-label="Estado">
-            <button type="button" class="seg-btn is-active" data-status="all">Todas</button>
-            <button type="button" class="seg-btn" data-status="pending">Pendientes</button>
-            <button type="button" class="seg-btn" data-status="absolved">Absueltas</button>
+          <div class="filter-group" role="group" aria-label="Status">
+            <button type="button" class="seg-btn is-active" data-status="all">All</button>
+            <button type="button" class="seg-btn" data-status="pending">On display</button>
+            <button type="button" class="seg-btn" data-status="absolved">Absolved</button>
           </div>
         </div>
         <p id="search-summary" class="muted-mono"></p>
@@ -219,12 +219,12 @@
     </dialog>
 
     <!-- ====================================================================
-         DIALOG 3: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS (S6, S9.5)
+         DIALOG 3: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS
          ==================================================================== -->
     <dialog id="provenance-dialog" class="compact-dialog" aria-labelledby="prov-title">
       <header class="ribbon">
-        <span>✦ FLY.IO SPRITES 2 · TRAZABILIDAD ZERO-TRUST</span>
-        <button type="button" class="close" data-close-dialog="provenance-dialog" aria-label="Cerrar trazabilidad">×</button>
+        <span>✦ FLY.IO SPRITES 2 · ZERO-TRUST PROVENANCE</span>
+        <button type="button" class="close" data-close-dialog="provenance-dialog" aria-label="Close provenance">×</button>
       </header>
       <section id="provenance-body" class="dialog-pad"></section>
     </dialog>
