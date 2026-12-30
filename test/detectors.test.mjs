@@ -11,7 +11,12 @@ import {
 } from '../lib/redact.mjs';
 import { buildLesson } from '../lib/lessons.mjs';
 import { composeAudioguide } from '../lib/audioguide.mjs';
-import { detectExhibitsForRepo, curateMuseumExhibits } from '../lib/detectors.mjs';
+import {
+  detectExhibitsForRepo,
+  curateMuseumExhibits,
+  createVaultSeal,
+  extractPrivateVaultRecords,
+} from '../lib/detectors.mjs';
 
 // Construct synthetic test secrets via concatenation so no literal scanner misreads fixtures
 const FAKE_AWS_KEY = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
@@ -728,11 +733,34 @@ test('detector boveda-censurada: always critica severity, zero raw secret chars 
   assert.ok(vault.metrics.sensitiveFilesCount >= 2);
 
   // CRITICAL: Every single exhibit (Vault AND non-Vault madrugada-panico!) must have ZERO raw secrets
+  // AND Zero-Link Vault Seal invariant: commitUrl === null, opaque VAULT-SEAL-..., zero real 40-char SHA!
+  const realVaultSha = 'e000001000000000000000000000000000000001';
+  const expectedSeal = createVaultSeal('acme/secrets-oops', realVaultSha);
+  assert.match(expectedSeal, /^VAULT-SEAL-[A-F0-9]{8}$/);
+  assert.equal(vault.evidence.commitUrl, null, 'Vault exhibit commitUrl MUST ALWAYS be null');
+  assert.equal(vault.evidence.sha, expectedSeal);
+  assert.equal(vault.evidence.shortSha, `SEAL-${expectedSeal.slice('VAULT-SEAL-'.length, 'VAULT-SEAL-'.length + 4)}`);
+  assert.deepEqual(vault.evidence.relatedCommits, []);
+  assert.equal(vault.evidence.vaultSealed, true);
+  assert.ok(!vault.id.includes(realVaultSha.slice(0, 7)), 'Vault exhibit.id must NEVER contain real SHA prefix');
+  assert.ok(!JSON.stringify(vault).includes(realVaultSha), 'Real 40-char SHA must NEVER appear in Vault exhibit');
+  assert.ok(!JSON.stringify(vault).includes(realVaultSha.slice(0, 7)), 'Real short SHA must NEVER appear in Vault exhibit');
+
+  // Private vault records extraction returns the remediation mapping locally only
+  const privateRecords = extractPrivateVaultRecords([repoRecord]);
+  assert.equal(privateRecords.length, 1);
+  assert.equal(privateRecords[0].seal, expectedSeal);
+  assert.equal(privateRecords[0].repo, 'acme/secrets-oops');
+  assert.equal(privateRecords[0].realSha, realVaultSha);
+  assert.ok(privateRecords[0].files.includes('.env.production'));
+  assertNoRawSecrets(JSON.stringify(privateRecords), knownSecrets);
+
   assert.ok(allExhibits.length >= 2, 'Expected both vault and madrugada-panico exhibits');
   for (const ex of allExhibits) {
     assertValidExhibitContract(ex);
     const serialized = JSON.stringify(ex);
     assertNoRawSecrets(serialized, knownSecrets);
+    assert.ok(!serialized.includes(realVaultSha), 'Real Vault 40-char SHA must NEVER leak into any exhibit');
   }
 });
 

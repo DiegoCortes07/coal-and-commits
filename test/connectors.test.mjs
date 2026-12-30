@@ -12,11 +12,14 @@ import {
   gatewayRequest,
   probeAllConnectors,
   scanGitHubViaSprite,
+  proposeDraftPrViaSprite,
   synthesizeAudioguides,
   computeDeterministicVector,
   indexExhibitsInPinecone,
   searchPinecone,
   archiveDossierToBox,
+  loadMemoryFromBox,
+  saveMemoryToBox,
 } from '../lib/connectors/index.mjs';
 import {
   normalizeQueryText,
@@ -879,4 +882,114 @@ test('hardening edge cases: encoded traversal, Headers auth block, GitHub explic
   assert.equal(boxFail.filename.includes('\r'), false);
   assert.equal(boxFail.filename.includes('"'), false);
   assert.match(boxFail.sha256, /^[a-f0-9]{64}$/);
+});
+
+test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline, empty, load, new upload, and versioned upload', async () => {
+  // 1. Offline fallback
+  const offlineDiscover = () => ({
+    provider: 'box',
+    status: CONNECTOR_STATUS.OFFLINE,
+    gatewayBaseUrl: null,
+    connectionPath: null,
+    account: null,
+    detail: 'offline',
+  });
+
+  const loadedOffline = await loadMemoryFromBox({ discover: offlineDiscover });
+  assert.equal(loadedOffline.loaded, false);
+  assert.equal(loadedOffline.mode, 'local-fallback');
+  assert.equal(loadedOffline.fileId, null);
+  assert.equal(loadedOffline.memory, null);
+
+  const savedOffline = await saveMemoryToBox({ version: 1, rounds: [], rawSecret: 'NEVER' }, { discover: offlineDiscover });
+  assert.equal(savedOffline.archived, false);
+  assert.equal(savedOffline.mode, 'local-trail');
+  assert.equal(savedOffline.versioned, false);
+  assert.match(savedOffline.sha256, /^[a-f0-9]{64}$/);
+
+  // 2. Online: empty folder -> box-empty
+  const onlineDiscover = () => ({
+    match: 'connected',
+    connector: { gateway_base_url: 'http://sprite.internal/v1/gateway/box/bx_mem' },
+  });
+
+  const loadedEmpty = await loadMemoryFromBox({
+    folderId: '0',
+    discover: onlineDiscover,
+    request: async (url, init) => {
+      assert.equal(init.method, 'GET');
+      assert.equal(
+        String(url),
+        'http://sprite.internal/v1/gateway/box/bx_mem/2.0/folders/0/items?fields=id%2Cname%2Ctype%2Cmodified_at&limit=100',
+      );
+      return jsonResponse({ entries: [{ id: '101', name: 'other.json', type: 'file' }] });
+    },
+  });
+  assert.equal(loadedEmpty.loaded, false);
+  assert.equal(loadedEmpty.mode, 'box-empty');
+  assert.equal(loadedEmpty.fileId, null);
+
+  // 3. Online: finds coal-commits-memory.json and downloads content
+  const storedMemory = { version: 1, owner: 'diego', rounds: [{ roundId: 'round-001', roundNumber: 1 }], exhibitsById: {} };
+  const loadedOnline = await loadMemoryFromBox({
+    folderId: '0',
+    discover: onlineDiscover,
+    request: async (url) => {
+      const href = String(url);
+      if (href.includes('/2.0/folders/0/items')) {
+        return jsonResponse({
+          entries: [{ id: '555444', name: 'coal-commits-memory.json', type: 'file' }],
+        });
+      }
+      if (href.endsWith('/2.0/files/555444/content')) {
+        return jsonResponse(storedMemory);
+      }
+      throw new Error(`Unexpected Box URL: ${href}`);
+    },
+  });
+  assert.equal(loadedOnline.loaded, true);
+  assert.equal(loadedOnline.mode, 'box');
+  assert.equal(loadedOnline.fileId, '555444');
+  assert.deepEqual(loadedOnline.memory, storedMemory);
+
+  // 4. saveMemoryToBox without existingFileId -> POST /2.0/files/content
+  let newUploadUrl = '';
+  let newUploadBody = '';
+  const savedNew = await saveMemoryToBox(
+    { ...storedMemory, rawSecret: 'SHOULD_BE_STRIPPED' },
+    {
+      folderId: '12',
+      discover: onlineDiscover,
+      request: async (url, init) => {
+        newUploadUrl = String(url);
+        newUploadBody = Buffer.from(init.body).toString('utf8');
+        return jsonResponse({ entries: [{ id: '555444', name: 'coal-commits-memory.json' }] }, { status: 201 });
+      },
+    },
+  );
+  assert.equal(savedNew.archived, true);
+  assert.equal(savedNew.mode, 'box');
+  assert.equal(savedNew.versioned, false);
+  assert.equal(savedNew.fileId, '555444');
+  assert.equal(newUploadUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/2.0/files/content');
+  assert.equal(newUploadBody.includes('SHOULD_BE_STRIPPED'), false);
+
+  // 5. saveMemoryToBox WITH existingFileId -> POST /2.0/files/{existingFileId}/content (versioned!)
+  let versionedUrl = '';
+  const savedVersion = await saveMemoryToBox(storedMemory, {
+    folderId: '12',
+    existingFileId: '555444',
+    discover: onlineDiscover,
+    request: async (url, init) => {
+      assert.equal(init.method, 'POST');
+      versionedUrl = String(url);
+      return jsonResponse({ entries: [{ id: '555444', name: 'coal-commits-memory.json' }] }, { status: 201 });
+    },
+  });
+  assert.equal(savedVersion.archived, true);
+  assert.equal(savedVersion.mode, 'box');
+  assert.equal(savedVersion.versioned, true);
+  assert.equal(savedVersion.fileId, '555444');
+  assert.equal(versionedUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/2.0/files/555444/content');
+  assert.equal(typeof proposeDraftPrViaSprite, 'function');
 });

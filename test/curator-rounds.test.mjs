@@ -38,6 +38,44 @@ test('curateMuseum demo builds all 6 vitrinas, 2 nightly rounds, valid receipt S
     assert.ok(existsSync(bundle.dataScriptPath));
     assert.ok(existsSync(bundle.trailPath));
 
+    // Verify private vault mapping lives ONLY in stateDir (never in public outDir)
+    const privateVaultPath = join(stateDir, 'vault-private.json');
+    assert.ok(existsSync(privateVaultPath), 'vault-private.json should be written inside stateDir');
+    assert.equal(existsSync(join(outDir, 'vault-private.json')), false, 'vault-private.json must NEVER be in public output');
+    const privateVault = JSON.parse(readFileSync(privateVaultPath, 'utf8'));
+    assert.ok(Array.isArray(privateVault.records) && privateVault.records.length >= 1);
+
+    // Zero-Link Vault Sealing in demo report: NO real 40-char Vault SHA anywhere in serialized report!
+    const serializedReport = JSON.stringify(report);
+    for (const rec of privateVault.records) {
+      assert.match(rec.seal, /^VAULT-SEAL-[A-F0-9]{8}$/);
+      assert.match(rec.realSha, /^[a-f0-9]{40}$/i);
+      assert.equal(serializedReport.includes(rec.realSha), false, 'Real Vault SHA must NEVER appear in demo report');
+    }
+    const demoVaultExhibit = report.exhibits.find((e) => e.wing === 'boveda-censurada');
+    assert.equal(demoVaultExhibit.evidence.commitUrl, null);
+    assert.equal(demoVaultExhibit.evidence.vaultSealed, true);
+    assert.match(demoVaultExhibit.evidence.sha, /^VAULT-SEAL-[A-F0-9]{8}$/);
+    assert.deepEqual(demoVaultExhibit.evidence.relatedCommits, []);
+
+    // Verify overnightDispatch & Round 2 NEW · PR READY demo preview
+    assert.ok(report.overnightDispatch, 'report.overnightDispatch must be present');
+    assert.equal(typeof report.overnightDispatch.wokeAt, 'string');
+    assert.equal(typeof report.overnightDispatch.headline, 'string');
+    assert.ok(Array.isArray(report.overnightDispatch.steps) && report.overnightDispatch.steps.length >= 2);
+    assert.ok(report.overnightDispatch.draftPrOpened, 'demo report should showcase a preview Draft PR');
+    assert.equal(report.overnightDispatch.draftPrOpened.isDemoPreview, true);
+    assert.equal(report.overnightDispatch.draftPrOpened.branch, 'coal-commits/night-fix-ghost-files');
+
+    const ghostWithProposal = report.exhibits.find(
+      (e) => e.wing === 'archivo-inmortal' && e.fixProposal?.status === 'demo-preview',
+    );
+    assert.ok(ghostWithProposal, 'Round 2 archivo-inmortal exhibit should carry demo-preview fixProposal');
+    assert.equal(ghostWithProposal.isNewThisRound, true);
+    assert.equal(ghostWithProposal.fixProposal.isDemoPreview, true);
+    assert.equal(ghostWithProposal.fixProposal.branch, 'coal-commits/night-fix-ghost-files');
+    assert.ok(ghostWithProposal.fixProposal.diffPreview.includes('---'));
+
     const dataScript = readFileSync(bundle.dataScriptPath, 'utf8');
     assert.ok(dataScript.includes('window.__MUSEO_DATA__ ='));
     assert.ok(dataScript.includes('[REDACTED · '), 'redacted English mask should appear in demo Vault exhibit');
@@ -265,6 +303,253 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
     assert.equal(report.stats.audioGeneratedCount, 2);
     assert.ok(report.exhibits.every((e) => e.audioguide.mode === 'deepgram' && e.audioguide.file.startsWith('audio/')));
     assert.ok(existsSync(join(scratch, report.exhibits[0].audioguide.file)));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versioned memory, and opens max 1 Draft PR when authorized', async () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'museo-box-memory-pr-'));
+  try {
+    const fakeDiscover = (provider) => ({
+      match: 'connected',
+      connector: {
+        gateway_base_url: `http://sprite.internal/v1/gateway/${provider}/conn-2`,
+        account: 'diego-sprite',
+      },
+    });
+
+    const priorExhibit = {
+      id: 'fix-eterno--diego-sprite-old-repo--1111111',
+      catalogNumber: 'CAT-01',
+      wing: 'fix-eterno',
+      title: 'Streak of 4 consecutive fixes',
+      subtitle: '4 retries',
+      severity: 'media',
+      shameScore: 72,
+      curatorNote: 'A choreography of optimism and grit across four retries in legacy code.',
+      evidence: {
+        repo: 'diego-sprite/old-repo',
+        sha: '1'.repeat(40),
+        shortSha: '1111111',
+        commitUrl: 'https://github.com/diego-sprite/old-repo/commit/' + '1'.repeat(40),
+        author: 'diego-sprite',
+        date: '2026-12-10T15:00:00-03:00',
+        localTime: '15:00',
+        subject: 'fix',
+        files: ['src/old.js'],
+        excerpt: 'fix -> fix2',
+        relatedCommits: [],
+        redacted: false,
+        redactionSummary: null,
+      },
+      metrics: { streakLength: 4 },
+      audioguide: {
+        language: 'en',
+        estimatedSeconds: 20,
+        voiceHint: 'aura-2-thalia-en',
+        script: 'Prior exhibit narration.',
+        file: null,
+        mode: 'transcript-webspeech',
+      },
+      lesson: {
+        title: 'Validate locally',
+        summary: 'Run tests locally before pushing.',
+        whyItMatters: 'Keeps git history clean.',
+        targets: ['src/old.js'],
+        commands: ['git status'],
+        checklist: [
+          { id: 'c1', text: 'Run local tests first.' },
+          { id: 'c2', text: 'Squash trial commits.' },
+          { id: 'c3', text: 'Verify CI passes cleanly.' },
+        ],
+        guardrail: 'Add a pre-push test hook.',
+      },
+      tags: ['fix-eterno', 'retries'],
+      firstCataloguedRound: 1,
+    };
+
+    const boxStoredMemory = {
+      version: 1,
+      owner: 'diego-sprite',
+      updatedAt: '2026-12-29T03:00:00.000Z',
+      exhibitsById: { [priorExhibit.id]: priorExhibit },
+      reposByName: {
+        'diego-sprite/old-repo': {
+          repo: 'diego-sprite/old-repo',
+          url: 'https://github.com/diego-sprite/old-repo',
+          defaultBranch: 'main',
+          commitsInspected: 10,
+          lastAuditedAt: '2026-12-29T03:00:00.000Z',
+        },
+      },
+      hourlyAllCommits: Array.from({ length: 24 }, (_, h) => (h === 15 ? 10 : 0)),
+      rounds: [
+        {
+          roundId: 'round-001',
+          roundNumber: 1,
+          timestamp: '2026-12-29T03:00:00.000Z',
+          source: 'github',
+          reposInspected: 1,
+          commitsAudited: 10,
+          newExhibits: 1,
+          alreadyCatalogued: 0,
+          totalExhibitsAfter: 1,
+          connectorsUsed: ['github', 'box'],
+          boxArchive: null,
+          note: 'Round #1 from previous night',
+        },
+      ],
+    };
+
+    const shaGhost = 'c'.repeat(40);
+    const boxCalls = [];
+    const prCalls = [];
+
+    const makeJson = (data, opts = 200) => {
+      const status = typeof opts === 'number' ? opts : opts?.status ?? 200;
+      const bytes = Buffer.from(JSON.stringify(data), 'utf8');
+      return new Response(bytes, {
+        status,
+        headers: { 'content-type': 'application/json', 'content-length': String(bytes.byteLength) },
+      });
+    };
+
+    const fakeRequest = async (url, options = {}) => {
+      const target = String(url);
+      const method = options.method || 'GET';
+
+      // GitHub read endpoints
+      if (method === 'GET' && target.endsWith('/user')) return makeJson({ login: 'diego-sprite' });
+      if (method === 'GET' && target.includes('/user/repos')) {
+        return makeJson([
+          {
+            full_name: 'diego-sprite/horror-app',
+            private: false,
+            fork: false,
+            archived: false,
+            visibility: 'public',
+            default_branch: 'main',
+            owner: { login: 'diego-sprite', type: 'User' },
+          },
+        ]);
+      }
+      if (method === 'GET' && target.includes('/repos/diego-sprite/horror-app/commits?')) {
+        return makeJson([{ sha: shaGhost }]);
+      }
+      if (method === 'GET' && target.endsWith(`/commits/${shaGhost}`)) {
+        return makeJson({
+          sha: shaGhost,
+          author: { login: 'diego-sprite', type: 'User' },
+          commit: {
+            message: 'chore: keep backup file',
+            author: { name: 'Diego', date: '2026-12-30T02:15:00-03:00' },
+          },
+          files: [{ filename: 'src/app_old.js', status: 'added', additions: 10, deletions: 0, patch: '+// old' }],
+        });
+      }
+
+      // GitHub Draft PR endpoints
+      if (method === 'GET' && target.endsWith('/git/ref/heads/main')) {
+        return makeJson({ object: { sha: shaGhost } });
+      }
+      if (method === 'POST' && target.endsWith('/git/refs')) {
+        prCalls.push({ method, target, body: JSON.parse(options.body) });
+        return makeJson({ ref: JSON.parse(options.body).ref }, { status: 201 });
+      }
+      if (method === 'GET' && target.includes('/contents/')) {
+        if (target.includes('src/app_old.js')) return makeJson({ sha: 'ghost-sha-1' });
+        return new Response('Not Found', { status: 404 });
+      }
+      if (method === 'DELETE' && target.includes('/contents/')) {
+        prCalls.push({ method, target, body: JSON.parse(options.body) });
+        return makeJson({ commit: { sha: 'del-1' } });
+      }
+      if (method === 'PUT' && target.includes('/contents/')) {
+        prCalls.push({ method, target, body: JSON.parse(options.body) });
+        return makeJson({ content: { path: '.gitignore' } }, { status: 201 });
+      }
+      if (method === 'POST' && target.endsWith('/pulls')) {
+        const body = JSON.parse(options.body);
+        prCalls.push({ method, target, body });
+        return makeJson(
+          {
+            number: 99,
+            html_url: 'https://github.com/diego-sprite/horror-app/pull/99',
+            title: body.title,
+            draft: body.draft,
+            created_at: '2026-12-30T03:05:00Z',
+          },
+          { status: 201 },
+        );
+      }
+
+      // Deepgram & Pinecone
+      if (target.includes('/gateway/deepgram/') && method === 'POST') {
+        return new Response(Buffer.from('ID3-mp3'), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        });
+      }
+      if (target.includes('/gateway/pinecone/') && method === 'POST') {
+        return makeJson({ upsertedCount: 3 });
+      }
+
+      // Box bidirectional memory + dossier archival
+      if (method === 'GET' && target.includes('/2.0/folders/0/items')) {
+        boxCalls.push({ method, target });
+        return makeJson({
+          entries: [{ id: 'mem-file-888', name: 'coal-commits-memory.json', type: 'file' }],
+        });
+      }
+      if (method === 'GET' && target.endsWith('/2.0/files/mem-file-888/content')) {
+        boxCalls.push({ method, target });
+        return makeJson(boxStoredMemory);
+      }
+      if (method === 'POST' && target.endsWith('/2.0/files/mem-file-888/content')) {
+        boxCalls.push({ method, target });
+        return makeJson({ entries: [{ id: 'mem-file-888', name: 'coal-commits-memory.json' }] }, { status: 201 });
+      }
+      if (method === 'POST' && target.endsWith('/2.0/files/content')) {
+        boxCalls.push({ method, target });
+        return makeJson({ entries: [{ id: 'dossier-file-999', name: 'coal-commits-round-002.json' }] }, { status: 201 });
+      }
+
+      throw new Error(`Unexpected mock request: ${method} ${target}`);
+    };
+
+    // Fresh stateDir (0 local rounds!) -> must hydrate from Box memory!
+    const { report } = await curateMuseum(
+      {
+        mode: 'scan',
+        audioOutputDir: scratch,
+        stateDir: join(scratch, 'fresh-state'),
+        usePartnerConnectors: true,
+        proposePr: true,
+        allowPrRepos: ['diego-sprite/horror-app'],
+      },
+      { discover: fakeDiscover, request: fakeRequest },
+    );
+
+    // Hydrated round 1 from Box + ran round 2!
+    assert.equal(report.rounds.length, 2);
+    assert.equal(report.overnightDispatch.memorySource, 'box');
+    assert.ok(report.exhibits.some((e) => e.id === priorExhibit.id), 'Prior exhibit from Box memory must be preserved');
+    assert.ok(report.exhibits.some((e) => e.wing === 'archivo-inmortal' && e.isNewThisRound === true));
+
+    // Versioned memory save call hit POST /2.0/files/mem-file-888/content
+    assert.ok(
+      boxCalls.some((c) => c.method === 'POST' && c.target.endsWith('/2.0/files/mem-file-888/content')),
+      'Expected versioned Box memory upload to /2.0/files/mem-file-888/content',
+    );
+
+    // Max 1 Draft PR opened with draft: true
+    const openedPrs = prCalls.filter((c) => c.method === 'POST' && c.target.endsWith('/pulls'));
+    assert.equal(openedPrs.length, 1);
+    assert.equal(openedPrs[0].body.draft, true);
+    assert.equal(report.overnightDispatch.draftPrOpened?.prNumber, 99);
+    assert.equal(report.overnightDispatch.draftPrOpened?.isDemoPreview, false);
+    assert.equal(report.rounds[1].draftPr?.prNumber, 99);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

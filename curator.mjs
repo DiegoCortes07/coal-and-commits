@@ -39,8 +39,10 @@ Options:
   --max-commits N     Maximum commits per repository (5-200, default 40).
   --model MODEL       Deepgram TTS model (default aura-2-thalia-en).
   --namespace NS      Pinecone namespace (default museo-horrores).
-  --box-folder ID     Target Box folder ID (default 0).
-  --mode MODE         Mode for round: scan (default), local, or demo.
+  --box-folder ID         Target Box folder ID (default 0).
+  --allow-pr-repo O/R     Authorize OWNER/REPO for autonomous Draft PRs (repeatable or comma-separated).
+  --propose-pr            Open max 1 safe Draft PR on coal-commits/* for an allowlisted repo (default false).
+  --mode MODE             Mode for round: scan (default), local, or demo.
   --dir DIR           Directory to serve with serve (default current working directory).
   --port PORT         HTTP port for serve (default 8080, use 0 for an ephemeral port).
   --host HOST         Bind host for serve (default 127.0.0.1).
@@ -76,6 +78,8 @@ export function parseCliArgs(argv) {
         model: { type: 'string' },
         namespace: { type: 'string' },
         'box-folder': { type: 'string' },
+        'allow-pr-repo': { type: 'string', multiple: true },
+        'propose-pr': { type: 'boolean', default: false },
         mode: { type: 'string' },
         dir: { type: 'string' },
         port: { type: 'string' },
@@ -95,11 +99,22 @@ export function parseCliArgs(argv) {
   const seenFlags = new Set();
   for (const token of tokens) {
     if (token.kind !== 'option') continue;
+    if (token.name === 'allow-pr-repo') continue;
     if (seenFlags.has(token.name)) {
       throw new Error(`Do not repeat option --${token.name}.`);
     }
     seenFlags.add(token.name);
   }
+
+  const allowPrRepos = [
+    ...new Set(
+      (values['allow-pr-repo'] || [])
+        .flatMap((entry) => String(entry || '').split(','))
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  ];
+  const proposePr = Boolean(values['propose-pr']);
 
   const [command, ...rest] = positionals;
   if (!['demo', 'local', 'scan', 'round', 'probe', 'serve'].includes(command)) {
@@ -142,6 +157,8 @@ export function parseCliArgs(argv) {
       model: values.model || 'aura-2-thalia-en',
       namespace: values.namespace || 'museo-horrores',
       boxFolderId: values['box-folder'] || '0',
+      allowPrRepos,
+      proposePr,
     };
   }
 
@@ -157,6 +174,8 @@ export function parseCliArgs(argv) {
     model: values.model || 'aura-2-thalia-en',
     namespace: values.namespace || 'museo-horrores',
     boxFolderId: values['box-folder'] || '0',
+    allowPrRepos,
+    proposePr,
     dir: values.dir || process.cwd(),
     port,
     host: values.host || '127.0.0.1',
@@ -216,6 +235,8 @@ export async function runCli(argv, transport = {}) {
       deepgramModel: cfg.model,
       pineconeNamespace: cfg.namespace,
       boxFolderId: cfg.boxFolderId,
+      allowPrRepos: cfg.allowPrRepos,
+      proposePr: cfg.proposePr,
       usePartnerConnectors: effectiveMode === 'scan',
     },
     transport,
