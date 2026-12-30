@@ -33,6 +33,13 @@
   var elapsedOffset = 0;
   var speechUtterance = null;
   var cachedSpanishVoice = null;
+  var VOICE_STORAGE_KEY = 'museo-voice-pref-v1';
+  var selectedVoicePref = 'auto'; // 'auto' | 'silent' | voiceURI
+
+  try {
+    var savedPref = global.localStorage && global.localStorage.getItem(VOICE_STORAGE_KEY);
+    if (savedPref) selectedVoicePref = savedPref;
+  } catch (_err) {}
 
   function splitSentences(text) {
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
@@ -72,6 +79,8 @@
       activeSentenceIndex: state.activeSentenceIndex,
       sentences: state.sentences,
       chimeEnabled: state.chimeEnabled,
+      selectedVoice: selectedVoicePref,
+      activeVoiceName: (cachedSpanishVoice && cachedSpanishVoice.name) || null,
     };
   }
 
@@ -120,31 +129,80 @@
     }
   }
 
-  function pickSpanishVoice() {
+  function scoreSpanishVoice(voice) {
+    var name = String((voice && voice.name) || '').toLowerCase();
+    var lang = String((voice && voice.lang) || '').toLowerCase();
+    if (lang.indexOf('es') !== 0) return -9999;
+
+    var score = 10;
+    // Strongly prefer neural / online / enhanced voices over robotic OS SAPI5 voices
+    if (name.indexOf('natural') >= 0 || name.indexOf('neural') >= 0) score += 140;
+    if (name.indexOf('online') >= 0) score += 40;
+    if (name.indexOf('google') >= 0) score += 110;
+    if (name.indexOf('premium') >= 0 || name.indexOf('enhanced') >= 0) score += 95;
+    if (voice.localService === false) score += 35;
+
+    // Penalize legacy robotic Windows desktop SAPI5 voices unless marked Natural/Online
+    if (
+      /(helena|sabina|raul|pablo|laura|desktop)/i.test(name) &&
+      name.indexOf('natural') < 0 &&
+      name.indexOf('online') < 0
+    ) {
+      score -= 90;
+    }
+
+    // Prefer Chilean / LatAm / neutral Spanish accents
+    if (lang === 'es-cl') score += 28;
+    else if (lang === 'es-419' || lang === 'es-mx' || lang === 'es-ar') score += 22;
+    else if (lang === 'es-es' || lang === 'es-us') score += 14;
+
+    return score;
+  }
+
+  function listSpanishVoices() {
     if (!global.speechSynthesis || typeof global.speechSynthesis.getVoices !== 'function') {
-      return null;
+      return [];
     }
     var voices = global.speechSynthesis.getVoices() || [];
-    if (voices.length === 0) return cachedSpanishVoice;
+    return voices
+      .filter(function (v) {
+        return String((v && v.lang) || '').toLowerCase().indexOf('es') === 0;
+      })
+      .map(function (v) {
+        return { voice: v, score: scoreSpanishVoice(v) };
+      })
+      .sort(function (a, b) {
+        return b.score - a.score || String(a.voice.name).localeCompare(String(b.voice.name));
+      })
+      .map(function (item) {
+        return item.voice;
+      });
+  }
 
-    var preferredLangs = ['es-cl', 'es-419', 'es-es', 'es-mx', 'es-ar', 'es-us', 'es'];
-    for (var i = 0; i < preferredLangs.length; i++) {
-      var target = preferredLangs[i];
-      for (var j = 0; j < voices.length; j++) {
-        var lang = String(voices[j].lang || '').toLowerCase();
-        if (lang === target || (target === 'es' && lang.indexOf('es') === 0)) {
-          cachedSpanishVoice = voices[j];
-          return cachedSpanishVoice;
-        }
+  function pickSpanishVoice() {
+    if (selectedVoicePref === 'silent') return null;
+    var ranked = listSpanishVoices();
+    if (ranked.length === 0) return cachedSpanishVoice;
+
+    if (selectedVoicePref && selectedVoicePref !== 'auto') {
+      var exact = ranked.find(function (v) {
+        return v.voiceURI === selectedVoicePref || v.name === selectedVoicePref;
+      });
+      if (exact) {
+        cachedSpanishVoice = exact;
+        return exact;
       }
     }
-    return null;
+
+    cachedSpanishVoice = ranked[0];
+    return cachedSpanishVoice;
   }
 
   if (global.speechSynthesis && typeof global.speechSynthesis.addEventListener === 'function') {
     try {
       global.speechSynthesis.addEventListener('voiceschanged', function () {
         pickSpanishVoice();
+        emit();
       });
     } catch (_err) {
       // Ignore listener errors.
@@ -206,6 +264,13 @@
   }
 
   function startSpeechOrTimed(token) {
+    if (selectedVoicePref === 'silent') {
+      state.engine = 'timed-transcript';
+      emit();
+      startTimedLoop(token, false);
+      return;
+    }
+
     var hasSpeech =
       typeof global.SpeechSynthesisUtterance === 'function' &&
       Boolean(global.speechSynthesis) &&
@@ -223,9 +288,9 @@
       var utterance = new global.SpeechSynthesisUtterance(state.script);
       var voice = pickSpanishVoice();
       if (voice) utterance.voice = voice;
-      utterance.lang = (voice && voice.lang) || 'es-ES';
+      utterance.lang = (voice && voice.lang) || 'es-CL';
       utterance.rate = state.rate;
-      utterance.pitch = 0.96;
+      utterance.pitch = 1.0;
 
       var speechStarted = false;
 
@@ -341,19 +406,19 @@
         activeAudioCtx.resume().catch(function () {});
       }
       var now = activeAudioCtx.currentTime;
-      var notes = [523.25, 659.25]; // C5 -> E5 soft museum chime
+      var notes = [587.33, 739.99, 880.0]; // D5 -> F#5 -> A5 warm music-box celesta chime
       notes.forEach(function (freq, idx) {
         var osc = activeAudioCtx.createOscillator();
         var gain = activeAudioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.12 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.42);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.026, now + idx * 0.11 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.48);
         osc.connect(gain);
         gain.connect(activeAudioCtx.destination);
-        osc.start(now + idx * 0.12);
-        osc.stop(now + idx * 0.12 + 0.45);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.5);
       });
     } catch (_err) {
       // Autoplay restriction or unavailable WebAudio — silent no-op.
@@ -520,6 +585,32 @@
     return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
   }
 
+  function setVoice(voiceId) {
+    selectedVoicePref = typeof voiceId === 'string' && voiceId.trim() ? voiceId.trim() : 'auto';
+    try {
+      if (global.localStorage) global.localStorage.setItem(VOICE_STORAGE_KEY, selectedVoicePref);
+    } catch (_err) {}
+    pickSpanishVoice();
+    if (state.status === 'playing' && state.exhibit && state.engine !== 'deepgram') {
+      var curExhibit = state.exhibit;
+      var curCb = state.onEndCallback;
+      play(curExhibit, { onEnd: curCb });
+      return;
+    }
+    emit();
+  }
+
+  function getVoices() {
+    return listSpanishVoices().map(function (v) {
+      return {
+        id: v.voiceURI || v.name,
+        name: v.name,
+        lang: v.lang,
+        natural: /natural|neural|google|online|enhanced|premium/i.test(String(v.name || '')),
+      };
+    });
+  }
+
   global.MuseoAudio = {
     play: play,
     pause: pause,
@@ -527,6 +618,8 @@
     toggle: toggle,
     stop: stop,
     setRate: setRate,
+    setVoice: setVoice,
+    getVoices: getVoices,
     seek: seek,
     setChimeEnabled: setChimeEnabled,
     playChime: playChime,

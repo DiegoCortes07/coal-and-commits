@@ -424,7 +424,30 @@
     var commitHref = safeGitHubUrl(ex.evidence && ex.evidence.commitUrl);
     var ag = ex.audioguide || {};
     var durStr = global.MuseoAudio ? global.MuseoAudio.formatTime(ag.estimatedSeconds || 20) : '00:20';
-    var audioLabel = ag.file ? 'DEEPGRAM TTS' : 'VOZ DEL CURADOR';
+    var audioLabel = ag.file ? 'DEEPGRAM AURA-2' : 'VOZ NAVEGADOR';
+    var voices = global.MuseoAudio && typeof global.MuseoAudio.getVoices === 'function' ? global.MuseoAudio.getVoices() : [];
+    var currentVoicePref = (state.audioState && state.audioState.selectedVoice) || (global.MuseoAudio && global.MuseoAudio.getState().selectedVoice) || 'auto';
+    var voiceOptionsHtml =
+      '<option value="auto"' +
+      (currentVoicePref === 'auto' ? ' selected' : '') +
+      '>Voz automática (mejor neural)</option>' +
+      '<option value="silent"' +
+      (currentVoicePref === 'silent' ? ' selected' : '') +
+      '>Solo subtítulos (sin voz robótica)</option>' +
+      voices
+        .map(function (v) {
+          var badge = v.natural ? '★ ' : '';
+          return (
+            '<option value="' +
+            escapeHtml(v.id) +
+            '"' +
+            (currentVoicePref === v.id ? ' selected' : '') +
+            '>' +
+            escapeHtml(badge + v.name + ' (' + v.lang + ')') +
+            '</option>'
+          );
+        })
+        .join('');
 
     var filesHtml = ((ex.evidence && ex.evidence.files) || [])
       .map(function (f) { return '<span class="file-chip">' + escapeHtml(f) + '</span>'; })
@@ -560,6 +583,13 @@
       '</span>' +
       '</div>' +
       '<div class="audio-track"><div id="stage-audio-fill" class="audio-fill"></div></div>' +
+      (!ag.file
+        ? '<div class="voice-picker-row"><label for="stage-audio-voice" class="muted-mono">VOZ:</label>' +
+          '<select id="stage-audio-voice" class="voice-select">' +
+          voiceOptionsHtml +
+          '</select></div>' +
+          '<p class="voice-hint">En modo offline escuchas la voz local del navegador (en Edge/Chrome busca voces ★ Natural/Google, o elige «Solo subtítulos»). En Fly.io Sprite usa Deepgram Aura-2 en MP3.</p>'
+        : '') +
       '<p id="stage-audio-script" class="audio-script">' +
       escapeHtml(ag.script || '') +
       '</p>' +
@@ -697,6 +727,18 @@
         var next = curRate >= 1.2 ? 1.0 : 1.25;
         global.MuseoAudio.setRate(next);
         speedBtn.textContent = next.toFixed(next === 1 ? 1 : 2) + 'x';
+      });
+    }
+
+    var voiceSelect = document.getElementById('stage-audio-voice');
+    if (voiceSelect && global.MuseoAudio && typeof global.MuseoAudio.setVoice === 'function') {
+      voiceSelect.addEventListener('change', function () {
+        global.MuseoAudio.setVoice(voiceSelect.value);
+        showToast(
+          voiceSelect.value === 'silent'
+            ? 'Modo solo subtítulos activado'
+            : 'Voz de audioguía actualizada',
+        );
       });
     }
 

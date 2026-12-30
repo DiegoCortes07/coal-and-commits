@@ -856,6 +856,27 @@ dialog[open] {
   background: var(--gold);
 }
 
+.voice-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  background: #132544;
+  border: 1px solid var(--slate-line);
+  color: var(--ice);
+  font: 11.5px var(--mono);
+}
+
+.voice-hint {
+  font: 11.5px/1.4 'Trebuchet MS', Arial, sans-serif;
+  color: #93add4;
+}
+
 .audio-script {
   font: 14px/1.55 'Trebuchet MS', Arial, sans-serif;
   color: var(--frost);
