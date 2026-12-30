@@ -1,0 +1,11 @@
+.git
+.museo
+.tmp
+node_modules
+odd
+test
+docs
+*.log
+.env
+.env.*
+vault-private.json
