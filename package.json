@@ -1,0 +1,31 @@
+{
+  "name": "museo-de-los-horrores",
+  "version": "1.0.0",
+  "description": "El Museo de los Horrores: agente personal curador en Fly.io Sprite que exhibe los commits más vergonzosos de tus repositorios públicos de GitHub con evidencia real, audioguía, búsqueda y lecciones de ingeniería.",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "museo-curador": "./curator.mjs"
+  },
+  "scripts": {
+    "demo": "node curator.mjs demo",
+    "serve": "node curator.mjs serve",
+    "probe": "node curator.mjs probe",
+    "test": "node --test"
+  },
+  "keywords": [
+    "fly-io",
+    "sprites",
+    "hack-mas",
+    "git",
+    "curator",
+    "museum",
+    "deepgram",
+    "pinecone",
+    "box"
+  ],
+  "license": "MIT"
+}
