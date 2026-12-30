@@ -1,16 +1,16 @@
 {
   "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-30T23:04:44.292Z",
+  "generatedAt": "2026-12-30T23:38:30.648Z",
   "source": "demo",
   "owner": "diego-dev",
-  "receiptSha256": "a098fbe661289a215294f505ce376d1d230b717721fd6f387335c4a41a1d0caa",
+  "receiptSha256": "52d075ecf728f99bdabdd87aaca5e97fec2457180e02dfb263cfa6675185522b",
   "boxArchive": {
     "archived": false,
     "fileId": null,
     "filename": "museo-dossier-2026-12-30-6baaa318.json",
     "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78",
-    "archivedAt": "2026-12-30T23:05:23.555Z"
+    "archivedAt": "2026-12-30T23:38:40.026Z"
   },
   "rounds": [
     {
@@ -29,15 +29,15 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-7664473b.json",
-        "sha256": "7664473baaabd017040c79f2d3b9b28acad5de48eb73186012b54159da172d5c"
+        "filename": "museo-dossier-2026-12-30-ea3f7ce9.json",
+        "sha256": "ea3f7ce928adafb2d63b4146e6a26b8c514a056b8d8b0cb05b7ce61ff0043075"
       },
       "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T23:04:44.292Z",
+      "timestamp": "2026-12-30T23:38:30.648Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -58,12 +58,12 @@
   ],
   "catalog": [
     {
-      "id": "boveda-censurada--diego-dev-checkout-legacy--b7d2319",
+      "id": "boveda-censurada--diego-dev-checkout-legacy--vault-s-e446486e",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "severity": "critica",
       "repo": "diego-dev/checkout-legacy",
-      "sha": "b7d23191b2313b1e90e2efae3f904518b8fa547c",
+      "sha": "VAULT-SEAL-E446486E",
       "date": "2026-11-12T22:15:00-03:00",
       "redacted": true
     },

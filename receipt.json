@@ -3,9 +3,9 @@
   "title": "Coal & Commits",
   "subtitle": "Santa's Archive of Questionable Git History",
   "source": "demo",
-  "generatedAt": "2026-12-30T23:04:44.292Z",
+  "generatedAt": "2026-12-30T23:38:30.648Z",
   "owner": "diego-dev",
-  "receiptSha256": "a098fbe661289a215294f505ce376d1d230b717721fd6f387335c4a41a1d0caa",
+  "receiptSha256": "52d075ecf728f99bdabdd87aaca5e97fec2457180e02dfb263cfa6675185522b",
   "wings": [
     {
       "id": "gran-commit-unico",
@@ -189,9 +189,30 @@
       "fileId": null,
       "filename": "museo-dossier-2026-12-30-6baaa318.json",
       "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78",
-      "archivedAt": "2026-12-30T23:05:23.555Z"
+      "archivedAt": "2026-12-30T23:38:40.026Z"
     },
+    "boxMemory": null,
     "pineconeSync": null
+  },
+  "overnightDispatch": {
+    "wokeAt": "2026-12-30T23:38:30.648Z",
+    "memorySource": "fresh",
+    "reposAudited": 1,
+    "newGiftsCount": 4,
+    "draftPrOpened": {
+      "repo": "diego-dev/holiday-landing",
+      "branch": "coal-commits/night-fix-ghost-files",
+      "prNumber": null,
+      "prUrl": null,
+      "title": "chore(hygiene): retire 2 ghost file(s) & guard .gitignore",
+      "isDemoPreview": true
+    },
+    "headline": "Overnight demo round unwrapped 4 new gift(s) and staged Draft PR preview on coal-commits/night-fix-ghost-files.",
+    "steps": [
+      "Hydrated gallery state (fresh) and replayed Round #1 + Round #2.",
+      "Sealed 1 Vault record(s) with opaque VAULT-SEAL IDs (zero clickable secret links).",
+      "Prepared safe-fix Draft PR preview on coal-commits/night-fix-ghost-files for diego-dev/holiday-landing."
+    ]
   },
   "repos": [
     {
@@ -207,7 +228,7 @@
       "url": "https://github.com/diego-dev/holiday-landing",
       "defaultBranch": "main",
       "commitsInspected": 6,
-      "lastAuditedAt": "2026-12-30T23:04:44.292Z",
+      "lastAuditedAt": "2026-12-30T23:38:30.648Z",
       "exhibitsFound": 4
     }
   ],
@@ -228,15 +249,15 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-7664473b.json",
-        "sha256": "7664473baaabd017040c79f2d3b9b28acad5de48eb73186012b54159da172d5c"
+        "filename": "museo-dossier-2026-12-30-ea3f7ce9.json",
+        "sha256": "ea3f7ce928adafb2d63b4146e6a26b8c514a056b8d8b0cb05b7ce61ff0043075"
       },
       "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T23:04:44.292Z",
+      "timestamp": "2026-12-30T23:38:30.648Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -258,19 +279,19 @@
   "warnings": [],
   "exhibits": [
     {
-      "id": "boveda-censurada--diego-dev-checkout-legacy--b7d2319",
+      "id": "boveda-censurada--diego-dev-checkout-legacy--vault-s-e446486e",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "title": "Vault sealed: .env.production",
       "subtitle": "Redacted at ingestion · 2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production)",
       "severity": "critica",
       "shameScore": 99,
-      "curatorNote": "This artifact rests behind armored glass and classified tape. Commit b7d2319 triggered 2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production). Coal & Commits never stores, renders, or speaks raw values: every secret was scrubbed before touching the catalog. Rotate exposed credentials today and scrub the Git history.",
+      "curatorNote": "This artifact rests behind armored glass and classified tape. Sealed record SEAL-E446 triggered 2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production). Coal & Commits never stores, links, renders, or speaks raw values or exposed commit SHAs: every secret was scrubbed and sealed before touching the catalog. Rotate exposed credentials today and scrub the Git history.",
       "evidence": {
         "repo": "diego-dev/checkout-legacy",
-        "sha": "b7d23191b2313b1e90e2efae3f904518b8fa547c",
-        "shortSha": "b7d2319",
-        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/b7d23191b2313b1e90e2efae3f904518b8fa547c",
+        "sha": "VAULT-SEAL-E446486E",
+        "shortSha": "SEAL-E446",
+        "commitUrl": null,
         "author": "diego-dev",
         "date": "2026-11-12T22:15:00-03:00",
         "localTime": "22:15",
@@ -281,7 +302,8 @@
         "excerpt": "[SENSITIVE FILE] .env.production — Environment File (.env)\n[.env.production:3] +AWS_ACCESS_KEY_ID=[REDACTED · aws-access-key · 20 chars]\n[.env.production:4] +STRIPE_SECRET=[REDACTED · stripe-key · 34 chars]",
         "relatedCommits": [],
         "redacted": true,
-        "redactionSummary": "2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production)"
+        "redactionSummary": "2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production)",
+        "vaultSealed": true
       },
       "metrics": {
         "secretFindingsCount": 2,
@@ -298,7 +320,7 @@
       },
       "lesson": {
         "title": "Rotate first, scrub Git history, and block leaks at pre-commit",
-        "summary": "The Redacted Vault caught 2 credential or sensitive-file finding(s) in b7d2319 (redacted at ingestion). Any secret that touched Git must be treated as compromised even if deleted later.",
+        "summary": "The Redacted Vault caught 2 credential or sensitive-file finding(s) in HEAD (redacted at ingestion). Any secret that touched Git must be treated as compromised even if deleted later.",
         "whyItMatters": "Automated scanners scrape public repositories within seconds of a push; leaking credentials or `.env` files exposes cloud accounts, databases, and billing.",
         "targets": [
           ".env.production"
@@ -337,11 +359,13 @@
         "security",
         "redacted",
         "secrets",
+        "vault-sealed",
         "aws-access-key",
         "stripe-secret-key",
         "sensitive-env-file"
       ],
-      "firstCataloguedRound": 1
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
     },
     {
       "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-hero-final-v2-css",
@@ -438,7 +462,23 @@
         "suffix-version",
         "suffix-old"
       ],
-      "firstCataloguedRound": 2
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "demo-preview",
+        "isDemoPreview": true,
+        "branch": "coal-commits/night-fix-ghost-files",
+        "title": "chore(hygiene): retire 2 ghost file(s) & guard .gitignore",
+        "summary": "Removes 2 unreferenced ghost copy file(s) (styles/hero_final_v2.css, styles/hero_old.css) and adds backup-suffix rules to .gitignore.",
+        "filesChanged": [
+          "styles/hero_final_v2.css",
+          "styles/hero_old.css",
+          ".gitignore"
+        ],
+        "diffPreview": "diff --git a/styles/hero_final_v2.css b/styles/hero_final_v2.css\ndeleted file mode 100644\n--- a/styles/hero_final_v2.css\n+++ /dev/null\n@@ -1 +0,0 @@\n-// Ghost copy removed cleanly by Coal & Commits (styles/hero_final_v2.css)\n\ndiff --git a/styles/hero_old.css b/styles/hero_old.css\ndeleted file mode 100644\n--- a/styles/hero_old.css\n+++ /dev/null\n@@ -1 +0,0 @@\n-// Ghost copy removed cleanly by Coal & Commits (styles/hero_old.css)\n\ndiff --git a/.gitignore b/.gitignore\nnew file mode 100644\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,7 @@\n+# Coal & Commits: prevent ghost backup files from entering Git\n+*_old.*\n+*_final_v2.*\n+*_final_final*\n+*_backup.*\n+*.bak\n+*.orig",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
       "id": "gran-commit-unico--diego-dev-checkout-legacy--cc2df7b",
@@ -533,7 +573,8 @@
         "vague-message",
         "blast-radius"
       ],
-      "firstCataloguedRound": 1
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
     },
     {
       "id": "fix-eterno--diego-dev-checkout-legacy--9cda14e-streak-6",
@@ -656,7 +697,8 @@
         "retries",
         "history-noise"
       ],
-      "firstCataloguedRound": 1
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
     },
     {
       "id": "madrugada-panico--diego-dev-checkout-legacy--9cda14e",
@@ -738,7 +780,8 @@
         "3am",
         "panic"
       ],
-      "firstCataloguedRound": 1
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
     },
     {
       "id": "borrar-y-pegar--diego-dev-holiday-landing--802c06e-double-revert",
@@ -834,7 +877,8 @@
         "double-revert",
         "pendulum"
       ],
-      "firstCataloguedRound": 2
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true
     },
     {
       "id": "madrugada-panico--diego-dev-holiday-landing--fb970fa",
@@ -916,7 +960,8 @@
         "3am",
         "panic"
       ],
-      "firstCataloguedRound": 2
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true
     },
     {
       "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
@@ -1004,7 +1049,8 @@
         "final-final",
         "suffix-version"
       ],
-      "firstCataloguedRound": 2
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true
     }
   ]
 }
