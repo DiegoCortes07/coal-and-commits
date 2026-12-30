@@ -915,8 +915,9 @@ test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY,
     `FIREBASE=${googleKey}`,
     `TOKEN=${fakeJwt}`,
     `Authorization: Bearer ${bearerVal}`,
-    'SAFE_ENV=$MY_SECRET_VAR',
-    'SAFE_REF=process.env.DB_PASSWORD',
+    'DB_PASSWORD=$MY_SECRET_VAR',
+    'API_KEY=${API_KEY}',
+    'JWT_SECRET=process.env.JWT_SECRET',
   ].join('\n');
 
   const findings = scanSecretsInText(sample, '.env.production');
@@ -947,7 +948,8 @@ test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY,
   assert.ok(dbFinding, 'expected finding on line 5 right after 4-line PEM block');
   assert.ok(dbFinding.redactedLine.startsWith('DB_PASSWORD=[CENSURADO'), `unexpected shifted line: ${dbFinding.redactedLine}`);
 
-  // Safe env variable references must NOT be flagged
-  assert.ok(redacted.includes('SAFE_ENV=$MY_SECRET_VAR'));
-  assert.ok(redacted.includes('SAFE_REF=process.env.DB_PASSWORD'));
+  // Safe env variable references on secret-named keys must NOT be flagged
+  assert.ok(redacted.includes('DB_PASSWORD=$MY_SECRET_VAR'));
+  assert.ok(redacted.includes('API_KEY=${API_KEY}'));
+  assert.ok(redacted.includes('JWT_SECRET=process.env.JWT_SECRET'));
 });

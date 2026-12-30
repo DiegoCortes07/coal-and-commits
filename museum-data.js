@@ -4,7 +4,7 @@ window.__MUSEO_DATA__ = {
   "title": "El Museo de los Horrores",
   "subtitle": "Galería Personal de Arqueología Git",
   "source": "demo",
-  "generatedAt": "2026-12-30T21:26:34.480Z",
+  "generatedAt": "2026-12-30T21:34:38.518Z",
   "owner": "diego-dev",
   "receiptSha256": "dc878df44f8296a8b29dc0254101f630f7e5e2ca1d6ea4b87e970ab7fdc6aa2d",
   "wings": [
@@ -190,7 +190,7 @@ window.__MUSEO_DATA__ = {
       "fileId": null,
       "filename": "museo-dossier-2026-12-30-2a164836.json",
       "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f",
-      "archivedAt": "2026-12-30T21:26:45.927Z"
+      "archivedAt": "2026-12-30T21:35:14.584Z"
     },
     "pineconeSync": null
   },
@@ -208,7 +208,7 @@ window.__MUSEO_DATA__ = {
       "url": "https://github.com/diego-dev/landing-navidad",
       "defaultBranch": "main",
       "commitsInspected": 6,
-      "lastAuditedAt": "2026-12-30T21:26:34.480Z",
+      "lastAuditedAt": "2026-12-30T21:34:38.518Z",
       "exhibitsFound": 4
     }
   ],
@@ -237,7 +237,7 @@ window.__MUSEO_DATA__ = {
     {
       "roundId": "ronda-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T21:26:34.480Z",
+      "timestamp": "2026-12-30T21:34:38.518Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,

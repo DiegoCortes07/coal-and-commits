@@ -20,16 +20,23 @@ Branch: `aether/museo-de-los-horrores-b3ff57` | Delivery: `exception-ok` (work-u
 - **S6 — Nightly Curatorial Rounds**: Museum can grow incrementally across nightly rounds (`round` command), persisting catalogued pieces without duplicates, recording a timestamped curatorial night log, and archiving each round's trail.
 - **S7 — Polished Web Museum Experience (Not an MVP)**: Museum-grade dark architectural gallery UI (works both statically via `index.html` and live via `curator.mjs serve`), 6-wing navigation, instant search & filters, classified-tape Vault styling, interactive audioguide player, evidence & remediation modal, nightly rounds & connector provenance drawer, and «Modo Suéter Feo» (Ugliest Sweater Mode) toggle.
 - **S8 — Complete Documentation, Tests & Delivery Readiness**: Honest Sprite setup/verification runbooks (`docs/sprite.md`, `docs/connectors.md`, `docs/curatorship.md`, `docs/submission.md`), `README.md`, automated `node --test` suite covering all detectors, redaction invariants, connector mocks, real local git repos, nightly rounds, CLI, and HTTP server, plus independent security/verification audit.
+- **S9 — Approved Hackathon Showcase Features** (user-approved 2026-12-30):
+  1. **Visita Guiada Automática (*Autopilot Night Tour*)**: continuous guided tour spotlighting each exhibit in order, auto-playing ~20s audioguides with synced subtitles and auto-advancing.
+  2. **«Modo Suéter Feo» (*Ugliest Sweater Gala*)**: toggleable knitted festive gala styling (pure CSS cross-stitch borders, wool badges, curatorial holiday humor) preserving readability and evidence integrity.
+  3. **Sismógrafo Circadiano de Horrores (24h SVG Clock)**: interactive zero-dependency SVG clock plotting commit horror frequency across 24 hours with late-night zone highlighted and click-to-filter by hour.
+  4. **Absolución Interactiva + Plan de Remediación (`.md`)**: persistent per-exhibit remediation checkboxes transitioning pieces from *«En exhibición»* to *«Absuelta»*, plus one-click download of `plan-de-remediacion.md`.
+  5. **Sala de Trazabilidad del Sprite (*Zero-Trust Provenance*)**: dedicated provenance view showing discovered connectors (`github`, `deepgram`, `pinecone`, `box`), `http://sprite.internal/v1/gateway/...` paths, 0-tokens-on-disk proof, redacted secret count, nightly rounds log, and `receipt.json` SHA-256 hash.
+  6. **Placa Compartible de Pieza (*Postcard para `@flydotio`*)**: clean, 100% secret-free exhibit summary card copyable/exportable for the Hack-mas submission post tagging `@flydotio`.
 
 ## Tasks
 
-- [ ] **T1** (S1, S8) · route: inline · Scaffold ODD tracker, `package.json`, `.gitignore`, shared data contract (`lib/schema.mjs`) · commit: pending
-- [ ] **T2** (S2, S3, S4) · route: delegated (`worker`, parallel with T3) · Secret redaction, 6 vitrina detectors, audioguide script composer, engineering lessons & `test/detectors.test.mjs` · commit: pending
-- [ ] **T3** (S1, S3, S5) · route: delegated (`worker`, parallel with T2) · Sprites 2 connector gateway adapters (GitHub, Deepgram, Pinecone, Box, probe) + local hybrid search engine & `test/connectors.test.mjs` · commit: pending
-- [ ] **T4** (S1, S2, S6) · route: inline · Local Git forensics (`lib/git-local.mjs`), reproducible demo repo generator (`lib/demo.mjs`), nightly round state & curator orchestrator (`lib/rounds.mjs`, `lib/curator.mjs`, `lib/bundle.mjs`) & `test/git-local.test.mjs`, `test/curator-rounds.test.mjs` · commit: pending
-- [ ] **T5** (S3, S4, S5, S7) · route: delegated (`ui-craftsman`) · Complete Museum Web App (`web/styles.css`, `web/app.js`, `web/audio.js`, `web/search-client.js`, `index.html`) following `impeccable-taste` · commit: pending
-- [ ] **T6** (S1, S5, S7) · route: inline · CLI entrypoint (`curator.mjs`), live HTTP server (`lib/server.mjs`), generated root demo museum, and `test/cli-server.test.mjs` · commit: pending
-- [ ] **T7** (S8) · route: inline + independent `security-auditor`/`verifier` · Complete README & docs (`docs/sprite.md`, `docs/connectors.md`, `docs/curatorship.md`, `docs/submission.md`), full verification & final check · commit: pending
+- [x] **T1** (S1, S8) · route: inline · Scaffold ODD tracker, `package.json`, `.gitignore`, shared data contract (`lib/schema.mjs`) · commit: `7b291f9`
+- [x] **T2** (S2, S3, S4) · route: delegated (`museo-writer`, parallel with T3) · Secret redaction, 6 vitrina detectors, audioguide script composer, engineering lessons & `test/detectors.test.mjs` · commit: `d1cf8f6` (hardened in `ea964a5`)
+- [x] **T3** (S1, S3, S5) · route: delegated (`museo-writer`, parallel with T2) · Sprites 2 connector gateway adapters (GitHub, Deepgram, Pinecone, Box, probe) + local hybrid search engine & `test/connectors.test.mjs` · commit: `945e236`
+- [x] **T4** (S1, S2, S6) · route: inline · Local Git forensics (`lib/git-local.mjs`), reproducible demo repo generator (`lib/demo.mjs`), nightly round state & curator orchestrator (`lib/rounds.mjs`, `lib/curator.mjs`, `lib/bundle.mjs`) & `test/git-local.test.mjs`, `test/curator-rounds.test.mjs` · commit: `e22ccdc` (hardened in `ea964a5`)
+- [x] **T5** (S3, S4, S5, S7, S9) · route: delegated (`museo-ui-craftsman`) · Complete Museum Web App (`web/styles.css`, `web/app.js`, `web/audio.js`, `web/search-client.js`, `index.html`) following `impeccable-taste` · commit: `aa819e5` (demo bundle `02709db`)
+- [x] **T6** (S1, S5, S7) · route: inline · CLI entrypoint (`curator.mjs`), live HTTP server (`lib/server.mjs`), generated root demo museum, and `test/cli-server.test.mjs` · commit: `9312d30`
+- [x] **T7** (S8, S9) · route: inline + independent `verifier` (`Gemini Carbon (High)`) · Complete README & docs (`docs/sprite.md`, `docs/connectors.md`, `docs/curatorship.md`, `docs/submission.md`), full verification (`node --test`: 31/31 passing) & independent security blocker recheck (3/3 PASS) · commit: `d461238`, `ea964a5`
 
 ## Log
 
@@ -37,3 +44,12 @@ Branch: `aether/museo-de-los-horrores-b3ff57` | Delivery: `exception-ok` (work-u
   > dale, implementemos el museo de los errores, no sera un mvp, sera el proyecto completo, envia un agente a encargarse
   Handoff objective: Construir el proyecto completo «El Museo de los Horrores» para el hackathon Fly.io Hack-mas (entrega antes del 1 de enero de 2027, 23:59 hora del Pacífico = 2 de enero 04:59 en Santiago): un agente personal —el curador— que vive en un Fly.io Sprite, usa conectores de Sprites, recorre los repositorios públicos de GitHub del dueño y monta un museo web con los commits más vergonzosos o cómicos, cada uno con evidencia real (commit, archivo, fecha), audioguía de voz, búsqueda de piezas y la lección de ingeniería correspondiente. No es un MVP: debe quedar terminado, pulido y listo para entregar.
 - **L2 (2026-12-30)** — Architectural choice: Zero-dependency Node.js 22+ ESM + vanilla modern HTML/CSS/ESM JS (matching the proven `hackathon-hackmas` Sprite runtime pattern; zero `npm install`, zero build step, instant `git archive` deploy to Fly.io Sprite, works both statically via `index.html` and live via `curator.mjs serve`).
+- **L3 (2026-12-30)** — User approved all 6 showcase features (`S9`) verbatim:
+  > me gustan tus ideas! aplicalas
+- **L4 (2026-12-30)** — Verification & Security Closeout:
+  - Independent read-only verifier (`Gemini Carbon (High)`) flagged 3 blockers on `02709db`: (1) unquoted `.env`/JSON/`AWS_SECRET_ACCESS_KEY`/`ghs_`/Google/JWT/Bearer blind spots in `lib/redact.mjs`, (2) multi-line PEM line-index shift in `scanSecretsInText`, (3) `pcRes.synced` vs `pcRes.indexed` in `lib/curator.mjs`.
+  - All 3 blockers plus high-value advisories (`assertNoRawSecrets` in all modes, `realpathSync` + `HEAD` in `lib/server.mjs`, strict `audio/` path validation in `web/audio.js`, `fileURLToPath` in `curator.mjs`, `${VAR}` unquoted placeholder guard) fixed in `ea964a5` + final closeout commit.
+  - Targeted blocker recheck (`Gemini Carbon (High)`): 3/3 PASS.
+  - Local verification observed: `node --test` (31/31 passing), `node --check` on all web JS, root demo regeneration + live HTTP server `HEAD`/`GET` smoke probe (`FINAL_ROOT_SMOKE_OK`).
+  - Pending owner steps (not runnable offline): live Fly.io Sprite connector verification (`node curator.mjs probe`, `scan`, nightly `round`), public GitHub push/PR/merge, public demo deploy, and `@flydotio` Hack-mas submission form.
+  - Engram mirror status: pending (`museo-de-los-horrores` not yet registered in Engram store; local `odd/tasks/museo-de-los-horrores.md` is authoritative).
