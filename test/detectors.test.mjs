@@ -890,3 +890,64 @@ test('curateMuseumExhibits: ranks by severity then shameScore, deduplicates, and
 
   assertNoRawSecrets(JSON.stringify(curated), [FAKE_AWS_KEY]);
 });
+
+test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY, ghs_/Google/JWT/Bearer, and preserves post-PEM line mapping', () => {
+  const unquotedDbPass = 'Sup3rS3cr3tDbPass99!';
+  const jsonApiKey = 'RealVendorKey987654321';
+  const awsSecretAccess = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYSecret999';
+  const ghsToken = ['ghs_', 'AppInstallToken9988776655443322'].join('');
+  const googleKey = ['AIza', 'SyFakeGoogleKey0123456789abcdefghij'].join('');
+  const fakeJwt = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiJ1c2VyMTIzIn0', 'SflKxwRJSMeKKF2QT4fwpMeJf36POk6y'].join('.');
+  const bearerVal = 'LiveBearerSecretTokenValue123456789';
+  const pemBlock = [
+    '-----BEGIN RSA PRIVATE KEY-----',
+    'MIIEowIBAAKCAQEAnotRealKeyBodyLine01',
+    'MIIEowIBAAKCAQEAnotRealKeyBodyLine02',
+    '-----END RSA PRIVATE KEY-----',
+  ].join('\n');
+
+  const sample = [
+    pemBlock,
+    `DB_PASSWORD=${unquotedDbPass}`,
+    `{"api_key": "${jsonApiKey}"}`,
+    `AWS_SECRET_ACCESS_KEY="${awsSecretAccess}"`,
+    `GH_APP=${ghsToken}`,
+    `FIREBASE=${googleKey}`,
+    `TOKEN=${fakeJwt}`,
+    `Authorization: Bearer ${bearerVal}`,
+    'SAFE_ENV=$MY_SECRET_VAR',
+    'SAFE_REF=process.env.DB_PASSWORD',
+  ].join('\n');
+
+  const findings = scanSecretsInText(sample, '.env.production');
+  const redacted = redactText(sample);
+
+  assertNoRawSecrets(redacted, [
+    unquotedDbPass,
+    jsonApiKey,
+    awsSecretAccess,
+    ghsToken,
+    googleKey,
+    fakeJwt,
+    bearerVal,
+    'MIIEowIBAAKCAQEAnotRealKeyBodyLine01',
+  ]);
+  assertNoRawSecrets(JSON.stringify(findings), [
+    unquotedDbPass,
+    jsonApiKey,
+    awsSecretAccess,
+    ghsToken,
+    googleKey,
+    fakeJwt,
+    bearerVal,
+  ]);
+
+  // Line 5 (immediately after the 4-line PEM block) must map to DB_PASSWORD without line-index shift!
+  const dbFinding = findings.find((f) => f.line === 5);
+  assert.ok(dbFinding, 'expected finding on line 5 right after 4-line PEM block');
+  assert.ok(dbFinding.redactedLine.startsWith('DB_PASSWORD=[CENSURADO'), `unexpected shifted line: ${dbFinding.redactedLine}`);
+
+  // Safe env variable references must NOT be flagged
+  assert.ok(redacted.includes('SAFE_ENV=$MY_SECRET_VAR'));
+  assert.ok(redacted.includes('SAFE_REF=process.env.DB_PASSWORD'));
+});

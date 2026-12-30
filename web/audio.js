@@ -388,7 +388,8 @@
       playChime();
     }
 
-    var audioFile = typeof ag.file === 'string' && ag.file.trim() ? ag.file.trim() : null;
+    var rawFile = typeof ag.file === 'string' && ag.file.trim() ? ag.file.trim() : null;
+    var audioFile = rawFile && /^audio\/[A-Za-z0-9._-]+\.(?:mp3|wav|ogg)$/.test(rawFile) ? rawFile : null;
     if (audioFile) {
       startDeepgramAudio(token, audioFile);
     } else {

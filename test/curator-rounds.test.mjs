@@ -247,6 +247,7 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
     assert.equal(report.exhibits.length, 2);
     assert.equal(report.provenance.audioMode, 'deepgram');
     assert.equal(report.provenance.searchMode, 'pinecone-hybrid');
+    assert.equal(report.provenance.pineconeSync.synced, 2);
     assert.equal(report.provenance.archiveMode, 'box');
     assert.equal(report.provenance.boxArchive.fileId, 'box-file-777');
     assert.equal(report.stats.audioGeneratedCount, 2);

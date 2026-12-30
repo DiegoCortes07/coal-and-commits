@@ -12,7 +12,7 @@ Este documento detalla cómo `lib/detectors.mjs`, `lib/redact.mjs`, `lib/audiogu
 - **Lección**: commits atómicos, `git add -p`, división por áreas/directorios detectados y Conventional Commits.
 
 ### Vitrina II · El Fix Eterno (`fix-eterno`)
-- **Señales**: racha de `>= 3` commits consecutivos (o agrupados dentro de 72 horas) con mensajes de reintento (`fix`, `fix2`, `otra vez`, `ahora sí`, `typo`, `pls`, `prueba`, `oops`, `hotfix`, `debug`).
+- **Señales**: racha de `>= 3` commits consecutivos (con separación menor a 30 días entre commits de la racha) con mensajes de reintento (`fix`, `fix2`, `otra vez`, `ahora sí`, `typo`, `pls`, `prueba`, `oops`, `hotfix`, `debug`).
 - **Evidencia**: cadena completa de SHAs en `relatedCommits`, minutos transcurridos entre intentos y archivos repetidamente golpeados.
 - **Lección**: reproducción local, ciclo RED→GREEN con test de regresión y hooks `pre-push`.
 
