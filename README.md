@@ -1,91 +1,85 @@
-# El Museo de los Horrores
+# Coal & Commits
 
-**Galería personal de arqueología Git para Fly.io Hack-mas.**
+**Santa's Archive of Questionable Git History — built for Fly.io Hack-mas.**
 
-¿Qué pasaría si un agente personal viviera dentro de un **Fly.io Sprite**, recorriera tus repositorios públicos de GitHub usando conectores de Sprites (sin guardar ni un solo token en disco) y montara una exhibición de museo con tus commits más vergonzosos — cada uno con evidencia real, audioguía de ~20 segundos, búsqueda de piezas y una lección concreta de ingeniería?
+What if a personal holiday curator lived inside a **Fly.io Sprite**, quietly audited your public GitHub repositories through Sprites 2 connectors (with **zero tokens on disk**), and wrapped your naughtiest commits into interactive holiday gifts under a pixel-art Christmas tree — each with verifiable Git evidence, a ~20-second voice audioguide, hybrid search, and an actionable engineering lesson?
 
-> **No es un MVP:** es un curador completo, sin dependencias externas ni compilación (`Node.js 22+`), listo para abrir al instante en tu navegador (`index.html`), auditar tus repositorios locales (`local`), correr en rondas nocturnas dentro de un Sprite (`scan` / `round`) y servirse en vivo (`serve`).
+> **Zero external runtime dependencies. Zero build step.** Runs directly on Node.js 22+, deploys to a Fly.io Sprite with a single `git archive`, and opens immediately in any browser (`index.html` offline or live via `node curator.mjs serve`).
 
-[Guía de Fly.io Sprite](docs/sprite.md) · [Contrato de Conectores](docs/connectors.md) · [Las 6 Vitrinas y Censura](docs/curatorship.md) · [Checklist de Entrega Hack-mas](docs/submission.md)
-
----
-
-## Abre el museo en 10 segundos (sin servidor ni instalaciones)
-
-Clona o descarga este repositorio y abre [index.html](index.html) directamente en tu navegador (o ejecuta `node curator.mjs serve`). No requiere `npm install`, build ni cuentas externas para explorar la exhibición demo reproducible.
-
-Qué puedes probar de inmediato:
-
-1. **Recorre las 6 Vitrinas** con evidencia Git real (repositorio, SHA completo, archivo, fecha y hora local exacta).
-2. **Pulsa «Visita Guiada Automática»** para encender el foco curatorial: el museo reproduce automáticamente la audioguía (~20 s) de cada pieza con subtítulos sincronizados y avanza solo.
-3. **Usa el Sismógrafo Circadiano 24h (SVG)** para ver en qué horas de la madrugada nacen tus peores commits y haz clic en cualquier hora para filtrar.
-4. **Inspecciona «La Bóveda Censurada»** y comprueba cómo las credenciales se detectan y tachan en origen (`[CENSURADO · ...]`) sin almacenarse, narrarse ni exhibirse jamás.
-5. **Tacha acciones del Plan de Remediación** para pasar una pieza de *En exhibición* a *Absuelta*, descarga `plan-de-remediacion.md` o copia una **Placa Compartible para `@flydotio`**.
-6. **Activa «Modo Suéter Feo»** en la barra superior para la edición gala navideña tejida (*Ugliest Sweater*).
+[Fly.io Sprite Runbook](docs/sprite.md) · [Sprites 2 Connector Contract](docs/connectors.md) · [The 6 Naughty Wings & Redaction](docs/curatorship.md) · [Hack-mas Submission Checklist](docs/submission.md)
 
 ---
 
-## Las 6 Vitrinas Curatoriales
+## Unwrap the Demo in 10 Seconds
 
-| Sala | Vitrina | Qué detecta con evidencia real | Salida de ingeniería |
+Clone or download this repository and open [index.html](index.html) directly in your browser (or run `node curator.mjs serve`). No `npm install`, build step, or account required.
+
+What you can try right away:
+
+1. **Unwrap the 6 Holiday Gifts** under the lit Christmas tree (or press keys `1`–`6`, or click **Surprise Me**). Every exhibit displays real Git evidence: repository, full 40-char SHA, local author timestamp, affected files, and a live animated 240×140 pixel diorama.
+2. **Play the Curatorial Audioguide (~20 s)** or start the **Guided Tour** to walk automatically from gift to gift with synchronized subtitles, neural browser voice ranking, or Deepgram Aura-2 MP3 audio on a Sprite.
+3. **Inspect The Redacted Vault (`06 THE VAULT`)** to see how secrets and `.env` files are detected and scrubbed at ingestion (`[REDACTED · ...]`) without ever being stored, spoken, indexed, or archived.
+4. **Take the Quick Curator Challenge & Absolve Exhibits**: answer each wing's engineering dilemma, check off the remediation checklist to make the Christmas star shine brighter, download `remediation-plan.md`, or export a secret-free `@flydotio` SVG postcard.
+5. **Explore the Interactive Winter Scene**: click the tree star, click the moon for shooting stars, search exhibits with `/`, and open **Sprite & Rounds** to inspect Zero-Trust provenance and the Nightly Curatorial Rounds log.
+
+---
+
+## The 6 Curated Wings
+
+| Wing | Gift | What it detects with real Git evidence | Actionable engineering output |
 | --- | --- | --- | --- |
-| **I** | **El Gran Commit Único** | Commits monolíticos (muchos archivos o cientos de líneas) con mensajes vagos (`update`, `wip`, `cambios`) | Commits atómicos, `git add -p`, Conventional Commits y separación por áreas |
-| **II** | **El Fix Eterno** | Rachas consecutivas de `fix`, `fix2`, `otra vez`, `ahora sí`, `typo` sobre los mismos archivos | Reproducción local, ciclo RED→GREEN, tests de regresión y pre-push hooks |
-| **III** | **El Archivo que Nunca Duerme** | Nombres fantasma (`final_final_v2`, `_old`, `_backup`, `_copia`, `_definitivo`) y duplicados hermanos | Comandos `git rm` exactos y reglas `.gitignore` para reemplazar sufijos por ramas/tags |
-| **IV** | **Madrugada de Pánico** | Commits entre `01:00` y `05:30` hora local del autor (preservando el offset ISO-8601 original) | Feature flags, gates de staging, políticas anti-deploy nocturno y rollback automático |
-| **V** | **El Día que Borraste y Volviste a Pegar** | Ciclos `Revert` → `Revert "Revert ..."` o archivos eliminados y resucitados en commits posteriores | `git bisect`, canary deploys, protección de rama y trazabilidad de incidentes |
-| **VI** | **La Bóveda Censurada** | Claves AWS, GitHub, Stripe, OpenAI/Anthropic, Slack, llaves PEM, URLs con contraseña o `.env` commiteados | **Censura total en origen**, rotación inmediata, `git filter-repo`, push protection y migración a **Sprites Connectors** |
+| **I** | **The Grand Monolith** | Huge multi-file commits with vague subjects (`update`, `wip`, `changes`) | Atomic commits, `git add -p`, Conventional Commits, area slicing |
+| **II** | **The Eternal Fix** | Streaks of `fix`, `fix2`, `again`, `pls work`, `typo` thrashing the same files | Local reproduction, RED→GREEN regression test, pre-push hooks |
+| **III** | **The File That Never Sleeps** | Haunted backup filenames (`final_final_v2`, `_old`, `_backup`, `_copy`) | Exact `git rm` cleanup commands + `.gitignore` rules |
+| **IV** | **3 AM Panic** | Commits authored between `01:00` and `05:30` local time (preserving ISO-8601 offset) | Feature flags, staging gates, automated rollback runbooks |
+| **V** | **Delete, Regret, Paste** | `Revert` → `Revert "Revert ..."` cycles or deleted files resurrected minutes later | `git bisect`, branch protection, canary deploys |
+| **VI** | **The Redacted Vault** | AWS, GitHub, Stripe, OpenAI/Anthropic, Slack, Google, JWT, Bearer, PEM keys, DB URLs, or `.env` files | **Zero-leak redaction at ingestion**, immediate rotation, `git filter-repo`, push protection, and **Fly.io Sprites Connectors** |
 
 ---
 
-## Modos del Agente Curador (`curator.mjs`)
+## Curator CLI (`curator.mjs`)
 
-Requiere **Node.js 22+** y **Git**. Cero paquetes `npm` en ejecución.
+Requires **Node.js 22+** and **Git**. Zero runtime `npm` packages.
 
 ```sh
-# 1. Regenerar la exhibición demo reproducible (2 repos Git reales en temp + 2 rondas nocturnas)
+# 1. Regenerate the reproducible offline demo (2 real temp Git repos + 2 night rounds)
 node curator.mjs demo --out . --in-place
 
-# 2. Auditar tus propios repositorios Git locales (estrictamente solo lectura)
-node curator.mjs local ../mi-proyecto ../otro-repo
+# 2. Audit your own local Git repositories (strictly read-only)
+node curator.mjs local ../my-project ../another-repo
 
-# 3. Levantar el servidor vivo del museo + API REST (/api/museum, /api/search, /api/rounds, /api/health)
+# 3. Start the live museum HTTP server + REST API (/api/museum, /api/search, /api/rounds, /api/health)
 node curator.mjs serve --port 8080
 
-# 4. Dentro de un Fly.io Sprite: comprobar conectores disponibles sin exponer secretos
+# 4. Inside a Fly.io Sprite: inspect available Sprites 2 connectors safely
 node curator.mjs probe
 
-# 5. Dentro de un Fly.io Sprite: escanear tus repositorios públicos de GitHub vía gateway
+# 5. Inside a Fly.io Sprite: scan your own public GitHub repos through the gateway
 node curator.mjs scan --max-repos 8 --max-commits 40
 
-# 6. Ejecutar una Ronda Nocturna incremental (acumula piezas nuevas sin duplicar y actualiza bitácora)
+# 6. Run an incremental Nightly Round (deduplicates exhibits, preserves audio, logs trail)
 node curator.mjs round --mode scan --state .museo/state --out .museo/live
 ```
 
 ---
 
-## Arquitectura Zero-Trust y Conectores de Sprites 2
+## Zero-Trust Sprites 2 Architecture
 
-El curador está diseñado para **Sprites 2** sin credenciales dentro del Sprite:
+Designed from day one for **Fly.io Sprites 2** with **zero credentials inside the Sprite**:
 
-- **GitHub (requerido en `scan`)**: descubierto únicamente con `sprite-env connectors find github`, validado estrictamente en `http://sprite.internal/v1/gateway/github[/<connId>]`, **GET-only**, repositorios públicos propios no-fork y no-archivados, sin `Authorization` ni fallback a `api.github.com`.
-- **Deepgram (opcional — Audioguías ~20 s)**: si el conector `deepgram` está conectado en el Sprite, sintetiza clips `audio/<pieza>.mp3` (`aura-2-celeste-es`). Si no está conectado, el museo degrada limpiamente a narración Web Speech API en español con subtítulos sincronizados.
-- **Pinecone (opcional — Búsqueda semántica)**: si el conector `pinecone` está conectado, indexa metadatos libres de secretos y fusiona resultados vía **Reciprocal Rank Fusion (RRF)** con el motor híbrido local BM25 + sinónimos en español.
-- **Box (opcional — Archivo del rastro curatorial)**: si el conector `box` está conectado, sube el dossier JSON canónico (con hash SHA-256 y cero secretos) a Box; si no, guarda el manifiesto en `archive/trail.json`.
+- **GitHub (required for `scan`)**: discovered strictly via `sprite-env connectors find github`, validated against `http://sprite.internal/v1/gateway/github[/<connId>]`, **GET-only**, owned public non-fork non-archived repositories only, no `Authorization` header, no fallback to `api.github.com`.
+- **Deepgram (optional — ~20 s voice audioguides)**: when connected in the Sprite, synthesizes studio MP3 clips (`audio/<id>.mp3`) via `aura-2-thalia-en` (configurable with `--model`). Degrades cleanly offline to ranked neural browser voices or subtitles-only mode.
+- **Pinecone (optional — semantic piece search)**: when connected, indexes secret-free exhibit metadata and fuses vector hits via **Reciprocal Rank Fusion (RRF)** with the built-in BM25 + synonym engine (`lib/search.mjs`).
+- **Box (optional — curatorial trail archive)**: when connected, uploads the canonical secret-free round dossier (with SHA-256 integrity hash) to Box; degrades cleanly offline to `archive/trail.json`.
 
-> **Transparencia de pruebas:** Todas las reglas de seguridad, el motor forense, repos Git reales, rondas nocturnas, el servidor HTTP y los 4 conectores (con gateways Sprites 2 simulados) están verificados localmente con `node --test`. La comprobación contra conectores reales de Fly.io (`github`, `deepgram`, `pinecone`, `box`) se realiza dentro de tu Sprite siguiendo [docs/sprite.md](docs/sprite.md) con `node curator.mjs probe`.
+> **Verification transparency:** All detectors, zero-leak redaction invariants, real disposable Git repo scans, nightly rounds, CLI commands, HTTP server defenses, and mocked Sprites 2 gateway flows are verified locally via `node --test`. Live Fly.io connector verification (`github`, `deepgram`, `pinecone`, `box`) runs inside the owner's Sprite per [docs/sprite.md](docs/sprite.md).
 
 ---
 
-## Verificación local
+## Local Verification
 
 ```sh
 node --test
 ```
 
-La suite nativa de Node.js verifica:
-- Los 6 detectores de vitrinas (casos positivos, negativos y preservación de zona horaria local).
-- Invariante *zero-leak* de censura en todos los campos serializados de cada pieza y del bundle final.
-- Validación estricta de URLs del gateway Sprites 2 (bloqueo de hosts externos, `userinfo`, traversal codificado `%2e%2e`, redirecciones y cabeceras `Authorization`).
-- Flujos simulados de GitHub, Deepgram, Pinecone y Box + degradación limpia offline.
-- Repositorios Git reales desechables en directorio temporal, rondas nocturnas incrementales, CLI y servidor HTTP en vivo.
+Covers all 6 detectors, zero-leak secret redaction (including unquoted `.env`, JSON keys, `AWS_SECRET_ACCESS_KEY`, `gh[pousr]_`, Google/JWT/Bearer, and post-PEM line mapping), Sprites 2 gateway URL/header/stream guards, mocked GitHub/Deepgram/Pinecone/Box flows, real local Git checkouts, incremental nightly rounds, CLI subprocesses, and live HTTP server security.

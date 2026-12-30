@@ -1,20 +1,20 @@
 {
-  "museum": "El Museo de los Horrores",
+  "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-30T21:34:38.518Z",
+  "generatedAt": "2026-12-30T23:04:44.292Z",
   "source": "demo",
   "owner": "diego-dev",
-  "receiptSha256": "dc878df44f8296a8b29dc0254101f630f7e5e2ca1d6ea4b87e970ab7fdc6aa2d",
+  "receiptSha256": "a098fbe661289a215294f505ce376d1d230b717721fd6f387335c4a41a1d0caa",
   "boxArchive": {
     "archived": false,
     "fileId": null,
-    "filename": "museo-dossier-2026-12-30-2a164836.json",
-    "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f",
-    "archivedAt": "2026-12-30T21:35:14.584Z"
+    "filename": "museo-dossier-2026-12-30-6baaa318.json",
+    "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78",
+    "archivedAt": "2026-12-30T23:05:23.555Z"
   },
   "rounds": [
     {
-      "roundId": "ronda-001",
+      "roundId": "round-001",
       "roundNumber": 1,
       "timestamp": "2026-12-29T03:15:00.000Z",
       "source": "demo",
@@ -29,15 +29,15 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-a3656527.json",
-        "sha256": "a3656527a047f9df7c030b72626b065c4fad785fca7f432e3e9740a4fdb369d3"
+        "filename": "museo-dossier-2026-12-30-7664473b.json",
+        "sha256": "7664473baaabd017040c79f2d3b9b28acad5de48eb73186012b54159da172d5c"
       },
-      "note": "Ronda inaugural (demo reproducible): auditoría forense de diego-dev/checkout-legacy con 4 vitrinas detectadas y secretos censurados en origen."
+      "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
     },
     {
-      "roundId": "ronda-002",
+      "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T21:34:38.518Z",
+      "timestamp": "2026-12-30T23:04:44.292Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -50,90 +50,90 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-2a164836.json",
-        "sha256": "2a164836faa518cac965ee346b0cc5d9f034582694e6ef87b0cf1ddd667c315f"
+        "filename": "museo-dossier-2026-12-30-6baaa318.json",
+        "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78"
       },
-      "note": "Ronda nocturna #2 (demo reproducible): incorporación de diego-dev/landing-navidad completando las 6 vitrinas del museo."
+      "note": "Round #2 (reproducible demo): added diego-dev/holiday-landing, completing all 6 Coal & Commits wings."
     }
   ],
   "catalog": [
     {
-      "id": "boveda-censurada--diego-dev-checkout-legacy--9a7c970",
+      "id": "boveda-censurada--diego-dev-checkout-legacy--b7d2319",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "severity": "critica",
       "repo": "diego-dev/checkout-legacy",
-      "sha": "9a7c97049a2d4dcb54eb6b43637dcb3490751f44",
+      "sha": "b7d23191b2313b1e90e2efae3f904518b8fa547c",
       "date": "2026-11-12T22:15:00-03:00",
       "redacted": true
     },
     {
-      "id": "fix-eterno--diego-dev-checkout-legacy--3903d02-racha-5",
+      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-hero-final-v2-css",
       "catalogNumber": "CAT-02",
-      "wing": "fix-eterno",
-      "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "3903d0245619a0619539519e9c68783901041851",
-      "date": "2026-10-21T16:25:00-03:00",
-      "redacted": false
-    },
-    {
-      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-hero-final-v2-css",
-      "catalogNumber": "CAT-03",
       "wing": "archivo-inmortal",
       "severity": "alta",
-      "repo": "diego-dev/landing-navidad",
-      "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "bb748549112cb65cc6bccd54880cc3cd2628685e",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     },
     {
-      "id": "gran-commit-unico--diego-dev-checkout-legacy--e03b7a1",
-      "catalogNumber": "CAT-04",
+      "id": "gran-commit-unico--diego-dev-checkout-legacy--cc2df7b",
+      "catalogNumber": "CAT-03",
       "wing": "gran-commit-unico",
       "severity": "alta",
       "repo": "diego-dev/checkout-legacy",
-      "sha": "e03b7a1d533c8a051fe071b9d1f113d9380e27c4",
+      "sha": "cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
       "date": "2026-10-14T19:22:00-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--diego-dev-checkout-legacy--18e4b1d",
-      "catalogNumber": "CAT-05",
-      "wing": "madrugada-panico",
+      "id": "fix-eterno--diego-dev-checkout-legacy--9cda14e-streak-6",
+      "catalogNumber": "CAT-04",
+      "wing": "fix-eterno",
       "severity": "alta",
       "repo": "diego-dev/checkout-legacy",
-      "sha": "18e4b1d23534d34a37479e5f4c4de1a6db77baa0",
+      "sha": "9cda14e921ea4d361989ef701290a3062359ef51",
       "date": "2026-11-06T03:42:18-03:00",
       "redacted": false
     },
     {
-      "id": "borrar-y-pegar--diego-dev-landing-navidad--9c582d7-revert-doble",
+      "id": "madrugada-panico--diego-dev-checkout-legacy--9cda14e",
+      "catalogNumber": "CAT-05",
+      "wing": "madrugada-panico",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "9cda14e921ea4d361989ef701290a3062359ef51",
+      "date": "2026-11-06T03:42:18-03:00",
+      "redacted": false
+    },
+    {
+      "id": "borrar-y-pegar--diego-dev-holiday-landing--802c06e-double-revert",
       "catalogNumber": "CAT-06",
       "wing": "borrar-y-pegar",
       "severity": "alta",
-      "repo": "diego-dev/landing-navidad",
-      "sha": "9c582d78ffaded30f5ea69e531488fd7a26e3b10",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "802c06e89fcfa66a1c26540ef4c4081f19281962",
       "date": "2026-12-14T15:05:00-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--diego-dev-landing-navidad--64c2808",
+      "id": "madrugada-panico--diego-dev-holiday-landing--fb970fa",
       "catalogNumber": "CAT-07",
       "wing": "madrugada-panico",
       "severity": "alta",
-      "repo": "diego-dev/landing-navidad",
-      "sha": "64c2808cb1070c338dd8612777c6814c52cd2381",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "fb970faad0d04f5c80994a6f758f62e363ba56e4",
       "date": "2026-12-19T02:18:40-03:00",
       "redacted": false
     },
     {
-      "id": "archivo-inmortal--diego-dev-landing-navidad--eee3573-propuesta-final-final-de",
+      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
       "catalogNumber": "CAT-08",
       "wing": "archivo-inmortal",
       "severity": "media",
-      "repo": "diego-dev/landing-navidad",
-      "sha": "eee35731d5d4212f6c4ed8650167dbf70c69fde0",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "bb748549112cb65cc6bccd54880cc3cd2628685e",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     }

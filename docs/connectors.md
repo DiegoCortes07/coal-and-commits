@@ -1,40 +1,30 @@
-# Contrato de Conectores Sprites 2 (Zero-Trust)
+# Sprites 2 Connector Contract (Zero-Trust)
 
-Todos los conectores de red de «El Museo de los Horrores» viven en `lib/connectors/` y comparten un único guardián de seguridad en `lib/connectors/sprite.mjs`.
+All network connectors live under `lib/connectors/` and route through a single strict security guard in `lib/connectors/sprite.mjs`.
 
-## Invariantes de seguridad obligatorios
+## Mandatory Security Invariants
 
-1. **Descubrimiento exclusivo vía `sprite-env`**: cada proveedor (`github`, `deepgram`, `pinecone`, `box`) se resuelve ejecutando `sprite-env connectors find <provider>` con timeout de 5 s y buffer acotado a 64 KiB.
-2. **Validación estricta de `gateway_base_url`**: únicamente se acepta `match === "connected"` cuya URL cumpla exactamente:
+1. **Exclusive `sprite-env` discovery**: each provider (`github`, `deepgram`, `pinecone`, `box`) is resolved with `execFileSync('sprite-env', ['connectors', 'find', provider])` (5s timeout, 64 KiB buffer cap, shell-free, never echoing raw stdout/stderr).
+2. **Strict `gateway_base_url` validation**: accepts ONLY `match === "connected"` matching:
    ```text
    ^http://sprite\.internal/v1/gateway/<provider>(?:/[A-Za-z0-9_-]+)?/?$
    ```
-   Se valida `url.origin === 'http://sprite.internal'` y coincidencia exacta `url.href === target` antes de quitar la barra final. Esto bloquea hosts externos, `userinfo` (`user@host`), downgrade/upgrade hacia dominios públicos y redirecciones.
-3. **Bloqueo de traversal antes del parser URL**: `buildGatewayUrl` inspecciona la ruta cruda para rechazar `..`, `%2e`, `%2f` y `%5c` antes de invocar `new URL()`, evitando escapes entre conectores.
-4. **Cero credenciales en el Sprite**:
-   - Nunca se lee ningún token de `.env` ni de variables de entorno para los conectores de Sprites.
-   - `gatewayRequest` rechaza explícitamente cualquier llamada que incluya cabeceras `Authorization` o `Proxy-Authorization`.
-   - Toda la autenticación ocurre en el gateway externo de Fly.io Sprites, fuera del alcance del código del agente.
-5. **Límites defensivos de transporte**: `redirect: 'error'`, timeouts por solicitud (`AbortSignal.timeout`), validación de `content-length` y corte en streaming a `8 MiB` (o `4 MiB` para clips de audio) cancelando el `ReadableStream` si se excede.
+   Verifies `url.origin === 'http://sprite.internal'`, empty `username`/`password`/`search`/`hash`, and exact `url.href === target` before trimming a trailing slash.
+3. **Pre-parse traversal blocking**: `buildGatewayUrl` rejects `\`, `..`, `%2e`, `%2f`, `%5c`, `\r\n\0`, and `//` before `new URL()`, preventing cross-connector path escapes.
+4. **Zero credentials inside the Sprite**:
+   - No personal tokens are ever read from `.env` or environment variables for Sprites connectors.
+   - `gatewayRequest` rejects any request containing `Authorization` or `Proxy-Authorization` headers.
+5. **Defensive transport limits**: `redirect: 'error'`, per-request `AbortSignal.timeout`, declared `content-length` validation, and streamed byte limits (`8 MiB` default, `4 MiB` for audio) that cancel the reader on overflow.
 
 ---
 
-## Mapa de conectores
+## Connector Matrix
 
-| Proveedor | Rol en el museo | Rutas usadas contra el gateway | Comportamiento si no está conectado |
+| Provider | Role | Gateway routes | Offline / unavailable behavior |
 | --- | --- | --- | --- |
-| **`github`** | Auditoría forense de repositorios públicos propios (solo lectura) | `GET /user`, `GET /user/repos`, `GET /repos/{owner}/{repo}`, `GET .../commits`, `GET .../commits/{sha}` | `scan` falla cerrado con error claro (nunca cae a `api.github.com` ni simula datos). |
-| **`deepgram`** | Síntesis de audioguías de ~20 s en español (`audio/<id>.mp3`) | `POST /v1/speak?model=aura-2-celeste-es&encoding=mp3` | Degrada limpiamente a `transcript-webspeech` (Web Speech API + guion sincronizado en el navegador). |
-| **`pinecone`** | Indexación y búsqueda vectorial de piezas (sin secretos) | `POST /vectors/upsert`, `POST /query` | Degrada limpiamente al motor híbrido local BM25 + sinónimos en español (`lib/search.mjs`). |
-| **`box`** | Archivo del dossier JSON curatorial con hash SHA-256 por ronda | `POST /2.0/files/content` (multipart `attributes` + `file`) | Degrada limpiamente al manifiesto local `archive/trail.json` con el mismo SHA-256 verificable. |
+| **`github`** | Read-only forensic audit of owned public repos | `GET /user`, `/user/repos`, `/repos/{owner}/{repo}`, `.../commits`, `.../commits/{sha}` | `scan` fails closed (never falls back to `api.github.com` or demo data). |
+| **`deepgram`** | ~20 s curatorial MP3 audioguides (`audio/<id>.mp3`) | `POST /v1/speak?model=aura-2-thalia-en&encoding=mp3` | Degrades cleanly to ranked neural browser voices / subtitles-only mode. |
+| **`pinecone`** | Secret-free exhibit vector indexing & RRF search | `POST /vectors/upsert`, `POST /query` | Degrades cleanly to built-in BM25 + synonym engine (`lib/search.mjs`). |
+| **`box`** | SHA-256 curatorial trail dossier archive per round | `POST /2.0/files/content` (multipart `attributes` + `file`) | Degrades cleanly to local `archive/trail.json` with identical SHA-256 hash. |
 
-> **Nota sobre verificación en Sprite real:** GitHub sigue el contrato ya probado en Sprites 2 (`http://sprite.internal/v1/gateway/github`). Para Deepgram, Pinecone y Box, el catálogo y las rutas exactas expuestas en tu organización deben confirmarse en tu Sprite ejecutando `node curator.mjs probe`. Si un conector usa una variante distinta o aún no está habilitado, el curador registra su estado con transparencia en la **Sala de Trazabilidad del Sprite** y el museo continúa funcionando al 100%.
-
----
-
-## Garantía *Zero-Leak* hacia conectores externos
-
-Antes de enviar metadatos a **Pinecone**, narración a **Deepgram** o dossiers a **Box**:
-- `lib/redact.mjs` reemplaza cualquier credencial detectada por `[CENSURADO · <tipo> · <n> caracteres]`.
-- `lib/connectors/pinecone.mjs` usa una lista blanca estricta de campos (`wing`, `severity`, `repo`, `shortSha`, `date`, `title`, texto redactado).
-- `lib/connectors/box.mjs` elimina recursivamente claves prohibidas (`rawSecret`, `accessToken`, `apiKey`, `password`, `privateKey`, etc.) y serializa únicamente metadatos de catálogo e integridad.
+> **Live Sprite verification note:** Confirm available connectors in your Fly.io organization inside your Sprite with `node curator.mjs probe`. Any unconfigured optional partner connector degrades gracefully without blocking the gallery.

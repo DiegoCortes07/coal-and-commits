@@ -1,19 +1,19 @@
-# Ejecutar «El Museo de los Horrores» en un Fly.io Sprite
+# Running Coal & Commits on a Fly.io Sprite
 
-**Guía operativa para el dueño del Sprite.** Las pruebas automatizadas (`node --test`) y el modo `demo` corren 100% offline y no prueban una conexión viva con Fly.io. Para activar el curador real sobre tus repositorios públicos de GitHub y verificar los conectores opcionales (Deepgram, Pinecone, Box), ejecuta estos pasos dentro de un **Sprites 2** Sprite bajo tu control.
+**Owner runbook.** Automated tests (`node --test`) and `demo` mode run 100% offline and do not prove a live Fly.io Sprite connection. Follow these steps inside a **Sprites 2** Sprite you control to audit your own public GitHub repositories and verify optional partner connectors (`deepgram`, `pinecone`, `box`).
 
 ---
 
-## 1. Crear o elegir el Sprite
+## 1. Create or Select a Sprite
 
-Usa tu cuenta de Fly.io y la organización donde viven tus conectores de Sprites 2. Reemplaza `TU-ORG` por tu organización y elige el nombre del Sprite (ejemplo: `museo-horrores`):
+Use your Fly.io account and the organization that owns your Sprites 2 connectors. Replace `YOUR-ORG` consistently:
 
 ```sh
-fly sprites create -o TU-ORG museo-horrores --skip-console
-ssh museo-horrores--default--TU-ORG@sprites.dev
+fly sprites create -o YOUR-ORG coal-and-commits --skip-console
+ssh coal-and-commits--default--YOUR-ORG@sprites.dev
 ```
 
-Dentro del Sprite, comprueba las herramientas base (Node.js 22+, Git y tar):
+Inside the Sprite, verify Node.js 22+, Git, and `tar`:
 
 ```sh
 node --version
@@ -23,9 +23,9 @@ tar --version
 
 ---
 
-## 2. Comprobar el catálogo real de conectores en el Sprite
+## 2. Check Available Sprites 2 Connectors
 
-Primero verifica qué conectores están disponibles o conectados en tu organización:
+Inspect the connectors configured for your organization:
 
 ```sh
 sprite-env connectors find github
@@ -34,96 +34,81 @@ sprite-env connectors find pinecone
 sprite-env connectors find box
 ```
 
-- **GitHub (obligatorio para `scan`)**: autentica tu cuenta personal de GitHub en el panel de Fly.io y limita el acceso a este Sprite con rutas **GET** de solo lectura:
+- **GitHub (required for `scan`)**: authenticate your personal GitHub account in Fly's dashboard and restrict access to this Sprite with read-only **GET** routes:
   - `/user`
   - `/user/repos`
   - `/repos/{owner}/{repo}`
   - `/repos/{owner}/{repo}/commits`
   - `/repos/{owner}/{repo}/commits/{sha}`
-- **Deepgram, Pinecone y Box (opcionales — premios de partners)**: si tu organización ya los expone como conectores Sprites 2 (`match: "connected"`), el curador los detectará y activará automáticamente sin tocar credenciales en disco. Si alguno no está disponible en tu catálogo o figura como `available`/`restricted`, el museo sigue funcionando al 100% con degradación limpia (Web Speech API, búsqueda híbrida local BM25 y rastro local `archive/trail.json`).
+- **Deepgram, Pinecone, and Box (optional partner connectors)**: if connected (`match: "connected"`), the curator activates them automatically with zero credentials on disk. If unavailable or restricted, the museum runs cleanly with local fallbacks (browser voice/subtitles, local BM25 search, and `archive/trail.json`).
 
-Sal del shell remoto (`exit`) antes de transferir el código.
+Exit the remote shell (`exit`) before sending the archive.
 
 ---
 
-## 3. Enviar solo el código de la aplicación (sin `.git` ni secretos)
+## 3. Transfer Only the Application Archive
 
-Desde tu copia local (con los cambios commiteados), empaqueta únicamente los archivos necesarios:
+From your committed local checkout (excluding `.git`, local runs, and secrets):
 
 ```sh
-git archive --format=tar --prefix=museo-de-los-horrores/ -o ../museo-source.tar HEAD -- curator.mjs package.json index.html lib web docs README.md
-tar -tf ../museo-source.tar
-scp ../museo-source.tar museo-horrores--default--TU-ORG@sprites.dev:/home/sprite/museo-source.tar
-ssh museo-horrores--default--TU-ORG@sprites.dev
+git archive --format=tar --prefix=coal-and-commits/ -o ../coal-and-commits.tar HEAD -- curator.mjs package.json index.html lib web docs README.md
+tar -tf ../coal-and-commits.tar
+scp ../coal-and-commits.tar coal-and-commits--default--YOUR-ORG@sprites.dev:/home/sprite/coal-and-commits.tar
+ssh coal-and-commits--default--YOUR-ORG@sprites.dev
 ```
 
-Dentro del Sprite, extrae y ejecuta el diagnóstico de conectores:
+Inside the Sprite, extract and run the zero-secret connector diagnostic:
 
 ```sh
 cd /home/sprite
-test ! -e museo-de-los-horrores && tar -xf museo-source.tar
-cd museo-de-los-horrores
+test ! -e coal-and-commits && tar -xf coal-and-commits.tar
+cd coal-and-commits
 node curator.mjs probe
 ```
 
-Comprueba que `github` aparezca como `connected` con `http://sprite.internal/v1/gateway/github...`. **Nunca pegues salidas crudas de descubrimiento ni payloads de red en issues o grabaciones.**
+Confirm `github` shows `connected` with `http://sprite.internal/v1/gateway/github...`. Never paste raw discovery output into public issues or recordings.
 
 ---
 
-## 4. Ejecutar tu primer escaneo y validar evidencia
+## 4. Run Your First GitHub Scan
 
-Prueba primero con un repositorio público propio pequeño y luego con el escaneo general:
+Start with one small owned public repository, then run a broader scan:
 
 ```sh
-node curator.mjs scan --repo TU-USUARIO/TU-REPO --out .museo/prueba-uno
-node curator.mjs scan --max-repos 8 --max-commits 40 --out .museo/galeria-github
+node curator.mjs scan --repo OWNER/REPO --out .museo/first-scan
+node curator.mjs scan --max-repos 8 --max-commits 40 --out .museo/github-gallery
 ```
 
-Revisa `.museo/galeria-github/receipt.json`:
-- Verifica `source: "github"`, `provenance.zeroTokensOnDisk: true`, y compara uno de los SHAs exhibidos con el commit real en GitHub.
-- Si aparece alguna pieza en **La Bóveda Censurada**, confirma que el secreto está reemplazado por `[CENSURADO · ...]` y rota esa credencial cuanto antes.
+Inspect `.museo/github-gallery/receipt.json` privately:
+- Verify `source: "github"`, `provenance.zeroTokensOnDisk: true`, and compare a reported commit SHA against GitHub.
+- If **The Redacted Vault** flags any commit, confirm the value is replaced with `[REDACTED · ...]` and rotate that credential immediately.
 
 ---
 
-## 5. Rondas Nocturnas (crecimiento automático del museo)
+## 5. Nightly Curatorial Rounds
 
-El comando `round` acumula piezas nuevas sin duplicar las ya catalogadas, preserva audios de Deepgram ya sintetizados, actualiza `state/rounds.jsonl` y genera el dossier de archivo (Box o `archive/trail.json`):
+Run incremental rounds that keep existing exhibits, preserve generated Deepgram MP3s, append `state/rounds.jsonl`, and archive the SHA-256 trail:
 
 ```sh
 node curator.mjs round --mode scan --state /home/sprite/museo-state --out /home/sprite/museo-live
 ```
 
-Ejemplo de entrada `crontab -e` dentro del Sprite para patrullar todas las madrugadas a las 03:33:
+Example `crontab -e` entry inside the Sprite (3:33 AM nightly patrol):
 
 ```cron
-33 3 * * * cd /home/sprite/museo-de-los-horrores && node curator.mjs round --mode scan --state /home/sprite/museo-state --out /home/sprite/museo-live >> /home/sprite/museo-rounds.log 2>&1
+33 3 * * * cd /home/sprite/coal-and-commits && node curator.mjs round --mode scan --state /home/sprite/museo-state --out /home/sprite/museo-live >> /home/sprite/museo-rounds.log 2>&1
 ```
 
 ---
 
-## 6. Servir el museo en vivo (o exportar copia estática)
-
-Para levantar el museo con servidor web y API de búsqueda en vivo (`/api/museum`, `/api/search`, `/api/rounds`, `/api/health`):
+## 6. Serve the Live Museum (or Copy Static Bundle)
 
 ```sh
 node curator.mjs serve --dir /home/sprite/museo-live --host 0.0.0.0 --port 8080
 ```
 
-Para inspeccionar una exhibición en privado en tu máquina local:
+Or copy a generated exhibition locally to open offline via `index.html`:
 
 ```sh
-scp -r museo-horrores--default--TU-ORG@sprites.dev:/home/sprite/museo-live ./.museo/descarga-sprite
+scp -r coal-and-commits--default--YOUR-ORG@sprites.dev:/home/sprite/museo-live ./.museo/sprite-snapshot
 ```
-
-Luego abre `.museo/descarga-sprite/index.html` en tu navegador (funciona offline sin servidor).
-
----
-
-## Diagnóstico rápido
-
-| Síntoma | Qué revisar |
-| --- | --- |
-| `github` figura `offline` | Estás ejecutando `probe`/`scan` fuera de un Fly.io Sprite (donde no existe `sprite-env`). Usa `demo` o `local` en tu PC. |
-| `github` figura `available` o `restricted` | Completa OAuth en el dashboard de Fly.io y revisa la política de acceso del Sprite. Nunca pongas un PAT en disco. |
-| `deepgram` / `pinecone` / `box` no conectados | El museo funciona completo con Web Speech API, búsqueda híbrida local y rastro en `archive/trail.json`. Revisa en el Sprite si esos conectores están habilitados en tu organización. |
-| Un repo público no aparece en `scan` | Se excluyen automáticamente forks, repositorios archivados, repositorios privados y repositorios de organizaciones externas a tu login personal. |
