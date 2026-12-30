@@ -1,251 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090f" />
-  <title>El Museo de los Horrores — Galería Nocturna de Arqueología Git</title>
-  <meta
-    name="description"
-    content="Agente personal en Fly.io Sprite: entra a la galería nocturna, abre las 6 vitrinas de horrores Git con evidencia real, escucha la audioguía del curador y obtén tu absolución."
-  />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090f'/%3E%3Cpath d='M12 22L32 10L52 22H12Z' fill='none' stroke='%23e1a852' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cline x1='18' y1='26' x2='18' y2='48' stroke='%23e1a852' stroke-width='2.6'/%3E%3Cline x1='32' y1='26' x2='32' y2='48' stroke='%23e1a852' stroke-width='2.6'/%3E%3Cline x1='46' y1='26' x2='46' y2='48' stroke='%23e1a852' stroke-width='2.6'/%3E%3Cline x1='12' y1='52' x2='52' y2='52' stroke='%23f5efe2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"
-  />
-  <link rel="stylesheet" href="web/styles.css" />
-  <script defer src="museum-data.js"></script>
-  <script defer src="web/search-client.js"></script>
-  <script defer src="web/scene.js"></script>
-  <script defer src="web/audio.js"></script>
-  <script defer src="web/app.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#vitrine-floor">Saltar a las vitrinas</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091526" />
+    <title>El Museo de los Horrores — Fly.io Hack-mas</title>
+    <meta
+      name="description"
+      content="Agente curador en Fly.io Sprite: desenvuelve tus commits más vergonzosos de GitHub bajo el árbol con evidencia real, audioguía y lecciones de ingeniería."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1936'/%3E%3Crect x='5' y='11' width='22' height='15' fill='%23df534c'/%3E%3Crect x='3' y='9' width='26' height='5' fill='%23df534c'/%3E%3Crect x='14' y='9' width='4' height='17' fill='%23ffd05c'/%3E%3Crect x='9' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3Crect x='18' y='5' width='5' height='4' fill='%23ffd05c'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="web/styles.css" />
+    <script defer src="museum-data.js"></script>
+    <script defer src="web/search-client.js"></script>
+    <script defer src="web/scene.js"></script>
+    <script defer src="web/audio.js"></script>
+    <script defer src="web/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#gifts">Saltar a los regalos</a>
 
-  <!-- Knitted Fair-Isle top ribbon (only visible in Modo Suéter Feo) -->
-  <div class="sweater-ribbon" aria-hidden="true"></div>
+    <!-- Crisp pixel-art SVG symbols for wrapped gifts, vaulted gift, and knitted holiday sweaters -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <!-- Standard Pixel-Art Wrapped Christmas Gift -->
+      <symbol id="gift-box" viewBox="0 0 40 36">
+        <g shape-rendering="crispEdges">
+          <path fill="#0d1b38" d="M3 13h34v19H3zM1 11h38v8H1zM5 32h30v2H5z" />
+          <path fill="currentColor" d="M5 18h30v13H5zM3 12h34v5H3z" />
+          <path
+            fill="#2c103b"
+            opacity=".38"
+            d="M5 18h30v2H5zM29 20h6v11h-6zM5 29h30v2H5zM31 12h6v5h-6z"
+          />
+          <path
+            fill="#fff"
+            opacity=".44"
+            d="M3 12h28v1H3zM5 20h1v9H5zM8 22h2v2H8zM12 26h2v2h-2zM25 24h2v2h-2z"
+          />
+          <path fill="#a34942" d="M17 18h7v13h-7zM16 12h9v5h-9z" />
+          <path
+            fill="#ffc957"
+            d="M16 18h6v13h-6zM15 12h8v5h-8zM7 4h3v4h5V6h-3V3h4v2h2v3h4V5h2V3h4v3h-3v2h5V4h3v5h-2v2H9V9H7z"
+          />
+          <path
+            fill="#fff5b0"
+            d="M9 2h6v2H9zM25 2h6v2h-6zM17 7h5v2h-5zM15 12h3v5h-3zM16 20h2v9h-2z"
+          />
+        </g>
+      </symbol>
 
-  <!-- ======================================================================
-       FULL-VIEWPORT SPATIAL MUSEUM HALL (100svh)
-       ====================================================================== -->
-  <main class="museum-world" aria-label="Salón Principal — El Museo de los Horrores">
-    <canvas id="hall-canvas" aria-hidden="true"></canvas>
+      <!-- Special Hazard-Sealed Vault Gift (La Bóveda Censurada) -->
+      <symbol id="gift-vault" viewBox="0 0 40 36">
+        <g shape-rendering="crispEdges">
+          <path fill="#140812" d="M3 13h34v19H3zM1 11h38v8H1zM5 32h30v2H5z" />
+          <path fill="#2d1924" d="M5 18h30v13H5zM3 12h34v5H3z" />
+          <path fill="#f2bd46" d="M6 19h4v3H6zM14 19h4v3h-4zM22 19h4v3h-4zM30 19h4v3h-4zM10 25h4v3h-4zM18 25h4v3h-4zM26 25h4v3h-4z" />
+          <path fill="#c43640" d="M16 18h8v13h-8zM15 12h10v5h-10z" />
+          <path fill="#ffd262" d="M17 19h6v5h-6zM18 14h4v3h-4z" />
+          <path fill="#140812" d="M19 20h2v3h-2z" />
+          <path fill="#ff5e64" d="M9 5h5v4H9zM26 5h5v4h-5zM14 7h12v3H14z" />
+          <path fill="#fff3b5" d="M10 4h4v1h-4zM27 4h4v1h-4z" />
+        </g>
+      </symbol>
 
-    <!-- Minimal Atmospheric Top Skyline -->
-    <header class="skyline" role="banner">
-      <div class="skyline-left">
-        <span class="skyline-star" aria-hidden="true">✦</span>
-        <span>FLY.IO HACK-MAS</span>
-        <span class="skyline-sep" aria-hidden="true">·</span>
-        <span id="source-pill" class="skyline-source">CARGANDO GALERÍA</span>
-      </div>
-      <div class="skyline-right">
-        <span id="visited-counter" class="mono">0/6 VITRINAS</span>
-        <span class="skyline-sep" aria-hidden="true">·</span>
-        <span id="absolution-counter" class="mono skyline-emerald">0 ABSUELTAS</span>
-      </div>
-    </header>
+      <!-- Pixel-Art Knitted Ugly Holiday Sweater (Modo Suéter Feo) -->
+      <symbol id="jumper" viewBox="0 0 40 36">
+        <g shape-rendering="crispEdges">
+          <path fill="#101938" d="M11 3h18v2h4v2h3v4h2v5h2v10h-8v7H8v-7H0V16h2v-5h2V7h3V5h4Z" />
+          <path
+            fill="currentColor"
+            d="M12 5h16v2h4v2h2v3h2v5h2v7h-6v-5h-2v12H10V19H8v5H2v-7h2v-5h2V9h2V7h4Z"
+          />
+          <path
+            fill="#48143f"
+            opacity=".48"
+            d="M10 14h2v14h-2zM27 11h3v18h-3zM32 17h4v5h-4zM4 16h4v6H4z"
+          />
+          <path
+            fill="#fff1cb"
+            d="M8 9h6v2H8zm18 0h6v2h-6zM4 14h5v2H4zm27 0h5v2h-5zM2 21h6v3H2zm30 0h6v3h-6zM10 26h20v2H10z"
+          />
+          <path fill="#af303f" d="M14 4h12v3h-2v2h-8V7h-2zM10 28h20v3H10z" />
+          <path fill="#ffce5c" d="M14 4h12v2H14zM10 23h20v2H10zm2-9h2v2h-2zm14 0h2v2h-2z" />
+          <path
+            fill="#fff2c8"
+            d="M19 11h2v3h2v-2h2v3h-2v2h3v2h-3v2h2v1h-4v-3h-2v3h-4v-1h2v-2h-3v-2h3v-2h-2v-3h2v2h2z"
+          />
+          <path fill="#ae313d" d="M19 16h2v2h-2z" />
+        </g>
+      </symbol>
+    </svg>
 
-    <!-- Monumental Museum Marquee Plaque -->
-    <section class="hall-marquee" aria-labelledby="museum-title">
-      <p id="hall-eyebrow" class="marquee-eyebrow">SALA NOCTURNA · ARCHIVO PERSONAL GIT</p>
-      <h1 id="museum-title" class="marquee-title">EL MUSEO DE LOS HORRORES</h1>
-      <p id="museum-subtitle" class="marquee-tagline">
-        Camina entre las vitrinas. Abre un commit vergonzoso. Escucha la confesión del curador.
+    <!-- ====================================================================
+         FULL-VIEWPORT PIXEL CHRISTMAS MUSEUM SCENE (100svh)
+         ==================================================================== -->
+    <main class="world" aria-label="El Museo de los Horrores">
+      <canvas id="hall-canvas" aria-hidden="true"></canvas>
+      <div class="flurries" aria-hidden="true"></div>
+
+      <!-- Minimal Crisp Skyline -->
+      <header class="skyline" role="banner">
+        <span><b aria-hidden="true">✦</b> FLY.IO HACK-MAS · <span id="source-label">CARGANDO</span></span>
+        <span class="opened-note" aria-live="polite">
+          <span id="opened-counter">0/6 REGALOS ABIERTOS</span>
+          <span class="skyline-sep">·</span>
+          <span id="absolved-counter">0 ABSUELTOS</span>
+        </span>
+      </header>
+
+      <!-- Handcrafted Pixel-Bitmap Title Marquee -->
+      <h1 aria-label="El Museo de los Horrores">
+        <canvas id="marquee" width="260" height="18" aria-hidden="true"></canvas>
+      </h1>
+      <p id="intro-line" class="intro-line">
+        Desenvuelve tus commits más vergonzosos de GitHub.
       </p>
-      <div id="active-filter-banner" class="hall-filter-banner" hidden></div>
-    </section>
+      <div id="active-filter-banner" class="filter-ribbon" hidden></div>
 
-    <!-- Physical Exhibition Floor: 6 Illuminated Glass Vitrines on Pedestals -->
-    <section id="vitrine-floor" class="vitrine-floor" aria-label="Las seis vitrinas del museo">
-      <div id="vitrine-stage" class="vitrine-stage" role="list">
-        <!-- Rendered by web/app.js: 6 glass vitrines with bespoke SVG horror art -->
+      <!-- 6 Tactile Pixel-Art Wrapped Christmas Gifts Under the Tree -->
+      <div id="gifts" class="gifts" role="group" aria-label="Elige un regalo bajo el árbol">
+        <!-- Rendered by web/app.js -->
       </div>
-      <!-- Crimson velvet stanchion rope line across gallery foreground -->
-      <div class="velvet-rope" aria-hidden="true">
-        <span class="stanchion"></span>
-        <span class="rope-sag"></span>
-        <span class="stanchion"></span>
-        <span class="rope-sag"></span>
-        <span class="stanchion"></span>
-        <span class="rope-sag"></span>
-        <span class="stanchion"></span>
-      </div>
-    </section>
 
-    <!-- Theatrical Whisper Prompt (live exhibit preview on hover / focus / tour) -->
-    <p class="curator-whisper" aria-live="polite">
-      <span class="whisper-arrow" aria-hidden="true">▶</span>
-      <span id="whisper-text">ELIGE UNA VITRINA PARA INSPECCIONAR O INICIA LA VISITA GUIADA</span>
-    </p>
+      <!-- Single Crisp Interactive Whisper Hint -->
+      <p class="game-hint" aria-live="polite">
+        <b aria-hidden="true">▶</b> <span id="hint">ELIGE UN REGALO PARA ABRIR SU VITRINA</span>
+      </p>
 
-    <!-- Minimal Floor Action Bar (zero dashboard clutter) -->
-    <footer class="hall-dock" role="toolbar" aria-label="Herramientas del visitante">
-      <button id="btn-tour-toggle" type="button" class="dock-btn dock-btn-primary" aria-pressed="false">
-        <span class="dock-icon" aria-hidden="true">▶</span>
-        <span id="tour-btn-label">VISITA GUIADA</span>
-      </button>
+      <!-- Ultra-Clean Minimal Footer Bar -->
+      <footer class="demo-note" role="toolbar" aria-label="Controles del museo">
+        <button id="btn-tour-toggle" type="button" aria-pressed="false">
+          <b aria-hidden="true">▶</b> <span id="tour-btn-label">VISITA GUIADA</span>
+        </button>
+        <button id="btn-open-search" type="button" aria-haspopup="dialog" title="Buscar piezas (atajo /)">
+          BUSCAR (/)
+        </button>
+        <button id="btn-open-clock" type="button" aria-haspopup="dialog" title="Reloj 24h de madrugadas">
+          RELOJ 24H
+        </button>
+        <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Trazabilidad del Sprite y Rondas Nocturnas">
+          SPRITE Y RONDAS <b aria-hidden="true">ⓘ</b>
+        </button>
+        <button id="btn-export-plan" type="button" title="Descargar plan-de-remediacion.md">
+          PLAN .MD ↓
+        </button>
+        <button id="btn-sweater-toggle" type="button" aria-pressed="false" aria-label="Modo Suéter Feo">
+          <svg aria-hidden="true"><use href="#jumper" /></svg> SUÉTER FEO
+        </button>
+      </footer>
+    </main>
 
-      <button id="btn-open-search" type="button" class="dock-btn" aria-haspopup="dialog" title="Buscar piezas (atajo /)">
-        <span class="dock-icon" aria-hidden="true">⌕</span>
-        <span>BUSCAR <kbd>/</kbd></span>
-      </button>
-
-      <button id="btn-open-clock" type="button" class="dock-btn" aria-haspopup="dialog" title="Sismógrafo circadiano 24h de horrores">
-        <span class="dock-icon" aria-hidden="true">◷</span>
-        <span>RELOJ 24H</span>
-      </button>
-
-      <button id="btn-open-provenance" type="button" class="dock-btn" aria-haspopup="dialog" title="Trazabilidad Zero-Trust del Fly.io Sprite y Rondas Nocturnas">
-        <span class="dock-icon" aria-hidden="true">◈</span>
-        <span>SPRITE &amp; RONDAS</span>
-      </button>
-
-      <button id="btn-export-plan" type="button" class="dock-btn" title="Descargar plan-de-remediacion.md">
-        <span class="dock-icon" aria-hidden="true">↓</span>
-        <span>PLAN .MD</span>
-      </button>
-
-      <button id="btn-sweater-toggle" type="button" class="dock-btn dock-btn-sweater" aria-pressed="false" title="Activar gala festiva Hack-mas">
-        <span class="sweater-mini" aria-hidden="true"></span>
-        <span>SUÉTER FEO</span>
-      </button>
-    </footer>
-  </main>
-
-  <!-- ======================================================================
-       AUTOPILOT NIGHT TOUR FLOATING BANNER (S9.1)
-       ====================================================================== -->
-  <aside id="tour-bar" class="tour-bar" hidden aria-label="Control de Visita Guiada Automática">
-    <div class="tour-bar-inner">
-      <div class="tour-meta">
-        <span class="tour-pulse" aria-hidden="true"></span>
-        <span class="tour-label">VISITA GUIADA</span>
-        <span id="tour-step-count" class="mono tour-count">1 / 8</span>
+    <!-- ====================================================================
+         AUTOPILOT NIGHT TOUR RIBBON (S9.1)
+         ==================================================================== -->
+    <aside id="tour-bar" class="tour-bar" hidden aria-label="Visita guiada automática">
+      <div class="tour-top">
+        <span class="tour-tag">✦ VISITA GUIADA</span>
+        <span id="tour-step-count" class="tour-count">1 / 8</span>
         <strong id="tour-piece-title" class="tour-title">—</strong>
-        <button id="tour-open-current" type="button" class="tour-inspect-link">Abrir ficha ↗</button>
+        <button id="tour-open-current" type="button" class="tour-link">Abrir regalo ↗</button>
       </div>
       <p id="tour-subtitle" class="tour-subtitle" aria-live="polite"></p>
       <div class="tour-controls">
-        <div class="tour-progress-track" aria-hidden="true">
-          <div id="tour-progress-fill" class="tour-progress-fill"></div>
-        </div>
-        <span id="tour-time" class="mono tour-time">00:00 / 00:20</span>
-        <button id="tour-prev" type="button" class="tour-btn" aria-label="Pieza anterior">←</button>
-        <button id="tour-pause" type="button" class="tour-btn tour-btn-main">Pausar</button>
-        <button id="tour-next" type="button" class="tour-btn" aria-label="Siguiente pieza">→</button>
-        <button id="tour-stop" type="button" class="tour-btn tour-btn-stop">Salir</button>
+        <div class="tour-track"><div id="tour-progress-fill" class="tour-fill"></div></div>
+        <span id="tour-time" class="tour-time">00:00 / 00:20</span>
+        <button id="tour-prev" type="button" class="tour-btn" aria-label="Anterior">←</button>
+        <button id="tour-pause" type="button" class="tour-btn tour-btn-gold">Pausar</button>
+        <button id="tour-next" type="button" class="tour-btn" aria-label="Siguiente">→</button>
+        <button id="tour-stop" type="button" class="tour-btn">Salir</button>
       </div>
-    </div>
-  </aside>
+    </aside>
 
-  <!-- ======================================================================
-       MODAL 1: THEATRICAL VITRINE STAGE (3-CHAPTER CURATORIAL DOSSIER)
-       ====================================================================== -->
-  <div id="exhibit-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="stage-title">
-    <div class="stage-modal">
-      <header class="stage-header">
-        <div id="stage-header-meta" class="stage-header-meta"></div>
-        <div class="stage-header-actions">
-          <button id="stage-prev" type="button" class="stage-nav-btn" title="Pieza anterior (←)">← Anterior</button>
-          <button id="stage-next" type="button" class="stage-nav-btn" title="Siguiente pieza (→)">Siguiente →</button>
-          <button type="button" class="stage-close-btn" data-close-modal="exhibit-modal" aria-label="Volver al salón">✕</button>
-        </div>
-      </header>
-      <div id="stage-body" class="stage-body"></div>
-    </div>
-  </div>
+    <!-- ====================================================================
+         DIALOG 1: UNWRAPPED GIFT STORYBOOK (POSTCARD + 3-STEP EXHIBIT STAGE)
+         ==================================================================== -->
+    <dialog id="exhibit-dialog" aria-labelledby="dialog-title">
+      <article class="story">
+        <header class="ribbon">
+          <span id="dialog-parcel-num">CAT-01</span>
+          <span id="dialog-wing-tag">SALA I</span>
+          <span id="dialog-source-tag"></span>
+          <button type="button" class="close" data-close-dialog="exhibit-dialog" aria-label="Volver al árbol">×</button>
+        </header>
+        <div id="dialog-body" class="inside"></div>
+      </article>
+    </dialog>
 
-  <!-- ======================================================================
-       MODAL 2: SPOTLIGHT SEARCH OVERLAY (S5)
-       ====================================================================== -->
-  <div id="search-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
-    <div class="overlay-modal">
-      <header class="overlay-header">
-        <div>
-          <p class="overlay-eyebrow">ARCHIVO CURATORIAL · BÚSQUEDA HÍBRIDA</p>
-          <h2 id="search-modal-title" class="overlay-title">Buscar Piezas en el Museo</h2>
-        </div>
-        <button type="button" class="stage-close-btn" data-close-modal="search-modal" aria-label="Cerrar búsqueda">✕</button>
+    <!-- ====================================================================
+         DIALOG 2: SEARCH ARCHIVE (S5)
+         ==================================================================== -->
+    <dialog id="search-dialog" class="compact-dialog" aria-labelledby="search-title">
+      <header class="ribbon">
+        <span>✦ ARCHIVO DEL MUSEO · BÚSQUEDA</span>
+        <span id="search-engine-badge" class="ribbon-sub">ÍNDICE LOCAL</span>
+        <button type="button" class="close" data-close-dialog="search-dialog" aria-label="Cerrar búsqueda">×</button>
       </header>
-      <div class="overlay-body">
-        <div class="search-input-row">
-          <span class="search-glyph" aria-hidden="true">⌕</span>
+      <section class="dialog-pad">
+        <h2 id="search-title" class="dialog-h2">Buscar piezas</h2>
+        <div class="search-row">
           <input
             id="search-input"
             type="search"
             class="search-field"
-            placeholder="Busca por secreto, madrugada, 3am, revert, fix, archivo o SHA…"
+            placeholder="secreto, 3am, madrugada, revert, fix, final, SHA…"
             autocomplete="off"
           />
-          <span id="search-engine-badge" class="search-engine-pill mono">ÍNDICE LOCAL</span>
         </div>
-        <div class="search-filters-row">
-          <div class="filter-pills" role="group" aria-label="Filtrar por severidad">
-            <button type="button" class="filter-pill is-active" data-severity="all">Todas</button>
-            <button type="button" class="filter-pill" data-severity="critica">Crítica</button>
-            <button type="button" class="filter-pill" data-severity="alta">Alta</button>
-            <button type="button" class="filter-pill" data-severity="media">Media</button>
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Severidad">
+            <button type="button" class="seg-btn is-active" data-severity="all">Todas</button>
+            <button type="button" class="seg-btn" data-severity="critica">Crítica</button>
+            <button type="button" class="seg-btn" data-severity="alta">Alta</button>
+            <button type="button" class="seg-btn" data-severity="media">Media</button>
           </div>
-          <div class="filter-pills" role="group" aria-label="Filtrar por absolución">
-            <button type="button" class="filter-pill is-active" data-status="all">Todas</button>
-            <button type="button" class="filter-pill" data-status="pending">En exhibición</button>
-            <button type="button" class="filter-pill" data-status="absolved">Absueltas</button>
+          <div class="filter-group" role="group" aria-label="Estado">
+            <button type="button" class="seg-btn is-active" data-status="all">Todas</button>
+            <button type="button" class="seg-btn" data-status="pending">Pendientes</button>
+            <button type="button" class="seg-btn" data-status="absolved">Absueltas</button>
           </div>
         </div>
-        <p id="search-summary" class="search-summary mono"></p>
-        <div id="search-results" class="search-results-list"></div>
-      </div>
-    </div>
-  </div>
+        <p id="search-summary" class="muted-mono"></p>
+        <div id="search-results" class="search-list"></div>
+      </section>
+    </dialog>
 
-  <!-- ======================================================================
-       MODAL 3: 24H CIRCADIAN SEISMOGRAPH (S9.3)
-       ====================================================================== -->
-  <div id="clock-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="clock-modal-title">
-    <div class="overlay-modal overlay-modal-compact">
-      <header class="overlay-header">
-        <div>
-          <p class="overlay-eyebrow">FORENSE TEMPORAL · OFFSET ORIGINAL DEL AUTOR</p>
-          <h2 id="clock-modal-title" class="overlay-title">Sismógrafo Circadiano de Horrores</h2>
-        </div>
-        <button type="button" class="stage-close-btn" data-close-modal="clock-modal" aria-label="Cerrar reloj 24h">✕</button>
+    <!-- ====================================================================
+         DIALOG 3: 24H CIRCADIAN CLOCK (S9.3)
+         ==================================================================== -->
+    <dialog id="clock-dialog" class="compact-dialog" aria-labelledby="clock-title">
+      <header class="ribbon">
+        <span>✦ FORENSE TEMPORAL · OFFSET DEL AUTOR</span>
+        <button type="button" class="close" data-close-dialog="clock-dialog" aria-label="Cerrar reloj">×</button>
       </header>
-      <div class="overlay-body clock-overlay-body">
+      <section class="dialog-pad clock-pad">
+        <h2 id="clock-title" class="dialog-h2">Reloj Circadiano 24h</h2>
+        <p class="dialog-copy">
+          Haz clic en una hora para resaltar bajo el árbol únicamente los regalos con commits en esa franja.
+        </p>
         <div id="seismograph-mount" class="seismograph-mount"></div>
-        <div class="seismograph-meta">
-          <div class="seismograph-legend">
-            <span class="legend-chip"><span class="legend-dot legend-dot-night"></span> Franja maldita 01:00–05:30</span>
-            <span class="legend-chip"><span class="legend-dot legend-dot-normal"></span> Horario diurno</span>
-          </div>
-          <p id="seismograph-readout" class="seismograph-readout">
-            Haz clic en cualquier hora del reloj para iluminar solo las vitrinas con commits en esa franja.
-          </p>
-          <button id="btn-clear-hour" type="button" class="dock-btn" hidden>Mostrar todas las horas</button>
+        <div class="clock-legend">
+          <span><i class="dot dot-night"></i> Madrugada maldita (01:00–05:30)</span>
+          <span><i class="dot dot-day"></i> Horario diurno</span>
         </div>
-      </div>
-    </div>
-  </div>
+        <button id="btn-clear-hour" type="button" class="flat-btn" hidden>Mostrar todas las horas</button>
+      </section>
+    </dialog>
 
-  <!-- ======================================================================
-       MODAL 4: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS (S6, S9.5)
-       ====================================================================== -->
-  <div id="provenance-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="provenance-modal-title">
-    <div class="overlay-modal">
-      <header class="overlay-header">
-        <div>
-          <p class="overlay-eyebrow">TRAZABILIDAD ZERO-TRUST · FLY.IO SPRITES 2</p>
-          <h2 id="provenance-modal-title" class="overlay-title">Sala de Trazabilidad y Rondas Nocturnas</h2>
-        </div>
-        <button type="button" class="stage-close-btn" data-close-modal="provenance-modal" aria-label="Cerrar trazabilidad">✕</button>
+    <!-- ====================================================================
+         DIALOG 4: ZERO-TRUST SPRITE PROVENANCE & NIGHTLY ROUNDS (S6, S9.5)
+         ==================================================================== -->
+    <dialog id="provenance-dialog" class="compact-dialog" aria-labelledby="prov-title">
+      <header class="ribbon">
+        <span>✦ FLY.IO SPRITES 2 · TRAZABILIDAD ZERO-TRUST</span>
+        <button type="button" class="close" data-close-dialog="provenance-dialog" aria-label="Cerrar trazabilidad">×</button>
       </header>
-      <div id="provenance-body" class="overlay-body"></div>
-    </div>
-  </div>
+      <section id="provenance-body" class="dialog-pad"></section>
+    </dialog>
 
-  <!-- Subtle Toast Notification -->
-  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
-</body>
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  </body>
 </html>
