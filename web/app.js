@@ -423,8 +423,10 @@
 
   function closeDialogById(id) {
     var dlg = document.getElementById(id);
-    if (dlg && dlg.open) dlg.close();
-    if (id === 'exhibit-dialog') {
+    if (dlg && dlg.open) {
+      dlg.close();
+    }
+    if (id === 'exhibit-dialog' && (!dlg || !dlg.open)) {
       state.openExhibitId = null;
       if (global.MuseoScene && typeof global.MuseoScene.stopDioramaLoop === 'function') {
         global.MuseoScene.stopDioramaLoop();
@@ -432,14 +434,16 @@
     }
   }
 
-  function closeAllDialogs() {
-    ['exhibit-dialog', 'search-dialog', 'provenance-dialog'].forEach(closeDialogById);
+  function closeAllDialogs(exceptId) {
+    ['exhibit-dialog', 'search-dialog', 'provenance-dialog'].forEach(function (id) {
+      if (id !== exceptId) closeDialogById(id);
+    });
   }
 
   function openDialogById(id) {
-    closeAllDialogs();
+    closeAllDialogs(id);
     var dlg = document.getElementById(id);
-    if (!dlg) return;
+    if (!dlg || dlg.open) return;
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
   }
@@ -1405,7 +1409,7 @@
         if (ev.target === dlg) closeDialogById(dlg.id);
       });
       dlg.addEventListener('close', function () {
-        if (dlg.id === 'exhibit-dialog') {
+        if (dlg.id === 'exhibit-dialog' && !dlg.open) {
           state.openExhibitId = null;
           if (global.MuseoScene) global.MuseoScene.stopDioramaLoop();
         }
