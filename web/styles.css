@@ -126,7 +126,8 @@ button {
 #hall-canvas,
 #fx-canvas,
 #marquee,
-#exhibit-canvas {
+#exhibit-canvas,
+#sweater-canvas {
   image-rendering: pixelated;
 }
 
@@ -222,6 +223,30 @@ button {
   margin: 0 5px;
 }
 
+.skyline-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.back-demo-pill {
+  margin-left: 6px;
+  padding: 2px 9px;
+  background: rgba(255, 218, 122, 0.16);
+  border: 1px solid #ffda7a;
+  color: #ffe9a8;
+  font: bold 10.5px var(--mono);
+  letter-spacing: 0.05em;
+  text-shadow: none;
+}
+
+.back-demo-pill:hover {
+  background: #ffda7a;
+  color: #1f102b;
+  transform: translateY(-1px);
+}
+
 .opened-note {
   text-align: right;
 }
@@ -259,11 +284,52 @@ button {
   pointer-events: none;
 }
 
+/* «While You Slept» Overnight Agent Dispatch Ribbon */
+.overnight-ribbon {
+  position: absolute;
+  z-index: 5;
+  top: min(22.6%, calc(14.5cqh + 8.4vw));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(780px, 92vw);
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(23, 12, 40, 0.82);
+  border: 1px solid rgba(255, 218, 122, 0.45);
+  box-shadow: 0 4px 16px rgba(10, 4, 22, 0.65);
+  color: #f7e6ff;
+  font: bold clamp(10px, 1.32cqh, 12px)/1.35 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overnight-ribbon:hover,
+.overnight-ribbon:focus-visible {
+  background: rgba(39, 21, 66, 0.94);
+  border-color: var(--gold);
+  color: #fff6dc;
+  transform: translate(-50%, -1px);
+}
+
+.overnight-ribbon b {
+  color: var(--gold);
+}
+
+.overnight-ribbon .dispatch-cta {
+  color: var(--mint);
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
 /* Curator Floating Speech Bubble (Tree / Moon / Celebration Quips) */
 .curator-bubble {
   position: absolute;
   z-index: 8;
-  top: min(26%, calc(17cqh + 8.4vw));
+  top: min(29%, calc(19.5cqh + 8.4vw));
   left: 50%;
   transform: translateX(-50%);
   max-width: min(520px, 88vw);
@@ -397,6 +463,39 @@ button {
   transform-origin: center bottom;
 }
 
+.gift .gift-ribbon {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 2px 7px;
+  background: var(--gold);
+  border: 1px solid #fff3bd;
+  box-shadow: 0 2px #140724;
+  color: #1f0e2c;
+  font: bold clamp(8.5px, 1.05cqh, 10px)/1.25 var(--mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gift .gift-ribbon.is-new-only {
+  background: var(--mint);
+  border-color: #d8ffef;
+  color: #102b28;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gift .gift-ribbon {
+    animation: giftRibbonBob 1.9s ease-in-out infinite;
+  }
+  @keyframes giftRibbonBob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -4px); }
+  }
+}
+
 .gift .gift-tag {
   display: block;
   width: fit-content;
@@ -465,21 +564,28 @@ button {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: clamp(8px, 2vw, 24px);
+  gap: clamp(6px, 1.15vw, 14px);
   padding: 2px 12px;
 }
 
 .demo-note button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: clamp(30px, 4.4cqh, 38px);
-  background: rgba(20, 10, 34, 0.42);
+  gap: 5px;
+  min-height: clamp(30px, 4.3cqh, 36px);
+  background: rgba(20, 10, 34, 0.48);
   color: #f3e2f9;
-  border: 1px solid rgba(255, 224, 170, 0.16);
-  padding: 4px 11px;
-  font: bold clamp(10px, 1.3cqh, 12.5px) var(--mono);
-  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 224, 170, 0.18);
+  padding: 4px 10px;
+  font: bold clamp(9.5px, 1.25cqh, 12px) var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.demo-note button.btn-try-accent {
+  background: rgba(255, 218, 122, 0.18);
+  border-color: rgba(255, 218, 122, 0.72);
+  color: #ffecad;
+  box-shadow: 0 0 14px rgba(255, 218, 122, 0.18);
 }
 
 .demo-note button:hover,
@@ -648,6 +754,16 @@ dialog[open] {
   margin-left: auto;
 }
 
+.ribbon-pr-badge {
+  padding: 2px 8px;
+  background: rgba(255, 218, 122, 0.18);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font: bold 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
 .close {
   border: 0;
   background: none;
@@ -793,6 +909,15 @@ dialog[open] {
 
 .origin-line code { color: #ffdea1; }
 .origin-line a { color: var(--mint); text-decoration: underline; }
+
+.vault-seal-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: rgba(201, 59, 71, 0.16);
+  border: 1px solid rgba(255, 156, 142, 0.45);
+  color: #ffd6cf;
+  font: bold 11.5px/1.4 var(--mono);
+}
 
 .stamp-badge {
   display: inline-block;
@@ -1370,6 +1495,223 @@ dialog[open] {
   font-size: 13px;
 }
 
+/* Draft PR & Safe Fix Proposal Card */
+.pr-card {
+  padding: 13px 14px;
+  background: linear-gradient(155deg, #25153d, #160c28);
+  border: 1px solid rgba(255, 218, 122, 0.6);
+  box-shadow: 0 4px 16px rgba(10, 4, 22, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-card-title {
+  font: bold 11.5px var(--mono);
+  letter-spacing: 0.07em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.pr-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: #1f102b;
+  font: bold 11px var(--mono);
+  text-decoration: none;
+  box-shadow: 0 2px #996232;
+}
+
+.pr-action-link:hover {
+  background: #fff1c0;
+  transform: translateY(-1px);
+}
+
+.pr-demo-badge {
+  padding: 3px 8px;
+  background: rgba(142, 240, 207, 0.12);
+  border: 1px solid rgba(142, 240, 207, 0.55);
+  color: var(--mint);
+  font: bold 10px var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.pr-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: bold 11.5px var(--mono);
+  color: var(--frost);
+}
+
+.pr-meta code {
+  padding: 2px 6px;
+  background: #0f071d;
+  border: 1px solid #594170;
+  color: var(--mint);
+}
+
+.pr-diff {
+  margin: 0;
+  padding: 10px 12px;
+  background: #0c0618;
+  border: 1px solid #523b69;
+  font: 11.5px/1.45 var(--mono);
+  max-height: 175px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.pr-diff .diff-add { color: #8ef0cf; }
+.pr-diff .diff-del { color: #ff9c8e; }
+.pr-diff .diff-hunk { color: #ffda7a; }
+.pr-diff .diff-ctx { color: #d8c8e8; }
+
+/* Overnight Dispatch Card inside Provenance Dialog */
+.dispatch-card {
+  padding: 12px 14px;
+  background: linear-gradient(155deg, #271540, #160c28);
+  border: 1px solid rgba(255, 218, 122, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dispatch-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--frost);
+}
+
+/* Ugly Christmas Git Sweater Modal */
+dialog.sweater-dialog {
+  width: min(640px, 94vw);
+}
+
+.sweater-archetype-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #120a21;
+  border: 1px solid #63497d;
+}
+
+.sweater-archetype-title {
+  font: bold 15px var(--mono);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.sweater-badge {
+  padding: 3px 9px;
+  background: rgba(255, 218, 122, 0.14);
+  border: 1px solid var(--gold);
+  color: #fff2c4;
+  font: bold 10.5px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.sweater-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  background: #10071f;
+  border: 2px solid #7a5c8f;
+  box-shadow: 0 0 0 3px #0c0518;
+}
+
+#sweater-canvas {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: 480 / 420;
+}
+
+.sweater-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sweater-share-box {
+  width: 100%;
+  min-height: 82px;
+  padding: 9px 10px;
+  background: #0d0719;
+  border: 1px solid #573f70;
+  color: var(--ice);
+  font: 11.5px/1.45 var(--mono);
+  resize: vertical;
+}
+
+/* Try Your GitHub Live Audit Modal */
+.try-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.try-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.try-input-row .search-field {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.try-examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.try-status {
+  padding: 10px 12px;
+  background: #120a21;
+  border: 1px solid var(--gold);
+  color: #ffeec2;
+  font: bold 12px/1.45 var(--mono);
+}
+
+.try-error {
+  padding: 10px 12px;
+  background: #421623;
+  border: 1px solid var(--coral);
+  color: #ffd6d0;
+  font: bold 12px/1.45 var(--mono);
+}
+
+.try-trust-note {
+  padding-top: 4px;
+  border-top: var(--rule);
+}
+
 .toast {
   position: fixed;
   right: 18px;
@@ -1389,10 +1731,16 @@ dialog[open] {
 
 @media (max-width: 860px) {
   .inside { grid-template-columns: 1fr; }
+  .overnight-ribbon {
+    top: min(23.5%, calc(15cqh + 8.4vw));
+    max-width: 94vw;
+    padding: 4px 10px;
+    font-size: 10px;
+  }
   .gifts {
     top: 54%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 12px;
+    gap: 18px 12px;
   }
   .gift:nth-child(n) { margin-top: 0; }
   .gift-peek { display: none !important; }
@@ -1404,5 +1752,6 @@ dialog[open] {
 
 @media (max-width: 520px) {
   .gift svg { width: 72px; }
-  .demo-note { gap: 4px 10px; }
+  .demo-note { gap: 4px 8px; }
+  .try-input-row { flex-direction: column; }
 }

@@ -19,6 +19,7 @@
     <script defer src="web/search-client.js"></script>
     <script defer src="web/scene.js"></script>
     <script defer src="web/audio.js"></script>
+    <script defer src="web/sweater.js"></script>
     <script defer src="web/app.js"></script>
   </head>
   <body>
@@ -92,7 +93,7 @@
 
       <!-- Clean Minimal Top Skyline -->
       <header class="skyline" role="banner">
-        <span><b aria-hidden="true">✦</b> FLY.IO HACK-MAS <span class="skyline-sep">·</span> <span id="source-label">LOADING</span></span>
+        <span class="skyline-left"><b aria-hidden="true">✦</b> FLY.IO HACK-MAS <span class="skyline-sep">·</span> <span id="source-label">LOADING</span> <button id="btn-back-to-demo" type="button" class="back-demo-pill" hidden>← Back to Demo</button></span>
         <span class="opened-note" aria-live="polite">
           <span id="opened-counter">0/6 GIFTS OPENED</span>
           <span class="skyline-sep">·</span>
@@ -107,6 +108,16 @@
       <p id="intro-line" class="intro-line">
         Unwrap your naughtiest GitHub commits under the tree.
       </p>
+
+      <!-- «While You Slept» Overnight Agent Dispatch Ribbon -->
+      <button
+        id="overnight-dispatch"
+        type="button"
+        class="overnight-ribbon"
+        hidden
+        aria-haspopup="dialog"
+        title="Click to inspect Sprite overnight dispatch and nightly rounds"
+      ></button>
 
       <!-- Curator Floating Speech Bubble -->
       <div id="curator-bubble" class="curator-bubble" hidden role="status" aria-live="polite"></div>
@@ -126,6 +137,12 @@
 
       <!-- Clean Minimal Footer Bar -->
       <footer class="demo-note" role="toolbar" aria-label="Museum controls">
+        <button id="btn-try-github" type="button" class="btn-try-accent" aria-haspopup="dialog" title="Audit any public GitHub user or repository live">
+          ★ TRY YOUR GITHUB
+        </button>
+        <button id="btn-open-sweater" type="button" aria-haspopup="dialog" title="Knit and download your Ugly Christmas Git Sweater">
+          ✦ UGLY SWEATER
+        </button>
         <button id="btn-tour-toggle" type="button" aria-pressed="false">
           <b aria-hidden="true">▶</b> <span id="tour-btn-label">GUIDED TOUR</span>
         </button>
@@ -173,6 +190,7 @@
         <header class="ribbon">
           <span id="dialog-parcel-num">CAT-01</span>
           <span id="dialog-wing-tag">WING I</span>
+          <span id="dialog-pr-badge" class="ribbon-pr-badge" hidden></span>
           <span id="dialog-source-tag"></span>
           <button type="button" class="close" data-close-dialog="exhibit-dialog" aria-label="Back to tree">×</button>
         </header>
@@ -227,6 +245,83 @@
         <button type="button" class="close" data-close-dialog="provenance-dialog" aria-label="Close provenance">×</button>
       </header>
       <section id="provenance-body" class="dialog-pad"></section>
+    </dialog>
+
+    <!-- ====================================================================
+         DIALOG 4: KNIT MY UGLY CHRISTMAS GIT SWEATER
+         ==================================================================== -->
+    <dialog id="sweater-dialog" class="compact-dialog sweater-dialog" aria-labelledby="sweater-title">
+      <header class="ribbon">
+        <span>✦ KNIT MY UGLY GIT SWEATER</span>
+        <span id="sweater-archetype-ribbon" class="ribbon-sub"></span>
+        <button type="button" class="close" data-close-dialog="sweater-dialog" aria-label="Close sweater studio">×</button>
+      </header>
+      <section class="dialog-pad">
+        <h2 id="sweater-title" class="dialog-h2">Your Ugly Christmas Git Sweater</h2>
+        <div id="sweater-archetype-bar" class="sweater-archetype-bar"></div>
+        <div class="sweater-canvas-wrap">
+          <canvas
+            id="sweater-canvas"
+            width="480"
+            height="420"
+            role="img"
+            aria-label="Procedurally knitted pixel-art Ugly Christmas Git Sweater"
+          ></canvas>
+        </div>
+        <div class="sweater-actions">
+          <button id="btn-download-sweater" type="button" class="audio-play">DOWNLOAD SWEATER (.PNG)</button>
+          <button id="btn-copy-sweater-post" type="button" class="flat-btn">COPY @FLYDOTIO POST</button>
+        </div>
+        <textarea
+          id="sweater-share-preview"
+          class="sweater-share-box"
+          readonly
+          aria-label="Shareable @flydotio post text"
+        ></textarea>
+      </section>
+    </dialog>
+
+    <!-- ====================================================================
+         DIALOG 5: TRY YOUR GITHUB (LIVE PUBLIC AUDIT)
+         ==================================================================== -->
+    <dialog id="try-github-dialog" class="compact-dialog" aria-labelledby="try-github-title">
+      <header class="ribbon">
+        <span>✦ TRY YOUR GITHUB · LIVE PUBLIC AUDIT</span>
+        <span id="try-mode-badge" class="ribbon-sub">PUBLIC READ-ONLY</span>
+        <button type="button" class="close" data-close-dialog="try-github-dialog" aria-label="Close Try Your GitHub">×</button>
+      </header>
+      <section class="dialog-pad">
+        <h2 id="try-github-title" class="dialog-h2">Audit Your Own Public GitHub</h2>
+        <p class="dialog-copy">
+          Paste any public GitHub profile URL, <code>owner/repo</code>, or <code>@username</code>.
+          Read-only scan with automatic secret redaction and Zero-Link Vault sealing — zero login required.
+        </p>
+        <form id="try-github-form" class="try-form" novalidate>
+          <div class="try-input-row">
+            <input
+              id="try-github-input"
+              type="text"
+              class="search-field"
+              placeholder="https://github.com/octocat · owner/repo · @username"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button id="try-github-submit" type="submit" class="audio-play">AUDIT &amp; WRAP GIFTS</button>
+          </div>
+          <div class="try-examples">
+            <span class="muted-mono">QUICK TRY:</span>
+            <button type="button" class="seg-btn" data-try-sample="octocat/Hello-World">octocat/Hello-World</button>
+            <button type="button" class="seg-btn" data-try-sample="torvalds">torvalds</button>
+            <button type="button" class="seg-btn" data-try-sample="github/gitignore">github/gitignore</button>
+          </div>
+        </form>
+        <div id="try-github-status" class="try-status" hidden aria-live="polite"></div>
+        <div id="try-github-error" class="try-error" hidden role="alert"></div>
+        <div class="try-trust-note">
+          <span class="muted-mono">✓ Zero credentials stored · ✓ Public read-only GET · ✓ Vault commits link-sealed</span>
+        </div>
+      </section>
     </dialog>
 
     <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
