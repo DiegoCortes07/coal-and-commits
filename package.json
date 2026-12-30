@@ -1,7 +1,7 @@
 {
   "name": "museo-de-los-horrores",
   "version": "1.0.0",
-  "description": "El Museo de los Horrores: agente personal curador en Fly.io Sprite que exhibe los commits más vergonzosos de tus repositorios públicos de GitHub con evidencia real, audioguía, búsqueda y lecciones de ingeniería.",
+  "description": "Coal & Commits: personal holiday curator on a Fly.io Sprite that unwraps your naughtiest public GitHub commits with real evidence, voice audioguides, and engineering lessons.",
   "type": "module",
   "private": false,
   "engines": {

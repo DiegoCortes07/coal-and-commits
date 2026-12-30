@@ -17,12 +17,15 @@ test('curateMuseum demo builds all 6 vitrinas, 2 nightly rounds, valid receipt S
     const { report } = await curateMuseum({ mode: 'demo', stateDir });
 
     assert.equal(report.source, 'demo');
+    assert.equal(report.title, 'Coal & Commits');
+    assert.equal(report.subtitle, "Santa's Archive of Questionable Git History");
     assert.equal(report.rounds.length, 2, 'demo should showcase 2 curatorial rounds');
     assert.match(report.receiptSha256, /^[a-f0-9]{64}$/);
     assert.equal(report.provenance.zeroTokensOnDisk, true);
     assert.ok(report.stats.redactedSecretsCount >= 1);
     assert.equal(report.stats.hourlyAllCommits.length, 24);
     assert.ok(report.stats.hourlyAllCommits[3] >= 1, 'hour 03 should have late-night commit');
+    assert.ok(report.exhibits.every((e) => e.audioguide.language === 'en' && e.audioguide.voiceHint === 'aura-2-thalia-en'));
 
     const wingsPresent = new Set(report.exhibits.map((e) => e.wing));
     for (const wingId of VALID_WING_IDS) {
@@ -37,17 +40,26 @@ test('curateMuseum demo builds all 6 vitrinas, 2 nightly rounds, valid receipt S
 
     const dataScript = readFileSync(bundle.dataScriptPath, 'utf8');
     assert.ok(dataScript.includes('window.__MUSEO_DATA__ ='));
+    assert.ok(dataScript.includes('[REDACTED · '), 'redacted English mask should appear in demo Vault exhibit');
     assert.ok(!dataScript.includes('AKIADEMOMUSEO0000123'), 'raw synthetic AWS key must never appear');
     assert.ok(!dataScript.includes('DemoMuseoFakeKey9988776655'), 'raw synthetic Stripe key must never appear');
 
-    // Search works directly over demo exhibits
-    const vaultHits = searchLocalExhibits(report.exhibits, { q: 'secreto env' });
-    assert.ok(vaultHits.results.length >= 1);
-    assert.equal(vaultHits.results[0].exhibit.wing, 'boveda-censurada');
+    // Search works directly over demo exhibits in BOTH English and Spanish
+    const vaultHitsEn = searchLocalExhibits(report.exhibits, { q: 'secret env' });
+    assert.ok(vaultHitsEn.results.length >= 1);
+    assert.equal(vaultHitsEn.results[0].exhibit.wing, 'boveda-censurada');
 
-    const nightHits = searchLocalExhibits(report.exhibits, { q: 'madrugada 3am' });
-    assert.ok(nightHits.results.length >= 1);
-    assert.equal(nightHits.results[0].exhibit.wing, 'madrugada-panico');
+    const vaultHitsEs = searchLocalExhibits(report.exhibits, { q: 'secreto env' });
+    assert.ok(vaultHitsEs.results.length >= 1);
+    assert.equal(vaultHitsEs.results[0].exhibit.wing, 'boveda-censurada');
+
+    const nightHitsEn = searchLocalExhibits(report.exhibits, { q: 'midnight 3am' });
+    assert.ok(nightHitsEn.results.length >= 1);
+    assert.equal(nightHitsEn.results[0].exhibit.wing, 'madrugada-panico');
+
+    const nightHitsEs = searchLocalExhibits(report.exhibits, { q: 'madrugada 3am' });
+    assert.ok(nightHitsEs.results.length >= 1);
+    assert.equal(nightHitsEs.results[0].exhibit.wing, 'madrugada-panico');
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
@@ -227,7 +239,7 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
         return makeJson({ upsertedCount: 2 });
       }
       if (target.includes('/gateway/box/') && options.method === 'POST') {
-        return makeJson({ entries: [{ id: 'box-file-777', name: 'museo-ronda-001.json' }] });
+        return makeJson({ entries: [{ id: 'box-file-777', name: 'coal-commits-round-001.json' }] });
       }
       throw new Error(`Unexpected mock request: ${target}`);
     };

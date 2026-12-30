@@ -7,54 +7,54 @@ import { curateMuseum, probeSpriteEnvironment } from './lib/curator.mjs';
 import { writeMuseumBundle } from './lib/bundle.mjs';
 import { startMuseumServer } from './lib/server.mjs';
 
-export const HELP_TEXT = `El Museo de los Horrores · Agente Curador para Fly.io Hack-mas
+export const HELP_TEXT = `Coal & Commits · Santa's Archive of Questionable Git History (Fly.io Hack-mas)
 
-Uso:
+Usage:
   node curator.mjs demo [--out DIR] [--state DIR]
-      Reproduce 2 repositorios Git locales con 2 rondas nocturnas y genera el museo completo
-      con las 6 vitrinas, evidencia real y secretos censurados en origen.
+      Replays 2 reproducible local Git repositories across 2 curatorial rounds and builds
+      the complete gallery with all 6 wings, real Git evidence, and secrets redacted at ingestion.
 
   node curator.mjs local <repo> [repo ...] [--out DIR] [--state DIR] [--max-commits N]
-      Audita el historial commiteado de uno o más repositorios Git locales (solo lectura).
+      Audits committed history of one or more local Git repositories (strictly read-only).
 
   node curator.mjs scan [--repo owner/name] [--max-repos N] [--max-commits N] [--out DIR] [--state DIR]
-      Dentro de un Fly.io Sprite: conecta con el gateway de GitHub (y activa Deepgram,
-      Pinecone y Box automáticamente si están conectados). Cero tokens en disco.
+      Inside a Fly.io Sprite: connects to the GitHub gateway (and automatically enables Deepgram,
+      Pinecone, and Box whenever connected). Zero tokens on disk.
 
   node curator.mjs round [--mode scan|local|demo] [repos...] [--repo owner/name] [--state DIR] [--out DIR]
-      Ejecuta una Ronda Nocturna incremental: conserva piezas previas, suma nuevos hallazgos,
-      actualiza la bitácora y archiva el rastro curatorial.
+      Runs an incremental Nightly Curatorial Round: preserves prior exhibits, adds new findings,
+      updates the round log, and archives the curatorial trail.
 
   node curator.mjs probe [--json]
-      Inspecciona los conectores de Sprites 2 (github, deepgram, pinecone, box) sin exponer secretos.
+      Inspects Sprites 2 connectors (github, deepgram, pinecone, box) without exposing secrets.
 
   node curator.mjs serve [--dir DIR] [--port 8080] [--host 127.0.0.1]
-      Levanta el servidor web local del museo + API en vivo (/api/museum, /api/search, /api/rounds).
+      Starts the local gallery web server + live API (/api/museum, /api/search, /api/rounds).
 
-Opciones:
-  --out DIR           Directorio de salida del museo generado (por defecto .museo/<modo>-XXXX).
-  --state DIR         Directorio persistente para rondas nocturnas (round usa .museo/state).
-  --repo OWNER/NAME   Limita scan/round a un repositorio público propio específico.
-  --max-repos N       Máximo de repositorios en scan (1-25, defecto 8).
-  --max-commits N     Máximo de commits por repositorio (5-200, defecto 40).
-  --model MODEL       Modelo TTS de Deepgram (defecto aura-2-celeste-es).
-  --namespace NS      Namespace de Pinecone (defecto museo-horrores).
-  --box-folder ID     Carpeta destino de Box (defecto 0).
-  --mode MODE         Modo para round: scan (defecto), local o demo.
-  --dir DIR           Directorio a servir con serve (defecto directorio actual).
-  --port PORT         Puerto HTTP para serve (defecto 8080, usa 0 para puerto efímero).
-  --host HOST         Host de escucha para serve (defecto 127.0.0.1).
-  --in-place          Permite sobrescribir --out si ya existe (útil en rondas y demo raíz).
-  --json              Salida en JSON para probe.
-  --help, -h          Muestra esta ayuda.`;
+Options:
+  --out DIR           Output directory for the generated gallery (default .museo/<mode>-XXXX).
+  --state DIR         Persistent state directory for nightly rounds (round defaults to .museo/state).
+  --repo OWNER/NAME   Limit scan/round to a single owned public repository.
+  --max-repos N       Maximum repositories to scan (1-25, default 8).
+  --max-commits N     Maximum commits per repository (5-200, default 40).
+  --model MODEL       Deepgram TTS model (default aura-2-thalia-en).
+  --namespace NS      Pinecone namespace (default museo-horrores).
+  --box-folder ID     Target Box folder ID (default 0).
+  --mode MODE         Mode for round: scan (default), local, or demo.
+  --dir DIR           Directory to serve with serve (default current working directory).
+  --port PORT         HTTP port for serve (default 8080, use 0 for an ephemeral port).
+  --host HOST         Bind host for serve (default 127.0.0.1).
+  --in-place          Allow overwriting --out if it already exists (useful for rounds and root demo).
+  --json              Output JSON for probe.
+  --help, -h          Show this help message.`;
 
 function parsePositiveInt(raw, name, min, max) {
   if (!/^\d+$/.test(String(raw))) {
-    throw new Error(`La opción --${name} debe ser un entero entre ${min} y ${max}.`);
+    throw new Error(`Option --${name} must be an integer between ${min} and ${max}.`);
   }
   const value = Number(raw);
   if (value < min || value > max) {
-    throw new Error(`La opción --${name} debe estar entre ${min} y ${max}.`);
+    throw new Error(`Option --${name} must be between ${min} and ${max}.`);
   }
   return value;
 }
@@ -86,7 +86,7 @@ export function parseCliArgs(argv) {
       },
     });
   } catch (err) {
-    throw new Error(`Opción inválida: ${err.message}. Usa \`node curator.mjs --help\`.`);
+    throw new Error(`Invalid option: ${err.message}. Run \`node curator.mjs --help\`.`);
   }
 
   const { values, positionals, tokens } = parsed;
@@ -96,14 +96,14 @@ export function parseCliArgs(argv) {
   for (const token of tokens) {
     if (token.kind !== 'option') continue;
     if (seenFlags.has(token.name)) {
-      throw new Error(`No repitas la opción --${token.name}.`);
+      throw new Error(`Do not repeat option --${token.name}.`);
     }
     seenFlags.add(token.name);
   }
 
   const [command, ...rest] = positionals;
   if (!['demo', 'local', 'scan', 'round', 'probe', 'serve'].includes(command)) {
-    throw new Error(`Comando desconocido "${command}". Usa demo, local, scan, round, probe o serve.`);
+    throw new Error(`Unknown command "${command}". Use demo, local, scan, round, probe, or serve.`);
   }
 
   const maxRepos =
@@ -116,18 +116,18 @@ export function parseCliArgs(argv) {
     values.port !== undefined ? parsePositiveInt(values.port, 'port', 0, 65535) : 8080;
 
   if (command === 'local' && rest.length === 0) {
-    throw new Error('El comando `local` requiere al menos una ruta a un repositorio Git.');
+    throw new Error('The `local` command requires at least one local Git repository path.');
   }
   if (command !== 'local' && command !== 'round' && rest.length > 0) {
-    throw new Error(`El comando \`${command}\` no acepta argumentos posicionales adicionales.`);
+    throw new Error(`The \`${command}\` command does not accept extra positional arguments.`);
   }
   if (command === 'round') {
     const roundMode = values.mode || (rest.length > 0 ? 'local' : 'scan');
     if (!['scan', 'local', 'demo'].includes(roundMode)) {
-      throw new Error('En `round`, --mode debe ser scan, local o demo.');
+      throw new Error('In `round`, --mode must be scan, local, or demo.');
     }
     if (roundMode === 'local' && rest.length === 0) {
-      throw new Error('`round --mode local` requiere al menos una ruta a un repositorio Git.');
+      throw new Error('`round --mode local` requires at least one local Git repository path.');
     }
     return {
       command: 'round',
@@ -139,7 +139,7 @@ export function parseCliArgs(argv) {
       out: values.out || resolve('.museo', 'live'),
       stateDir: values.state || resolve('.museo', 'state'),
       inPlace: true,
-      model: values.model || 'aura-2-celeste-es',
+      model: values.model || 'aura-2-thalia-en',
       namespace: values.namespace || 'museo-horrores',
       boxFolderId: values['box-folder'] || '0',
     };
@@ -154,7 +154,7 @@ export function parseCliArgs(argv) {
     out: values.out,
     stateDir: values.state || null,
     inPlace: Boolean(values['in-place']),
-    model: values.model || 'aura-2-celeste-es',
+    model: values.model || 'aura-2-thalia-en',
     namespace: values.namespace || 'museo-horrores',
     boxFolderId: values['box-folder'] || '0',
     dir: values.dir || process.cwd(),
@@ -169,7 +169,7 @@ function resolveOutputDir(mode, out, inPlace) {
     const target = resolve(out);
     if (!inPlace && existsSync(target)) {
       throw new Error(
-        `El directorio de salida ya existe: ${out}. Usa otra ruta o agrega --in-place.`,
+        `Output directory already exists: ${out}. Choose another path or pass --in-place.`,
       );
     }
     mkdirSync(target, { recursive: true, mode: 0o755 });
@@ -233,7 +233,7 @@ export async function runCli(argv, transport = {}) {
 
 function formatProbeSummary(probe) {
   const lines = [
-    'El Museo de los Horrores · Diagnóstico de Conectores Sprites 2',
+    'Coal & Commits · Sprites 2 Connector Diagnostics',
     '──────────────────────────────────────────────────────────────',
   ];
   for (const item of Object.values(probe.connectors || probe)) {
@@ -249,23 +249,25 @@ function formatProbeSummary(probe) {
 function formatCurateSummary(result) {
   const { report, directory } = result;
   const lines = [
-    `El Museo de los Horrores · ${report.source} · ${report.stats.totalRepos} repo(s) · ${report.stats.totalCommitsAudited} commits auditados`,
-    `  Piezas en exhibición : ${report.stats.totalExhibits} (${report.stats.redactedSecretsCount} secreto(s) censurado(s) en origen)`,
-    `  Rondas nocturnas     : ${report.stats.totalRounds} · Recibo SHA-256: ${report.receiptSha256.slice(0, 16)}…`,
-    `  Búsqueda / Audio     : ${report.provenance.searchMode} · ${report.provenance.audioMode} · Archivo: ${report.provenance.archiveMode}`,
+    `Coal & Commits · ${report.source} · ${report.stats.totalRepos} repo(s) · ${report.stats.totalCommitsAudited} commits audited`,
+    `  Exhibits on display : ${report.stats.totalExhibits} (${report.stats.redactedSecretsCount} secret(s) redacted at ingestion)`,
+    `  Curatorial rounds   : ${report.stats.totalRounds} · Receipt SHA-256: ${report.receiptSha256.slice(0, 16)}…`,
+    `  Search / Audio      : ${report.provenance.searchMode} · ${report.provenance.audioMode} · Archive: ${report.provenance.archiveMode}`,
   ];
+  const sevLabels = { critica: 'CRITICAL', alta: 'HIGH', media: 'MEDIUM', baja: 'LOW' };
   for (const ex of report.exhibits.slice(0, 8)) {
+    const sev = (sevLabels[ex.severity] || String(ex.severity || '').toUpperCase()).padEnd(8);
     lines.push(
-      `  ${ex.catalogNumber} [${ex.severity.toUpperCase().padEnd(7)}] ${ex.wing.padEnd(18)} ${ex.evidence.repo}@${ex.evidence.shortSha} · ${ex.title}`,
+      `  ${ex.catalogNumber} [${sev}] ${ex.wing.padEnd(18)} ${ex.evidence.repo}@${ex.evidence.shortSha} · ${ex.title}`,
     );
   }
   if (report.exhibits.length > 8) {
-    lines.push(`  … y ${report.exhibits.length - 8} pieza(s) más en el catálogo.`);
+    lines.push(`  … and ${report.exhibits.length - 8} more exhibit(s) in the catalog.`);
   }
   for (const warn of report.warnings) {
-    lines.push(`  Nota: ${warn}`);
+    lines.push(`  Note: ${warn}`);
   }
-  lines.push(`Abrir museo: ${pathToFileURL(join(directory, 'index.html')).href}`);
+  lines.push(`Open gallery: ${pathToFileURL(join(directory, 'index.html')).href}`);
   return lines.join('\n');
 }
 
@@ -281,9 +283,9 @@ if (isMain) {
     } else if (result.command === 'probe') {
       console.log(result.json ? JSON.stringify(result.probe, null, 2) : formatProbeSummary(result.probe));
     } else if (result.command === 'serve') {
-      console.log(`El Museo de los Horrores abierto en ${result.url}`);
-      console.log('Endpoints activos: /api/museum, /api/search, /api/exhibits/:id, /api/rounds, /api/health');
-      console.log('Pulsa Ctrl+C para detener el servidor.');
+      console.log(`Coal & Commits gallery live at ${result.url}`);
+      console.log('Active endpoints: /api/museum, /api/search, /api/exhibits/:id, /api/rounds, /api/health');
+      console.log('Press Ctrl+C to stop the server.');
     } else {
       console.log(formatCurateSummary(result));
     }

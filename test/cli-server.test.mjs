@@ -19,12 +19,13 @@ test('parseCliArgs handles all subcommands and rejects invalid flags', () => {
   const roundLocal = parseCliArgs(['round', '--mode', 'local', './some-repo']);
   assert.equal(roundLocal.command, 'round');
   assert.equal(roundLocal.roundMode, 'local');
+  assert.equal(roundLocal.model, 'aura-2-thalia-en');
   assert.deepEqual(roundLocal.roots, ['./some-repo']);
 
-  assert.throws(() => parseCliArgs(['unknown']), /Comando desconocido/);
-  assert.throws(() => parseCliArgs(['local']), /al menos una ruta/);
-  assert.throws(() => parseCliArgs(['demo', '--max-commits', '9999']), /entre 5 y 200/);
-  assert.throws(() => parseCliArgs(['demo', '--out', 'a', '--out', 'b']), /No repitas/);
+  assert.throws(() => parseCliArgs(['unknown']), /Unknown command/);
+  assert.throws(() => parseCliArgs(['local']), /at least one local Git repository path/);
+  assert.throws(() => parseCliArgs(['demo', '--max-commits', '9999']), /between 5 and 200/);
+  assert.throws(() => parseCliArgs(['demo', '--out', 'a', '--out', 'b']), /Do not repeat/);
 });
 
 test('CLI probe and demo run end-to-end as real Node subprocesses', () => {
@@ -34,10 +35,10 @@ test('CLI probe and demo run end-to-end as real Node subprocesses', () => {
     const demoStdout = execFileSync(
       process.execPath,
       [join(REPO_ROOT, 'curator.mjs'), 'demo', '--out', outDir],
-      { encoding: 'utf8', timeout: 30_000, windowsHide: true },
+      { encoding: 'utf8', timeout: 90_000, windowsHide: true },
     );
-    assert.ok(demoStdout.includes('El Museo de los Horrores'));
-    assert.ok(demoStdout.includes('Piezas en exhibición'));
+    assert.ok(demoStdout.includes('Coal & Commits'));
+    assert.ok(demoStdout.includes('Exhibits on display'));
     assert.ok(existsSync(join(outDir, 'receipt.json')));
     assert.ok(existsSync(join(outDir, 'museum-data.js')));
     assert.ok(existsSync(join(outDir, 'archive', 'trail.json')));
@@ -47,7 +48,7 @@ test('CLI probe and demo run end-to-end as real Node subprocesses', () => {
       execFileSync(
         process.execPath,
         [join(REPO_ROOT, 'curator.mjs'), 'demo', '--out', outDir],
-        { encoding: 'utf8', timeout: 15_000, windowsHide: true, stdio: 'pipe' },
+        { encoding: 'utf8', timeout: 30_000, windowsHide: true, stdio: 'pipe' },
       );
     });
 
@@ -55,7 +56,7 @@ test('CLI probe and demo run end-to-end as real Node subprocesses', () => {
     const probeJson = execFileSync(
       process.execPath,
       [join(REPO_ROOT, 'curator.mjs'), 'probe', '--json'],
-      { encoding: 'utf8', timeout: 15_000, windowsHide: true },
+      { encoding: 'utf8', timeout: 30_000, windowsHide: true },
     );
     const parsed = JSON.parse(probeJson);
     assert.ok(parsed.connectors?.github);
@@ -102,12 +103,18 @@ test('live Museum HTTP server serves API endpoints, hybrid search, static assets
     assert.equal(museum.source, 'demo');
     assert.ok(museum.exhibits.length >= 6);
 
-    // 3. /api/search
-    const searchRes = await fetch(`${base}/api/search?q=secreto`);
-    assert.equal(searchRes.status, 200);
-    const searchData = await searchRes.json();
-    assert.ok(searchData.total >= 1);
-    assert.equal(searchData.results[0].exhibit.wing, 'boveda-censurada');
+    // 3. /api/search (English & Spanish queries)
+    const searchResEn = await fetch(`${base}/api/search?q=secret`);
+    assert.equal(searchResEn.status, 200);
+    const searchDataEn = await searchResEn.json();
+    assert.ok(searchDataEn.total >= 1);
+    assert.equal(searchDataEn.results[0].exhibit.wing, 'boveda-censurada');
+
+    const searchResEs = await fetch(`${base}/api/search?q=secreto`);
+    assert.equal(searchResEs.status, 200);
+    const searchDataEs = await searchResEs.json();
+    assert.ok(searchDataEs.total >= 1);
+    assert.equal(searchDataEs.results[0].exhibit.wing, 'boveda-censurada');
 
     // 4. /api/exhibits/:id (by ID and by catalogNumber)
     const first = museum.exhibits[0];

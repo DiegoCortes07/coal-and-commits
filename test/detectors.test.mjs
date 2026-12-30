@@ -70,10 +70,12 @@ function assertValidExhibitContract(exhibit) {
 
   // Audioguide contract
   assert.ok(exhibit.audioguide && typeof exhibit.audioguide === 'object');
-  assert.equal(exhibit.audioguide.language, 'es');
-  assert.equal(exhibit.audioguide.voiceHint, 'aura-2-celeste-es');
+  assert.equal(exhibit.audioguide.language, 'en');
+  assert.equal(exhibit.audioguide.voiceHint, 'aura-2-thalia-en');
   assert.equal(exhibit.audioguide.file, null);
   assert.equal(exhibit.audioguide.mode, 'transcript-webspeech');
+  assert.ok(!exhibit.audioguide.script.includes('[REDACTED'), 'Audioguide script must never speak raw [REDACTED] tags');
+  assert.ok(!exhibit.audioguide.script.includes('[CENSURADO'), 'Audioguide script must never speak raw [CENSURADO] tags');
   assert.ok(
     exhibit.audioguide.estimatedSeconds >= 17 && exhibit.audioguide.estimatedSeconds <= 24,
     `Expected estimatedSeconds in 17..24, got ${exhibit.audioguide.estimatedSeconds} for ${exhibit.wing}`,
@@ -143,15 +145,15 @@ test('redact: detects and masks all high-confidence secret types without leaking
   const serializedFindings = JSON.stringify(findings);
   assertNoRawSecrets(serializedFindings, knownSecrets);
   for (const f of findings) {
-    assert.match(f.mask, /^\[CENSURADO · .+ · \d+ caracteres\]$/);
+    assert.match(f.mask, /^\[REDACTED · .+ · \d+ chars\]$/);
     assert.equal(f.filePath, 'config/prod.env');
   }
 
   // redactText must scrub every single secret
   const redacted = redactText(sample);
   assertNoRawSecrets(redacted, knownSecrets);
-  assert.match(redacted, /\[CENSURADO · /);
-  assert.ok(redacted.includes('postgres://prod_admin:[CENSURADO · '));
+  assert.match(redacted, /\[REDACTED · /);
+  assert.ok(redacted.includes('postgres://prod_admin:[REDACTED · '));
 });
 
 test('redact: ignores obvious placeholders and safe filenames', () => {
@@ -162,7 +164,8 @@ test('redact: ignores obvious placeholders and safe filenames', () => {
     'const token = "example_token_here";',
     'const passwd = "xxxxxxxxxxxx";',
     'const api_key2 = "************";',
-    'const cached = "[CENSURADO · github-token · 32 caracteres]";',
+    'const cached = "[REDACTED · github-token · 32 chars]";',
+    'const cachedEs = "[CENSURADO · github-token · 32 caracteres]";',
   ].join('\n');
 
   const findings = scanSecretsInText(safeText, 'src/config.mjs');
@@ -737,7 +740,7 @@ test('detector boveda-censurada: always critica severity, zero raw secret chars 
 // 8. Audioguide & Lessons standalone unit tests across all 6 wings
 // ---------------------------------------------------------------------------
 
-test('audioguide & lessons: produce compliant Spanish scripts (~20s, 45-68 words) and actionable lessons for all 6 wings', () => {
+test('audioguide & lessons: produce compliant English scripts (~20s, 45-68 words) and actionable lessons for all 6 wings', () => {
   const sampleEvidence = {
     repo: 'diego/museo-demo',
     sha: 'f1234567890abcdef1234567890abcdef1234567',
@@ -746,7 +749,7 @@ test('audioguide & lessons: produce compliant Spanish scripts (~20s, 45-68 words
     author: 'diego',
     date: '2026-11-14T03:42:18-03:00',
     localTime: '03:42',
-    subject: `urgente ${FAKE_GH_TOKEN}`,
+    subject: `urgent ${FAKE_GH_TOKEN}`,
     files: ['src/checkout_final_final_v2.js', '.env.production'],
     excerpt: `leaked ${FAKE_AWS_KEY}`,
     relatedCommits: [
@@ -759,7 +762,7 @@ test('audioguide & lessons: produce compliant Spanish scripts (~20s, 45-68 words
       },
     ],
     redacted: true,
-    redactionSummary: '2 secretos censurados',
+    redactionSummary: '2 secrets redacted',
   };
 
   const sampleMetrics = {
@@ -786,15 +789,16 @@ test('audioguide & lessons: produce compliant Spanish scripts (~20s, 45-68 words
     assertNoRawSecrets(JSON.stringify(lesson), [FAKE_GH_TOKEN, FAKE_AWS_KEY]);
 
     const guide = composeAudioguide(wingId, {
-      title: `Pieza ${wingId}`,
+      title: `Exhibit ${wingId}`,
       evidence: sampleEvidence,
       metrics: sampleMetrics,
       lesson,
     });
-    assert.equal(guide.language, 'es');
-    assert.equal(guide.voiceHint, 'aura-2-celeste-es');
+    assert.equal(guide.language, 'en');
+    assert.equal(guide.voiceHint, 'aura-2-thalia-en');
     assert.equal(guide.file, null);
     assert.equal(guide.mode, 'transcript-webspeech');
+    assert.ok(!guide.script.includes('[REDACTED'), `Raw redaction tag leaked into spoken script for ${wingId}`);
     const words = countWords(guide.script);
     assert.ok(
       words >= 45 && words <= 68,
@@ -946,7 +950,7 @@ test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY,
   // Line 5 (immediately after the 4-line PEM block) must map to DB_PASSWORD without line-index shift!
   const dbFinding = findings.find((f) => f.line === 5);
   assert.ok(dbFinding, 'expected finding on line 5 right after 4-line PEM block');
-  assert.ok(dbFinding.redactedLine.startsWith('DB_PASSWORD=[CENSURADO'), `unexpected shifted line: ${dbFinding.redactedLine}`);
+  assert.ok(dbFinding.redactedLine.startsWith('DB_PASSWORD=[REDACTED'), `unexpected shifted line: ${dbFinding.redactedLine}`);
 
   // Safe env variable references on secret-named keys must NOT be flagged
   assert.ok(redacted.includes('DB_PASSWORD=$MY_SECRET_VAR'));
