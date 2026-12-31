@@ -1203,31 +1203,62 @@
     var body = document.getElementById('dialog-body');
     if (!body) return;
 
+    var filesCount = ((ex.evidence && ex.evidence.files) || []).length;
+    var commitSpotlightHtml =
+      '<div class="commit-spotlight">' +
+      '<div class="commit-spotlight-head">' +
+      '<span>' +
+      escapeHtml(isVault ? 'SEALED COMMIT MESSAGE' : 'ACTUAL COMMIT MESSAGE') +
+      '</span>' +
+      '<span>' +
+      escapeHtml(ex.evidence.localTime || String(ex.evidence.date || '').slice(0, 10)) +
+      '</span>' +
+      '</div>' +
+      '<div class="commit-spotlight-msg">“' +
+      formatRedactedExcerpt(ex.evidence.subject || '(no subject)') +
+      '”</div>' +
+      '<div class="commit-spotlight-meta">' +
+      '<span>Author: ' +
+      escapeHtml(ex.evidence.author || 'unknown') +
+      '</span>' +
+      '<span>Date: ' +
+      escapeHtml(String(ex.evidence.date || '').slice(0, 10)) +
+      '</span>' +
+      (filesCount ? '<span>' + escapeHtml(filesCount) + (filesCount === 1 ? ' file' : ' files') + '</span>' : '') +
+      '</div>' +
+      '</div>';
+
     body.innerHTML =
-      // LEFT COLUMN: Cream Holiday Postcard & Commit Origin
+      // LEFT COLUMN: Clear Repo Header, Real Commit Spotlight, Cream Holiday Postcard & Origin
       '<section class="letter">' +
+      '<div class="letter-top-meta">' +
       '<div class="repo-label">' +
       escapeHtml(ex.evidence.repo) +
+      '</div>' +
+      '<span class="shame-pill">NAUGHTY SCORE ' +
+      escapeHtml(ex.shameScore || 0) +
+      '/100</span>' +
       '</div>' +
       '<h2 id="dialog-title">' +
       escapeHtml(ex.title) +
       '</h2>' +
       pieceTabs +
+      commitSpotlightHtml +
       '<div class="journey-card' +
       (isVault ? ' is-vault' : '') +
       '">' +
       '<div class="postmark"><span>' +
-      escapeHtml(isVault ? 'SEALED VAULT' : 'CURATOR POSTCARD') +
-      '</span><time>' +
-      escapeHtml(ex.evidence.localTime || String(ex.evidence.date || '').slice(0, 10)) +
+      escapeHtml(isVault ? 'SEALED VAULT NOTE' : 'SANTA\'S CURATOR NOTE') +
+      '</span><time>WING ' +
+      escapeHtml(wing.roman) +
+      ' · ' +
+      escapeHtml(wing.title) +
       '</time></div>' +
       '<blockquote>' +
       escapeHtml(ex.curatorNote) +
       '</blockquote>' +
-      '<div class="signature"><span>— ' +
-      escapeHtml(ex.evidence.author) +
-      '</span><code>' +
-      escapeHtml(String(ex.evidence.date || '').slice(0, 10)) +
+      '<div class="signature"><span>— Coal &amp; Commits Curator</span><code>' +
+      escapeHtml(ex.catalogNumber) +
       '</code></div>' +
       '</div>' +
       originLineHtml +
