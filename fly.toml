@@ -1,6 +1,6 @@
 # Fly.io public demo configuration for Coal & Commits
 # Deploy only after reviewing and choosing your app name: `fly launch --no-deploy` / `fly deploy`
-app = "coal-and-commits-demo"
+app = "coal-and-commits"
 primary_region = "sjc"
 
 [build]
