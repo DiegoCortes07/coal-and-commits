@@ -60,25 +60,25 @@ test('isSafePrBranch enforces coal-commits/ prefix and rejects main, master, HEA
 });
 
 test('isRepoAuthorizedForPr denies empty allowlists and unauthorized repos, matches exact owner/repo case-insensitively', () => {
-  assert.equal(isRepoAuthorizedForPr('diego-dev/holiday-landing', []), false);
-  assert.equal(isRepoAuthorizedForPr('diego-dev/holiday-landing', null), false);
-  assert.equal(isRepoAuthorizedForPr('diego-dev/holiday-landing', undefined), false);
-  assert.equal(isRepoAuthorizedForPr('diego-dev/other-repo', ['diego-dev/holiday-landing']), false);
-  assert.equal(isRepoAuthorizedForPr('diego-dev/holiday-landing-extra', ['diego-dev/holiday-landing']), false);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/holiday-landing', []), false);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/holiday-landing', null), false);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/holiday-landing', undefined), false);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/other-repo', ['northpole-dev/holiday-landing']), false);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/holiday-landing-extra', ['northpole-dev/holiday-landing']), false);
   assert.equal(isRepoAuthorizedForPr('not-a-repo', ['not-a-repo']), false);
 
-  assert.equal(isRepoAuthorizedForPr('diego-dev/holiday-landing', ['diego-dev/holiday-landing']), true);
-  assert.equal(isRepoAuthorizedForPr('Diego-Dev/Holiday-Landing', ['diego-dev/holiday-landing']), true);
+  assert.equal(isRepoAuthorizedForPr('northpole-dev/holiday-landing', ['northpole-dev/holiday-landing']), true);
+  assert.equal(isRepoAuthorizedForPr('Northpole-Dev/Holiday-Landing', ['northpole-dev/holiday-landing']), true);
 });
 
 test('planSafeFixForExhibit generates concrete, secret-free unified diffs for ghost files, Vault, and guardrails', () => {
   // 1. archivo-inmortal: deletes unreferenced ghost files + adds .gitignore rules
   const ghostExhibit = {
-    id: 'archivo-inmortal--diego-dev-holiday-landing--abc1234-hero-old-css',
+    id: 'archivo-inmortal--northpole-dev-holiday-landing--abc1234-hero-old-css',
     wing: 'archivo-inmortal',
     title: 'Ghost copy "hero_old.css"',
     evidence: {
-      repo: 'diego-dev/holiday-landing',
+      repo: 'northpole-dev/holiday-landing',
       sha: 'abc1234567890abcdef1234567890abcdef12345',
       shortSha: 'abc1234',
       files: ['styles/hero_old.css', 'styles/hero_final_v2.css'],
@@ -111,11 +111,11 @@ test('planSafeFixForExhibit generates concrete, secret-free unified diffs for gh
   // 2. boveda-censurada: NEVER touches history or quotes secrets; adds .gitignore + secret-guard.yml
   const fakeAws = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
   const vaultExhibit = {
-    id: 'boveda-censurada--diego-dev-checkout--vault-s-7a2f9c1b',
+    id: 'boveda-censurada--northpole-dev-checkout--vault-s-7a2f9c1b',
     wing: 'boveda-censurada',
     title: 'Vault sealed: .env.production',
     evidence: {
-      repo: 'diego-dev/checkout',
+      repo: 'northpole-dev/checkout',
       sha: 'VAULT-SEAL-7A2F9C1B',
       shortSha: 'SEAL-7A2F',
       commitUrl: null,
@@ -165,7 +165,7 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
     match: 'connected',
     connector: {
       gateway_base_url: 'http://sprite.internal/v1/gateway/github/conn_pr1',
-      account: 'diego-dev',
+      account: 'northpole-dev',
     },
   });
 
@@ -175,7 +175,7 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
       () =>
         proposeDraftPrViaSprite(
           {
-            repo: 'diego-dev/holiday-landing',
+            repo: 'northpole-dev/holiday-landing',
             branch: badBranch,
             title: 'Should fail',
             body: 'Unsafe branch',
@@ -189,11 +189,11 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
 
   // applySafeFixDraftPr refuses unauthorized repo
   const fixPlan = planSafeFixForExhibit({
-    id: 'archivo-inmortal--diego-dev-holiday-landing--abc1234',
+    id: 'archivo-inmortal--northpole-dev-holiday-landing--abc1234',
     wing: 'archivo-inmortal',
     title: 'Ghost copy "hero_old.css"',
     evidence: {
-      repo: 'diego-dev/holiday-landing',
+      repo: 'northpole-dev/holiday-landing',
       sha: 'a'.repeat(40),
       shortSha: 'aaaaaaa',
       files: ['styles/hero_old.css'],
@@ -203,7 +203,7 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
   await assert.rejects(
     () =>
       applySafeFixDraftPr(fixPlan, {
-        repo: 'diego-dev/holiday-landing',
+        repo: 'northpole-dev/holiday-landing',
         allowlist: [],
         discover,
         request: async () => jsonResponse({}),
@@ -245,7 +245,7 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
       return jsonResponse(
         {
           number: 42,
-          html_url: 'https://github.com/diego-dev/holiday-landing/pull/42',
+          html_url: 'https://github.com/northpole-dev/holiday-landing/pull/42',
           title: body.title,
           draft: body.draft,
           created_at: '2026-12-30T03:30:00Z',
@@ -257,8 +257,8 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
   };
 
   const result = await applySafeFixDraftPr(fixPlan, {
-    repo: 'diego-dev/holiday-landing',
-    allowlist: ['diego-dev/holiday-landing'],
+    repo: 'northpole-dev/holiday-landing',
+    allowlist: ['northpole-dev/holiday-landing'],
     defaultBranch: 'main',
     discover,
     request,
@@ -266,7 +266,7 @@ test('proposeDraftPrViaSprite and applySafeFixDraftPr enforce draft:true, coal-c
 
   assert.equal(result.status, 'draft-pr-open');
   assert.equal(result.prNumber, 42);
-  assert.equal(result.prUrl, 'https://github.com/diego-dev/holiday-landing/pull/42');
+  assert.equal(result.prUrl, 'https://github.com/northpole-dev/holiday-landing/pull/42');
   assert.equal(result.branch, fixPlan.branch);
   assert.equal(result.isDemoPreview, false);
 
@@ -301,15 +301,15 @@ test('curator CLI parses repeatable and comma-separated --allow-pr-repo and --pr
     '--mode',
     'scan',
     '--allow-pr-repo',
-    'diego-dev/holiday-landing,diego-dev/checkout-legacy',
+    'northpole-dev/holiday-landing,northpole-dev/checkout-legacy',
     '--allow-pr-repo',
-    'diego-dev/third-repo',
+    'northpole-dev/third-repo',
     '--propose-pr',
   ]);
   assert.deepEqual(parsed.allowPrRepos, [
-    'diego-dev/holiday-landing',
-    'diego-dev/checkout-legacy',
-    'diego-dev/third-repo',
+    'northpole-dev/holiday-landing',
+    'northpole-dev/checkout-legacy',
+    'northpole-dev/third-repo',
   ]);
   assert.equal(parsed.proposePr, true);
   assert.ok(HELP_TEXT.includes('--allow-pr-repo'));

@@ -6,7 +6,7 @@ What if a personal holiday curator lived inside a **Fly.io Sprite**, quietly aud
 
 > **Zero external runtime dependencies. Zero build step.** Runs directly on Node.js 22+, deploys to a Fly.io Sprite with a single `git archive`, and opens immediately in any browser (`index.html` offline or live via `node curator.mjs serve`).
 
-[Fly.io Sprite Runbook](docs/sprite.md) · [Sprites 2 Connector Contract](docs/connectors.md) · [The 6 Naughty Wings & Redaction](docs/curatorship.md) · [Hack-mas Submission Checklist](docs/submission.md)
+[Fly.io Sprite Runbook](docs/sprite.md) · [Sprites 2 Connector Contract](docs/connectors.md) · [The 12 Naughty Wings & Redaction](docs/curatorship.md) · [Hack-mas Submission](docs/submission.md)
 
 ---
 
@@ -16,24 +16,30 @@ Clone or download this repository and open [index.html](index.html) directly in 
 
 What you can try right away:
 
-1. **Unwrap the 6 Holiday Gifts** under the lit Christmas tree (or press keys `1`–`6`, or click **Surprise Me**). Every exhibit displays real Git evidence: repository, full 40-char SHA, local author timestamp, affected files, and a live animated 240×140 pixel diorama.
-2. **Play the Curatorial Audioguide (~20 s)** or start the **Guided Tour** to walk automatically from gift to gift with synchronized subtitles, neural browser voice ranking, or Deepgram Aura-2 MP3 audio on a Sprite.
-3. **Inspect The Redacted Vault (`06 THE VAULT`)** to see how secrets and `.env` files are detected and scrubbed at ingestion (`[REDACTED · ...]`) without ever being stored, spoken, indexed, or archived.
-4. **Take the Quick Curator Challenge & Absolve Exhibits**: answer each wing's engineering dilemma, check off the remediation checklist to make the Christmas star shine brighter, download `remediation-plan.md`, or export a secret-free `@flydotio` SVG postcard.
-5. **Explore the Interactive Winter Scene**: click the tree star, click the moon for shooting stars, search exhibits with `/`, and open **Sprite & Rounds** to inspect Zero-Trust provenance and the Nightly Curatorial Rounds log.
+1. **Paste Any Public GitHub Link**: use the **North Pole Git Scanner** right above the Christmas tree to audit any public GitHub profile or `owner/repo` live — watch Santa's sleigh fly across the twilight sky as personalized gifts drop under the tree.
+2. **Unwrap Dynamic Holiday Gifts** across **12 curated Git categories** (keys `1`–`6`, or click **Surprise Me**). Every gift is 100% openable and includes verifiable Git evidence, a live animated 240×140 pixel diorama, ~20 s audioguide, engineering dilemma, and Draft PR preview.
+3. **Unlock Your Ugly Christmas Git Sweater**: unwrap every gift under the tree to automatically unlock and download a procedurally knitted pixel-art **Ugly Christmas Git Sweater (`.png`)** woven from your real Git history, ready to share with `@flydotio`.
+4. **Inspect Zero-Link Vault Sealing**: any detected secret or `.env` finding is scrubbed at ingestion, receives an opaque `VAULT-SEAL-*` ID, and has its GitHub commit link permanently stripped (`commitUrl: null`) so visitors can never follow a link to an exposed credential.
+5. **Explore & Remediate**: start the **Guided Tour**, search exhibits with `/`, check off remediation steps to make the Christmas star shine brighter, download `remediation-plan.md`, or inspect **Sprite & Rounds** for Zero-Trust provenance and Box memory logs.
 
 ---
 
-## The 6 Curated Wings
+## The 12 Curated Wings
 
 | Wing | Gift | What it detects with real Git evidence | Actionable engineering output |
 | --- | --- | --- | --- |
-| **I** | **The Grand Monolith** | Huge multi-file commits with vague subjects (`update`, `wip`, `changes`) | Atomic commits, `git add -p`, Conventional Commits, area slicing |
-| **II** | **The Eternal Fix** | Streaks of `fix`, `fix2`, `again`, `pls work`, `typo` thrashing the same files | Local reproduction, RED→GREEN regression test, pre-push hooks |
-| **III** | **The File That Never Sleeps** | Haunted backup filenames (`final_final_v2`, `_old`, `_backup`, `_copy`) | Exact `git rm` cleanup commands + `.gitignore` rules |
-| **IV** | **3 AM Panic** | Commits authored between `01:00` and `05:30` local time (preserving ISO-8601 offset) | Feature flags, staging gates, automated rollback runbooks |
-| **V** | **Delete, Regret, Paste** | `Revert` → `Revert "Revert ..."` cycles or deleted files resurrected minutes later | `git bisect`, branch protection, canary deploys |
-| **VI** | **The Redacted Vault** | AWS, GitHub, Stripe, OpenAI/Anthropic, Slack, Google, JWT, Bearer, PEM keys, DB URLs, or `.env` files | **Zero-leak redaction at ingestion**, immediate rotation, `git filter-repo`, push protection, and **Fly.io Sprites Connectors** |
+| **I** | **The Grand Monolith** | Huge multi-file commits with vague subjects (`update`, `wip`, `changes`) | Atomic commits, `git add -p`, Conventional Commits |
+| **II** | **The Eternal Fix** | Streaks of `fix`, `fix2`, `again`, `pls work`, `typo` thrashing the same files | Local RED→GREEN regression tests, pre-push hooks |
+| **III** | **The File That Never Sleeps** | Haunted backup filenames (`final_final_v2`, `_old`, `_backup`, `_copy`) | Safe `git rm` cleanup + Draft PR proposal |
+| **IV** | **3 AM Panic** | Commits authored between `01:00` and `05:30` local time (preserving ISO-8601 offset) | Feature flags, staging gates, rollback runbooks |
+| **V** | **Delete, Regret, Paste** | `Revert` → `Revert "Revert ..."` cycles or deleted files resurrected minutes later | `git bisect`, branch protection, smoke tests |
+| **VI** | **The Redacted Vault** | AWS, GitHub, Stripe, OpenAI/Anthropic, Slack, Google, JWT, Bearer, PEM keys, DB URLs, `.env` | **Zero-Link Vault Sealing**, rotation, `git filter-repo`, Sprites Connectors |
+| **VII** | **The Cryptic Whisper** | One-word, ultra-short, or emoji-only commit messages (`wip`, `ok`, `.`) | Commit templates & `commit-msg` hooks |
+| **VIII** | **Friday & Weekend Push** | Friday evening (17:00+) and Saturday/Sunday code pushes | Preview environments & Monday-ready Draft PRs |
+| **IX** | **The Great Purge** | Commits deleting significantly more code/files than added | Caller audits & dedicated cleanup PRs |
+| **X** | **Dependency Avalanche** | Lockfile storms (`package-lock.json`, `pnpm-lock.yaml`, `Cargo.lock`, `go.sum`) | Isolated dependency PRs & `npm audit` |
+| **XI** | **The README Mirage** | Back-to-back README / Markdown badge and typo tweaks | Local Markdown preview & squashing doc tweaks |
+| **XII** | **The Genesis Relic** | High-velocity single-day commit marathons or archaeological origin commits | Release tags & milestone documentation |
 
 ---
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   El Museo de los Horrores — Living Interactive Pixel Christmas Scene
+   Coal & Commits — Living Interactive Pixel Christmas Scene
    - Warm plum-to-rose-gold festive dusk palette as permanent default
    - Smooth 60fps FX overlay (twinkling tree lights, rising cottage chimney
      smoke, shooting stars, pointer snow-sparkles, pixel confetti bursts!)

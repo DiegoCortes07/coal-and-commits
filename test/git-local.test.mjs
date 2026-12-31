@@ -83,11 +83,11 @@ test('inspectLocalRepo extracts real Git history read-only, preserves author tim
     writeFile(root, 'untracked-scratch.txt', 'must never be committed or touched\n');
     const statusBefore = git(root, ['status', '--porcelain']);
 
-    const record = inspectLocalRepo(root, { repoSlug: 'diego-dev/real-local-test', maxCommits: 30 });
+    const record = inspectLocalRepo(root, { repoSlug: 'northpole-dev/real-local-test', maxCommits: 30 });
     const statusAfter = git(root, ['status', '--porcelain']);
 
     assert.equal(statusAfter, statusBefore, 'working tree must remain completely untouched');
-    assert.equal(record.repo, 'diego-dev/real-local-test');
+    assert.equal(record.repo, 'northpole-dev/real-local-test');
     assert.equal(record.commitsInspected, 9);
 
     // Verify author timezone offset was preserved verbatim

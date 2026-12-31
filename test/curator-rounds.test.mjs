@@ -108,27 +108,27 @@ test('nightly rounds deduplicate already-catalogued exhibits and preserve Deepgr
   try {
     const stateDir = join(scratch, 'state');
     const ex1 = {
-      id: 'fix-eterno--diego-repo--1111111',
+      id: 'fix-eterno--northpole-repo--1111111',
       wing: 'fix-eterno',
       severity: 'media',
       shameScore: 72,
-      evidence: { repo: 'diego/repo', sha: '1111111'.padEnd(40, 'a'), date: '2026-12-01T10:00:00-03:00' },
-      audioguide: { mode: 'deepgram', file: 'audio/fix-eterno--diego-repo--1111111.mp3', script: 'Hola' },
+      evidence: { repo: 'northpole/repo', sha: '1111111'.padEnd(40, 'a'), date: '2026-12-01T10:00:00-03:00' },
+      audioguide: { mode: 'deepgram', file: 'audio/fix-eterno--northpole-repo--1111111.mp3', script: 'Hola' },
     };
     const ex2 = {
-      id: 'boveda-censurada--diego-repo--2222222',
+      id: 'boveda-censurada--northpole-repo--2222222',
       wing: 'boveda-censurada',
       severity: 'critica',
       shameScore: 95,
-      evidence: { repo: 'diego/repo', sha: '2222222'.padEnd(40, 'b'), date: '2026-12-02T03:30:00-03:00' },
+      evidence: { repo: 'northpole/repo', sha: '2222222'.padEnd(40, 'b'), date: '2026-12-02T03:30:00-03:00' },
       audioguide: { mode: 'transcript-webspeech', file: null, script: 'Censurado' },
     };
 
     const initial = loadCuratorState(stateDir);
     const r1 = applyNightlyRound(initial, {
       source: 'github',
-      owner: 'diego',
-      repos: [{ repo: 'diego/repo', commitsInspected: 12 }],
+      owner: 'northpole',
+      repos: [{ repo: 'northpole/repo', commitsInspected: 12 }],
       newExhibits: [ex1],
       connectorsUsed: ['github', 'deepgram'],
       timestamp: '2026-12-29T03:00:00.000Z',
@@ -142,8 +142,8 @@ test('nightly rounds deduplicate already-catalogued exhibits and preserve Deepgr
     const reloaded = loadCuratorState(stateDir);
     const r2 = applyNightlyRound(reloaded, {
       source: 'github',
-      owner: 'diego',
-      repos: [{ repo: 'diego/repo', commitsInspected: 15 }],
+      owner: 'northpole',
+      repos: [{ repo: 'northpole/repo', commitsInspected: 15 }],
       newExhibits: [
         { ...ex1, audioguide: { mode: 'transcript-webspeech', file: null, script: 'Hola' } },
         ex2,
@@ -163,7 +163,7 @@ test('nightly rounds deduplicate already-catalogued exhibits and preserve Deepgr
     // Previously synthesized Deepgram MP3 on ex1 must be preserved across rounds!
     const keptEx1 = r2.exhibits.find((e) => e.id === ex1.id);
     assert.equal(keptEx1.audioguide.mode, 'deepgram');
-    assert.equal(keptEx1.audioguide.file, 'audio/fix-eterno--diego-repo--1111111.mp3');
+    assert.equal(keptEx1.audioguide.file, 'audio/fix-eterno--northpole-repo--1111111.mp3');
 
     const logLines = readFileSync(join(stateDir, 'rounds.jsonl'), 'utf8').trim().split('\n');
     assert.equal(logLines.length, 2);
@@ -179,7 +179,7 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
       match: 'connected',
       connector: {
         gateway_base_url: `http://sprite.internal/v1/gateway/${provider}/conn-1`,
-        account: 'diego-sprite',
+        account: 'sprite-elf',
       },
     });
 
@@ -213,37 +213,37 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
         }),
       });
 
-      if (target.endsWith('/user')) return makeJson({ login: 'diego-sprite' });
+      if (target.endsWith('/user')) return makeJson({ login: 'sprite-elf' });
       if (target.includes('/user/repos')) {
         return makeJson([
           {
-            full_name: 'diego-sprite/horror-app',
+            full_name: 'sprite-elf/horror-app',
             private: false,
             fork: false,
             archived: false,
             visibility: 'public',
             default_branch: 'main',
-            html_url: 'https://github.com/diego-sprite/horror-app',
-            owner: { login: 'diego-sprite', type: 'User' },
+            html_url: 'https://github.com/sprite-elf/horror-app',
+            owner: { login: 'sprite-elf', type: 'User' },
           },
         ]);
       }
-      if (target.includes('/repos/diego-sprite/horror-app/commits?')) {
+      if (target.includes('/repos/sprite-elf/horror-app/commits?')) {
         return makeJson([
           {
             sha: sha1,
-            author: { login: 'diego-sprite', type: 'User' },
+            author: { login: 'sprite-elf', type: 'User' },
             commit: {
               message: 'urgente deploy prod ayuda',
-              author: { name: 'Diego', date: '2026-12-20T03:35:00-03:00' },
+              author: { name: 'Holiday Elf', date: '2026-12-20T03:35:00-03:00' },
             },
           },
           {
             sha: sha2,
-            author: { login: 'diego-sprite', type: 'User' },
+            author: { login: 'sprite-elf', type: 'User' },
             commit: {
               message: 'chore: keep old backup',
-              author: { name: 'Diego', date: '2026-12-19T14:00:00-03:00' },
+              author: { name: 'Holiday Elf', date: '2026-12-19T14:00:00-03:00' },
             },
           },
         ]);
@@ -251,10 +251,10 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
       if (target.endsWith(`/commits/${sha1}`)) {
         return makeJson({
           sha: sha1,
-          author: { login: 'diego-sprite', type: 'User' },
+          author: { login: 'sprite-elf', type: 'User' },
           commit: {
             message: 'urgente deploy prod ayuda',
-            author: { name: 'Diego', date: '2026-12-20T03:35:00-03:00' },
+            author: { name: 'Holiday Elf', date: '2026-12-20T03:35:00-03:00' },
           },
           files: [{ filename: 'src/server.js', status: 'modified', additions: 12, deletions: 4, patch: '@@ -1 +1 @@\n+retry()' }],
         });
@@ -262,10 +262,10 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
       if (target.endsWith(`/commits/${sha2}`)) {
         return makeJson({
           sha: sha2,
-          author: { login: 'diego-sprite', type: 'User' },
+          author: { login: 'sprite-elf', type: 'User' },
           commit: {
             message: 'chore: keep old backup',
-            author: { name: 'Diego', date: '2026-12-19T14:00:00-03:00' },
+            author: { name: 'Holiday Elf', date: '2026-12-19T14:00:00-03:00' },
           },
           files: [{ filename: 'src/index_final_final_v2.html', status: 'added', additions: 20, deletions: 0, patch: '+<h1>hi</h1>' }],
         });
@@ -295,7 +295,7 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
     );
 
     assert.equal(report.source, 'github');
-    assert.equal(report.owner, 'diego-sprite');
+    assert.equal(report.owner, 'sprite-elf');
     assert.ok(report.exhibits.length >= 2, `Expected >= 2 exhibits, got ${report.exhibits.length}`);
     assert.equal(report.provenance.audioMode, 'deepgram');
     assert.equal(report.provenance.searchMode, 'pinecone-hybrid');
@@ -317,12 +317,12 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
       match: 'connected',
       connector: {
         gateway_base_url: `http://sprite.internal/v1/gateway/${provider}/conn-2`,
-        account: 'diego-sprite',
+        account: 'sprite-elf',
       },
     });
 
     const priorExhibit = {
-      id: 'fix-eterno--diego-sprite-old-repo--1111111',
+      id: 'fix-eterno--sprite-elf-old-repo--1111111',
       catalogNumber: 'CAT-01',
       wing: 'fix-eterno',
       title: 'Streak of 4 consecutive fixes',
@@ -331,11 +331,11 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
       shameScore: 72,
       curatorNote: 'A choreography of optimism and grit across four retries in legacy code.',
       evidence: {
-        repo: 'diego-sprite/old-repo',
+        repo: 'sprite-elf/old-repo',
         sha: '1'.repeat(40),
         shortSha: '1111111',
-        commitUrl: 'https://github.com/diego-sprite/old-repo/commit/' + '1'.repeat(40),
-        author: 'diego-sprite',
+        commitUrl: 'https://github.com/sprite-elf/old-repo/commit/' + '1'.repeat(40),
+        author: 'sprite-elf',
         date: '2026-12-10T15:00:00-03:00',
         localTime: '15:00',
         subject: 'fix',
@@ -373,13 +373,13 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
 
     const boxStoredMemory = {
       version: 1,
-      owner: 'diego-sprite',
+      owner: 'sprite-elf',
       updatedAt: '2026-12-29T03:00:00.000Z',
       exhibitsById: { [priorExhibit.id]: priorExhibit },
       reposByName: {
-        'diego-sprite/old-repo': {
-          repo: 'diego-sprite/old-repo',
-          url: 'https://github.com/diego-sprite/old-repo',
+        'sprite-elf/old-repo': {
+          repo: 'sprite-elf/old-repo',
+          url: 'https://github.com/sprite-elf/old-repo',
           defaultBranch: 'main',
           commitsInspected: 10,
           lastAuditedAt: '2026-12-29T03:00:00.000Z',
@@ -422,30 +422,30 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
       const method = options.method || 'GET';
 
       // GitHub read endpoints
-      if (method === 'GET' && target.endsWith('/user')) return makeJson({ login: 'diego-sprite' });
+      if (method === 'GET' && target.endsWith('/user')) return makeJson({ login: 'sprite-elf' });
       if (method === 'GET' && target.includes('/user/repos')) {
         return makeJson([
           {
-            full_name: 'diego-sprite/horror-app',
+            full_name: 'sprite-elf/horror-app',
             private: false,
             fork: false,
             archived: false,
             visibility: 'public',
             default_branch: 'main',
-            owner: { login: 'diego-sprite', type: 'User' },
+            owner: { login: 'sprite-elf', type: 'User' },
           },
         ]);
       }
-      if (method === 'GET' && target.includes('/repos/diego-sprite/horror-app/commits?')) {
+      if (method === 'GET' && target.includes('/repos/sprite-elf/horror-app/commits?')) {
         return makeJson([{ sha: shaGhost }]);
       }
       if (method === 'GET' && target.endsWith(`/commits/${shaGhost}`)) {
         return makeJson({
           sha: shaGhost,
-          author: { login: 'diego-sprite', type: 'User' },
+          author: { login: 'sprite-elf', type: 'User' },
           commit: {
             message: 'chore: keep backup file',
-            author: { name: 'Diego', date: '2026-12-30T02:15:00-03:00' },
+            author: { name: 'Holiday Elf', date: '2026-12-30T02:15:00-03:00' },
           },
           files: [{ filename: 'src/app_old.js', status: 'added', additions: 10, deletions: 0, patch: '+// old' }],
         });
@@ -477,7 +477,7 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
         return makeJson(
           {
             number: 99,
-            html_url: 'https://github.com/diego-sprite/horror-app/pull/99',
+            html_url: 'https://github.com/sprite-elf/horror-app/pull/99',
             title: body.title,
             draft: body.draft,
             created_at: '2026-12-30T03:05:00Z',
@@ -528,7 +528,7 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
         stateDir: join(scratch, 'fresh-state'),
         usePartnerConnectors: true,
         proposePr: true,
-        allowPrRepos: ['diego-sprite/horror-app'],
+        allowPrRepos: ['sprite-elf/horror-app'],
       },
       { discover: fakeDiscover, request: fakeRequest },
     );

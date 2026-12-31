@@ -335,28 +335,28 @@ test('detector fix-eterno: detects streaks >= 3 with full SHA trail, elapsed min
     commits: [
       {
         sha: 'a000001000000000000000000000000000000001',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-15T14:00:00-03:00',
         message: 'fix',
         files: [{ path: 'src/pay.mjs', status: 'modified', additions: 4, deletions: 2 }],
       },
       {
         sha: 'a000002000000000000000000000000000000002',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-15T14:12:00-03:00',
         message: 'fix2 typo',
         files: [{ path: 'src/pay.mjs', status: 'modified', additions: 1, deletions: 1 }],
       },
       {
         sha: 'a000003000000000000000000000000000000003',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-15T14:27:00-03:00',
         message: 'ahora sí pls',
         files: [{ path: 'src/pay.mjs', status: 'modified', additions: 3, deletions: 3 }],
       },
       {
         sha: 'a000004000000000000000000000000000000004',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-15T14:45:00-03:00',
         message: 'ups remove console.log',
         files: [
@@ -367,7 +367,7 @@ test('detector fix-eterno: detects streaks >= 3 with full SHA trail, elapsed min
       // Break streak with normal commit
       {
         sha: 'a000005000000000000000000000000000000005',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-16T10:00:00-03:00',
         message: 'feat(receipts): generate structured PDF receipts for completed orders',
         files: [{ path: 'src/receipt.mjs', status: 'added', additions: 60, deletions: 0 }],
@@ -375,14 +375,14 @@ test('detector fix-eterno: detects streaks >= 3 with full SHA trail, elapsed min
       // Negative: only 2 fix commits
       {
         sha: 'a000006000000000000000000000000000000006',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-17T10:00:00-03:00',
         message: 'fix typo',
         files: [{ path: 'README.md', status: 'modified', additions: 1, deletions: 1 }],
       },
       {
         sha: 'a000007000000000000000000000000000000007',
-        author: 'diego',
+        author: 'northpole',
         date: '2026-10-17T10:05:00-03:00',
         message: 'fix again',
         files: [{ path: 'README.md', status: 'modified', additions: 1, deletions: 1 }],
@@ -770,11 +770,11 @@ test('detector boveda-censurada: always critica severity, zero raw secret chars 
 
 test('audioguide & lessons: produce compliant English scripts (~20s, 45-68 words) and actionable lessons for all 6 wings', () => {
   const sampleEvidence = {
-    repo: 'diego/museo-demo',
+    repo: 'northpole/museo-demo',
     sha: 'f1234567890abcdef1234567890abcdef1234567',
     shortSha: 'f123456',
-    commitUrl: 'https://github.com/diego/museo-demo/commit/f1234567890abcdef1234567890abcdef1234567',
-    author: 'diego',
+    commitUrl: 'https://github.com/northpole/museo-demo/commit/f1234567890abcdef1234567890abcdef1234567',
+    author: 'northpole',
     date: '2026-11-14T03:42:18-03:00',
     localTime: '03:42',
     subject: `urgent ${FAKE_GH_TOKEN}`,
@@ -987,7 +987,7 @@ test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY,
 });
 
 test('detectors VII-XII: catch cryptic whispers, Friday/weekend pushes, great purges, dependency avalanches, README mirages, and genesis relics', () => {
-  const repo = 'diego/real-profile';
+  const repo = 'northpole/real-profile';
   const commits = [
     {
       sha: 'a111111111111111111111111111111111111111',

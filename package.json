@@ -1,5 +1,5 @@
 {
-  "name": "museo-de-los-horrores",
+  "name": "coal-and-commits",
   "version": "1.0.0",
   "description": "Coal & Commits: personal holiday curator on a Fly.io Sprite that unwraps your naughtiest public GitHub commits with real evidence, voice audioguides, and engineering lessons.",
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=22.0.0"
   },
   "bin": {
-    "museo-curador": "./curator.mjs"
+    "coal-commits": "./curator.mjs"
   },
   "scripts": {
     "demo": "node curator.mjs demo",

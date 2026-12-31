@@ -1,5 +1,5 @@
 /**
- * Curatorial Audioguide Engine for «El Museo de los Horrores».
+ * Curatorial Audioguide Engine for «Coal & Commits».
  * Supports real Deepgram MP3 audio (<audio>), browser Web Speech API Spanish narration,
  * and automatic timed-transcript fallback so audioguides and Autopilot Tour never hang.
  * Attaches window.MuseoAudio via classic IIFE.

@@ -1,5 +1,5 @@
 /**
- * Client-side hybrid BM25 + Spanish synonym search engine for «El Museo de los Horrores».
+ * Client-side hybrid BM25 + bilingual synonym search engine for «Coal & Commits».
  * Mirrors lib/search.mjs for zero-dependency offline (file://) and HTTP fallback use.
  * Attaches window.MuseoSearch via classic IIFE (no ES modules required).
  */

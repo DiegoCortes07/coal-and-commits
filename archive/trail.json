@@ -1,16 +1,16 @@
 {
   "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-31T00:05:07.302Z",
+  "generatedAt": "2026-12-31T00:19:12.394Z",
   "source": "demo",
-  "owner": "diego-dev",
-  "receiptSha256": "7c0da0131f55e8be8d210d795a919adb3f1818c722ea10947914104c5b5448cc",
+  "owner": "northpole-dev",
+  "receiptSha256": "33a92aba8e76dbef948a003e49ce55aeca8441b5eae63864d0b2d4752bc9f84b",
   "boxArchive": {
     "archived": false,
     "fileId": null,
-    "filename": "museo-dossier-2026-12-31-78def932.json",
-    "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944",
-    "archivedAt": "2026-12-31T00:05:19.216Z"
+    "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
+    "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1",
+    "archivedAt": "2026-12-31T00:19:20.792Z"
   },
   "rounds": [
     {
@@ -29,15 +29,15 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-011e9163.json",
-        "sha256": "011e9163fb6cd5ad16b5bacbb5fa4c6b90757daac305040d5df88751dbabde80"
+        "filename": "museo-dossier-2026-12-31-e5da0090.json",
+        "sha256": "e5da00908c7180ce4b6a409ac10e6c729b60605525dc19a737c4a538e2439830"
       },
-      "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
+      "note": "Round #1 (reproducible demo): forensic audit of northpole-dev/checkout-legacy with secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-31T00:05:07.302Z",
+      "timestamp": "2026-12-31T00:19:12.394Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -50,140 +50,140 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-78def932.json",
-        "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944"
+        "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
+        "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1"
       },
-      "note": "Round #2 (reproducible demo): added diego-dev/holiday-landing, completing all 6 Coal & Commits wings."
+      "note": "Round #2 (reproducible demo): added northpole-dev/holiday-landing, completing the Coal & Commits gallery."
     }
   ],
   "catalog": [
     {
-      "id": "boveda-censurada--diego-dev-checkout-legacy--vault-s-e446486e",
+      "id": "boveda-censurada--northpole-dev-checkout-legacy--vault-s-b29a602c",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "severity": "critica",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "VAULT-SEAL-E446486E",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "VAULT-SEAL-B29A602C",
       "date": "2026-11-12T22:15:00-03:00",
       "redacted": true
     },
     {
-      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-hero-final-v2-css",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-hero-final-v2-css",
       "catalogNumber": "CAT-02",
       "wing": "archivo-inmortal",
       "severity": "alta",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "bb748549112cb65cc6bccd54880cc3cd2628685e",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     },
     {
-      "id": "gran-commit-unico--diego-dev-checkout-legacy--cc2df7b",
+      "id": "gran-commit-unico--northpole-dev-checkout-legacy--62bb60e",
       "catalogNumber": "CAT-03",
       "wing": "gran-commit-unico",
       "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
       "date": "2026-10-14T19:22:00-03:00",
       "redacted": false
     },
     {
-      "id": "fix-eterno--diego-dev-checkout-legacy--9cda14e-streak-6",
+      "id": "fix-eterno--northpole-dev-checkout-legacy--cda540c-streak-6",
       "catalogNumber": "CAT-04",
       "wing": "fix-eterno",
       "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "9cda14e921ea4d361989ef701290a3062359ef51",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
       "date": "2026-11-06T03:42:18-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--diego-dev-checkout-legacy--9cda14e",
+      "id": "madrugada-panico--northpole-dev-checkout-legacy--cda540c",
       "catalogNumber": "CAT-05",
       "wing": "madrugada-panico",
       "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "9cda14e921ea4d361989ef701290a3062359ef51",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
       "date": "2026-11-06T03:42:18-03:00",
       "redacted": false
     },
     {
-      "id": "borrar-y-pegar--diego-dev-holiday-landing--802c06e-double-revert",
+      "id": "borrar-y-pegar--northpole-dev-holiday-landing--0ac1a99-double-revert",
       "catalogNumber": "CAT-06",
       "wing": "borrar-y-pegar",
       "severity": "alta",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "802c06e89fcfa66a1c26540ef4c4081f19281962",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "0ac1a9970f002f0674ae2a9520e35a6854dca962",
       "date": "2026-12-14T15:05:00-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--diego-dev-holiday-landing--fb970fa",
+      "id": "madrugada-panico--northpole-dev-holiday-landing--d55467f",
       "catalogNumber": "CAT-07",
       "wing": "madrugada-panico",
       "severity": "alta",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "fb970faad0d04f5c80994a6f758f62e363ba56e4",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
       "date": "2026-12-19T02:18:40-03:00",
       "redacted": false
     },
     {
-      "id": "mensaje-criptico--diego-dev-checkout-legacy--cc2df7b-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--62bb60e-cryptic",
       "catalogNumber": "CAT-08",
       "wing": "mensaje-criptico",
       "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
       "date": "2026-10-14T19:22:00-03:00",
       "redacted": false
     },
     {
-      "id": "mensaje-criptico--diego-dev-checkout-legacy--85e1331-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--33cc9c0-cryptic",
       "catalogNumber": "CAT-09",
       "wing": "mensaje-criptico",
       "severity": "alta",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "85e133151f1a2d122e82e31dd53799b37ae789e9",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
       "date": "2026-10-21T16:04:00-03:00",
       "redacted": false
     },
     {
-      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-proposal-final-final-v2-",
       "catalogNumber": "CAT-10",
       "wing": "archivo-inmortal",
       "severity": "media",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "bb748549112cb65cc6bccd54880cc3cd2628685e",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     },
     {
-      "id": "fin-de-semana--diego-dev-holiday-landing--fb970fa-weekend",
+      "id": "fin-de-semana--northpole-dev-holiday-landing--d55467f-weekend",
       "catalogNumber": "CAT-11",
       "wing": "fin-de-semana",
       "severity": "media",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "fb970faad0d04f5c80994a6f758f62e363ba56e4",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
       "date": "2026-12-19T02:18:40-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--diego-dev-checkout-legacy--09da2b5-sprint-5",
+      "id": "reliquia-genesis--northpole-dev-checkout-legacy--4e2b0b7-sprint-5",
       "catalogNumber": "CAT-12",
       "wing": "reliquia-genesis",
       "severity": "baja",
-      "repo": "diego-dev/checkout-legacy",
-      "sha": "09da2b5d0f1c27dc0560f4e1e74632792e722294",
+      "repo": "northpole-dev/checkout-legacy",
+      "sha": "4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
       "date": "2026-10-21T16:25:00-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--diego-dev-holiday-landing--193dc89-genesis",
+      "id": "reliquia-genesis--northpole-dev-holiday-landing--3b69b12-genesis",
       "catalogNumber": "CAT-13",
       "wing": "reliquia-genesis",
       "severity": "baja",
-      "repo": "diego-dev/holiday-landing",
-      "sha": "193dc89f67913bd7b229363aee05bccf73272f35",
+      "repo": "northpole-dev/holiday-landing",
+      "sha": "3b69b12f4e2319826a7e957895cdf8a54dd4cda1",
       "date": "2026-12-01T11:30:00-03:00",
       "redacted": false
     }

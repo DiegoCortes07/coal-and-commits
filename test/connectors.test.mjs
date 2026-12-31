@@ -239,7 +239,7 @@ test('discoverSpriteConnector and probeAllConnectors handle connected, offline E
         match: 'connected',
         connector: {
           gateway_base_url: 'http://sprite.internal/v1/gateway/github/conn_gh1',
-          account: 'diego',
+          account: 'northpole',
           secret_should_not_appear: 'ghp_SUPERSECRET_SHOULD_NOT_LEAK',
         },
       }),
@@ -248,7 +248,7 @@ test('discoverSpriteConnector and probeAllConnectors handle connected, offline E
   assert.equal(connected.status, CONNECTOR_STATUS.CONNECTED);
   assert.equal(connected.gatewayBaseUrl, 'http://sprite.internal/v1/gateway/github/conn_gh1');
   assert.equal(connected.connectionPath, '/v1/gateway/github/conn_gh1');
-  assert.equal(connected.account, 'diego');
+  assert.equal(connected.account, 'northpole');
   assert.equal(JSON.stringify(connected).includes('ghp_SUPERSECRET'), false);
 
   const badGateway = discoverSpriteConnector('github', {
@@ -930,7 +930,7 @@ test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline
   assert.equal(loadedEmpty.fileId, null);
 
   // 3. Online: finds coal-commits-memory.json and downloads content
-  const storedMemory = { version: 1, owner: 'diego', rounds: [{ roundId: 'round-001', roundNumber: 1 }], exhibitsById: {} };
+  const storedMemory = { version: 1, owner: 'northpole', rounds: [{ roundId: 'round-001', roundNumber: 1 }], exhibitsById: {} };
   const loadedOnline = await loadMemoryFromBox({
     folderId: '0',
     discover: onlineDiscover,
