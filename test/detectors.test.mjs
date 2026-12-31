@@ -985,3 +985,76 @@ test('redact hardening: catches unquoted .env, JSON keys, AWS_SECRET_ACCESS_KEY,
   assert.ok(redacted.includes('API_KEY=${API_KEY}'));
   assert.ok(redacted.includes('JWT_SECRET=process.env.JWT_SECRET'));
 });
+
+test('detectors VII-XII: catch cryptic whispers, Friday/weekend pushes, great purges, dependency avalanches, README mirages, and genesis relics', () => {
+  const repo = 'diego/real-profile';
+  const commits = [
+    {
+      sha: 'a111111111111111111111111111111111111111',
+      date: '2026-12-10T14:15:00-03:00',
+      subject: 'Initial commit',
+      files: [{ path: 'index.js', status: 'added', additions: 20, deletions: 0 }],
+    },
+    {
+      sha: 'a222222222222222222222222222222222222222',
+      date: '2026-12-11T18:45:00-03:00', // Friday 18:45 local
+      subject: 'ship checkout v2 before weekend',
+      files: [{ path: 'src/checkout.js', status: 'modified', additions: 30, deletions: 5 }],
+    },
+    {
+      sha: 'a333333333333333333333333333333333333333',
+      date: '2026-12-12T15:00:00-03:00',
+      subject: 'wip',
+      files: [{ path: 'src/app.js', status: 'modified', additions: 12, deletions: 3 }],
+    },
+    {
+      sha: 'a444444444444444444444444444444444444444',
+      date: '2026-12-14T11:20:00-03:00',
+      subject: 'remove legacy billing engine',
+      files: [
+        { path: 'src/legacy-a.js', status: 'removed', additions: 0, deletions: 120 },
+        { path: 'src/legacy-b.js', status: 'removed', additions: 0, deletions: 95 },
+      ],
+    },
+    {
+      sha: 'a555555555555555555555555555555555555555',
+      date: '2026-12-15T10:10:00-03:00',
+      subject: 'chore(deps): bump dependencies',
+      files: [
+        { path: 'package.json', status: 'modified', additions: 2, deletions: 2 },
+        { path: 'package-lock.json', status: 'modified', additions: 1450, deletions: 980 },
+      ],
+    },
+    {
+      sha: 'a666666666666666666666666666666666666666',
+      date: '2026-12-16T12:00:00-03:00',
+      subject: 'Update README.md',
+      files: [{ path: 'README.md', status: 'modified', additions: 4, deletions: 1 }],
+    },
+    {
+      sha: 'a777777777777777777777777777777777777777',
+      date: '2026-12-16T12:06:00-03:00',
+      subject: 'Fix badge typo in README.md',
+      files: [{ path: 'README.md', status: 'modified', additions: 1, deletions: 1 }],
+    },
+  ];
+
+  const exhibits = detectExhibitsForRepo({ repo, commits });
+  const wings = new Set(exhibits.map((e) => e.wing));
+
+  for (const expected of [
+    'mensaje-criptico',
+    'fin-de-semana',
+    'gran-purga',
+    'avalancha-deps',
+    'espejismo-docs',
+    'reliquia-genesis',
+  ]) {
+    assert.ok(wings.has(expected), `Expected new wing ${expected} to be detected`);
+  }
+
+  for (const ex of exhibits) {
+    assert.ok(ex.audioguide.script.length >= 120, `Audioguide missing for ${ex.wing}`);
+    assert.ok(ex.lesson.checklist.length >= 3, `Lesson checklist missing for ${ex.wing}`);
+  }
+});
