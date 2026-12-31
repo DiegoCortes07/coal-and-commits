@@ -166,6 +166,7 @@
     tryBusy: false,
     serverLive: false,
     activeGiftSlots: [],
+    openSlotKey: null,
     openedWings: {},
     openedSlots: {},
     sweaterAutoShown: false,
@@ -920,12 +921,29 @@
   // Dialog 1: Unwrapped Gift Storybook (Postcard + Animated Diorama + Dilemma)
   // ---------------------------------------------------------------------------
 
+  function findSlotIndexForDialog(exhibitId, explicitSlotKey) {
+    var slots = state.activeGiftSlots || [];
+    if (!slots.length) return -1;
+    if (explicitSlotKey) {
+      var byKey = slots.findIndex(function (s) { return s.key === explicitSlotKey; });
+      if (byKey >= 0) return byKey;
+    }
+    var byLead = slots.findIndex(function (s) { return s.leadExhibit && s.leadExhibit.id === exhibitId; });
+    if (byLead >= 0) return byLead;
+    return slots.findIndex(function (s) {
+      return s.exhibits && s.exhibits.some(function (item) { return item.id === exhibitId; });
+    });
+  }
+
   function openExhibitDialog(exhibitId, step, explicitSlotKey) {
     var ex = getExhibitById(exhibitId);
     if (!ex) return;
+    var slotIdx = findSlotIndexForDialog(ex.id, explicitSlotKey);
+    var resolvedSlot = slotIdx >= 0 ? state.activeGiftSlots[slotIdx] : null;
     state.openExhibitId = ex.id;
+    state.openSlotKey = resolvedSlot ? resolvedSlot.key : explicitSlotKey || null;
     state.activeStep = step || 'audio';
-    markExhibitSlotOpened(ex, explicitSlotKey);
+    markExhibitSlotOpened(ex, state.openSlotKey);
 
     renderExhibitDialog(ex);
     openDialogById('exhibit-dialog');
@@ -1325,13 +1343,31 @@
       '<button type="button" id="btn-download-svg" class="flat-btn">DOWNLOAD CARD .SVG</button>' +
       '</div></div></details>' +
       '</div>' +
-      '<div class="story-controls">' +
-      '<button type="button" id="dialog-prev">← Previous exhibit</button>' +
-      (areAllGiftsOpened()
-        ? '<button type="button" id="dialog-unveil-sweater" class="sweater-finale-btn">★ UNVEIL MY UGLY SWEATER</button>'
-        : '') +
-      '<button type="button" id="dialog-next">Next exhibit →</button>' +
-      '</div>' +
+      (function () {
+        var slots = state.activeGiftSlots || [];
+        var curSlotIdx = findSlotIndexForDialog(ex.id, state.openSlotKey);
+        var prevLabel = '← Previous gift';
+        var nextLabel = 'Next gift →';
+        if (slots.length > 1 && curSlotIdx >= 0) {
+          var prevSlot = slots[(curSlotIdx - 1 + slots.length) % slots.length];
+          var nextSlot = slots[(curSlotIdx + 1) % slots.length];
+          prevLabel = '← ' + prevSlot.shortTag;
+          nextLabel = nextSlot.shortTag + ' →';
+        }
+        return (
+          '<div class="story-controls">' +
+          '<button type="button" id="dialog-prev">' +
+          escapeHtml(prevLabel) +
+          '</button>' +
+          (areAllGiftsOpened()
+            ? '<button type="button" id="dialog-unveil-sweater" class="sweater-finale-btn">★ UNVEIL MY UGLY SWEATER</button>'
+            : '') +
+          '<button type="button" id="dialog-next">' +
+          escapeHtml(nextLabel) +
+          '</button>' +
+          '</div>'
+        );
+      })() +
       '</section>';
 
     var dioCanvas = document.getElementById('exhibit-canvas');
@@ -1493,6 +1529,21 @@
   }
 
   function stepDialogExhibit(delta) {
+    var slots = state.activeGiftSlots || [];
+    if (slots.length > 0 && state.openExhibitId) {
+      var curSlotIdx = findSlotIndexForDialog(state.openExhibitId, state.openSlotKey);
+      var nextIdx =
+        curSlotIdx >= 0
+          ? (curSlotIdx + delta + slots.length) % slots.length
+          : delta >= 0
+            ? 0
+            : slots.length - 1;
+      var targetSlot = slots[nextIdx];
+      if (targetSlot && targetSlot.leadExhibit) {
+        openExhibitDialog(targetSlot.leadExhibit.id, state.activeStep, targetSlot.key);
+        return;
+      }
+    }
     var list = (state.report && state.report.exhibits) || [];
     if (!list.length || !state.openExhibitId) return;
     var idx = list.findIndex(function (e) { return e.id === state.openExhibitId; });
