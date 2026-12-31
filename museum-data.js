@@ -3,10 +3,10 @@ window.__MUSEO_DATA__ = {
   "version": 1,
   "title": "Coal \u0026 Commits",
   "subtitle": "Santa's Archive of Questionable Git History",
-  "source": "demo",
-  "generatedAt": "2026-12-31T14:30:14.249Z",
-  "owner": "northpole-dev",
-  "receiptSha256": "2906aab1c5283028e270c170e0b539e49eab0e894605f98a5ea878756ccff835",
+  "source": "github",
+  "generatedAt": "2026-12-31T14:51:07.579Z",
+  "owner": "DiegoCortes07",
+  "receiptSha256": "19e47034414601998ceebbddbb3aecb158e46897a5a6b1de978d2dfe6d96b405",
   "wings": [
     {
       "id": "gran-commit-unico",
@@ -130,61 +130,36 @@ window.__MUSEO_DATA__ = {
     }
   ],
   "stats": {
-    "totalExhibits": 13,
-    "totalRepos": 2,
-    "totalCommitsAudited": 15,
-    "totalRounds": 2,
+    "totalExhibits": 48,
+    "totalRepos": 8,
+    "totalCommitsAudited": 234,
+    "totalRounds": 3,
     "redactedSecretsCount": 2,
     "audioGeneratedCount": 0,
     "byWing": {
-      "gran-commit-unico": 1,
-      "fix-eterno": 1,
-      "archivo-inmortal": 2,
-      "madrugada-panico": 2,
-      "borrar-y-pegar": 1,
+      "gran-commit-unico": 0,
+      "fix-eterno": 3,
+      "archivo-inmortal": 0,
+      "madrugada-panico": 11,
+      "borrar-y-pegar": 2,
       "boveda-censurada": 1,
-      "mensaje-criptico": 2,
-      "fin-de-semana": 1,
-      "gran-purga": 0,
-      "avalancha-deps": 0,
-      "espejismo-docs": 0,
-      "reliquia-genesis": 2
+      "mensaje-criptico": 0,
+      "fin-de-semana": 6,
+      "gran-purga": 4,
+      "avalancha-deps": 5,
+      "espejismo-docs": 8,
+      "reliquia-genesis": 8
     },
     "bySeverity": {
       "critica": 1,
-      "alta": 8,
-      "media": 2,
-      "baja": 2
+      "alta": 7,
+      "media": 29,
+      "baja": 11
     },
     "byHour": [
       0,
-      0,
-      2,
-      2,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      1,
-      2,
-      0,
-      2,
-      2,
-      0,
-      0,
-      0,
-      0
-    ],
-    "hourlyAllCommits": [
-      0,
-      0,
+      3,
+      6,
       1,
       1,
       0,
@@ -194,198 +169,302 @@ window.__MUSEO_DATA__ = {
       0,
       0,
       0,
-      1,
-      0,
-      0,
       2,
       2,
+      4,
+      2,
+      2,
+      0,
       5,
       0,
+      4,
+      3,
+      3,
+      9
+    ],
+    "hourlyAllCommits": [
+      14,
+      10,
+      8,
       1,
       1,
+      2,
+      3,
+      2,
       0,
-      0,
-      1,
-      0
+      2,
+      2,
+      4,
+      8,
+      9,
+      12,
+      7,
+      10,
+      7,
+      35,
+      5,
+      21,
+      24,
+      28,
+      19
     ]
   },
   "connectors": {
     "github": {
       "provider": "github",
-      "status": "offline",
-      "gatewayBaseUrl": null,
+      "status": "connected",
+      "gatewayBaseUrl": "http://sprite.internal/v1/gateway/github/…",
       "connectionPath": null,
-      "account": null,
-      "detail": "Local/demo mode without Sprites 2 connection."
+      "account": "DiegoCortes07",
+      "detail": "Sprites 2 connector active via internal gateway."
     },
     "deepgram": {
       "provider": "deepgram",
-      "status": "offline",
+      "status": "available",
       "gatewayBaseUrl": null,
       "connectionPath": null,
       "account": null,
-      "detail": "Audioguides in browser mode (Web Speech + transcript)."
+      "detail": "Connector available in Sprites 2; connect it in the Fly.io dashboard."
     },
     "pinecone": {
       "provider": "pinecone",
-      "status": "offline",
+      "status": "available",
       "gatewayBaseUrl": null,
       "connectionPath": null,
       "account": null,
-      "detail": "Local hybrid BM25 + bilingual synonym search."
+      "detail": "Connector available in Sprites 2; connect it in the Fly.io dashboard."
     },
     "box": {
       "provider": "box",
-      "status": "offline",
-      "gatewayBaseUrl": null,
+      "status": "connected",
+      "gatewayBaseUrl": "http://sprite.internal/v1/gateway/box/…",
       "connectionPath": null,
       "account": null,
-      "detail": "Curatorial trail archived locally at archive/trail.json."
+      "detail": "Sprites 2 connector active via internal gateway."
     }
   },
   "provenance": {
     "zeroTokensOnDisk": true,
-    "commitHoursTimeZone": null,
+    "commitHoursTimeZone": "America/Santiago",
     "gatewayHost": "http://sprite.internal/v1/gateway/*",
     "readOnlyGitHub": true,
     "secretsRedactedBeforePersist": 2,
     "searchMode": "local-hybrid",
     "audioMode": "webspeech-transcript",
-    "archiveMode": "local-trail",
+    "archiveMode": "box",
     "boxArchive": {
-      "archived": false,
-      "filename": "museo-dossier-2026-12-31-66f79328.json",
-      "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c",
-      "archivedAt": "2026-12-31T14:30:17.704Z"
+      "archived": true,
+      "filename": "coal-commits-round-003.json",
+      "sha256": "f80b3c19e2d590bb548f05eab18cf5af1a8117a2689fb65674ea4e8380f26566",
+      "archivedAt": "2026-12-31T14:51:58.092Z"
     },
-    "boxMemory": null,
-    "pineconeSync": null
+    "boxMemory": {
+      "memorySource": "box",
+      "archived": true,
+      "versioned": true,
+      "filename": "coal-commits-memory.json",
+      "sha256": "eb291829eb97fecb0633b7993e15079c3357e5c5088eaa0b062769000f42f043"
+    },
+    "pineconeSync": {
+      "synced": 0,
+      "namespace": "museo-horrores",
+      "mode": "local-fallback"
+    }
   },
   "overnightDispatch": {
-    "wokeAt": "2026-12-31T14:30:14.249Z",
-    "memorySource": "fresh",
-    "reposAudited": 1,
-    "newGiftsCount": 6,
-    "draftPrOpened": {
-      "repo": "northpole-dev/holiday-landing",
-      "branch": "coal-commits/night-fix-ghost-files",
-      "prNumber": null,
-      "prUrl": null,
-      "title": "chore(hygiene): retire 2 ghost file(s) \u0026 guard .gitignore",
-      "isDemoPreview": true
-    },
-    "headline": "Overnight demo round unwrapped 6 new gift(s) and staged Draft PR preview on coal-commits/night-fix-ghost-files.",
+    "wokeAt": "2026-12-31T14:51:07.579Z",
+    "memorySource": "box",
+    "reposAudited": 8,
+    "newGiftsCount": 48,
+    "draftPrOpened": null,
+    "headline": "Nightly round #3 audited 8 repo(s) and unwrapped 48 new gift(s).",
     "steps": [
-      "Hydrated gallery state (fresh) and replayed Round #1 + Round #2.",
-      "Sealed 1 Vault record(s) with opaque VAULT-SEAL IDs (zero clickable secret links).",
-      "Prepared safe-fix Draft PR preview on coal-commits/night-fix-ghost-files for northpole-dev/holiday-landing."
+      "Hydrated 2 prior round(s) from Box cross-night memory.",
+      "Audited 8 repository(ies); detected 48 exhibit(s), 1 of them in the Vault.",
+      "Saved a new version of the cross-night memory in Box."
     ]
   },
   "repos": [
     {
-      "repo": "northpole-dev/checkout-legacy",
-      "url": "https://github.com/northpole-dev/checkout-legacy",
+      "repo": "DiegoCortes07/aether",
+      "url": "https://github.com/DiegoCortes07/aether",
       "defaultBranch": "main",
-      "commitsInspected": 9,
-      "lastAuditedAt": "2026-12-29T03:15:00.000Z",
-      "exhibitsFound": 6
+      "commitsInspected": 40,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 7
     },
     {
-      "repo": "northpole-dev/holiday-landing",
-      "url": "https://github.com/northpole-dev/holiday-landing",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "url": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "defaultBranch": "master",
+      "commitsInspected": 31,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 7
+    },
+    {
+      "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+      "url": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM",
+      "defaultBranch": "master",
+      "commitsInspected": 16,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 4
+    },
+    {
+      "repo": "DiegoCortes07/coal-and-commits",
+      "url": "https://github.com/DiegoCortes07/coal-and-commits",
       "defaultBranch": "main",
-      "commitsInspected": 6,
-      "lastAuditedAt": "2026-12-31T14:30:14.249Z",
-      "exhibitsFound": 6
+      "commitsInspected": 33,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 2
+    },
+    {
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "url": "https://github.com/DiegoCortes07/DiegoCortes07",
+      "defaultBranch": "main",
+      "commitsInspected": 40,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 8
+    },
+    {
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "url": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "defaultBranch": "main",
+      "commitsInspected": 26,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 8
+    },
+    {
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "url": "https://github.com/DiegoCortes07/Hackadisc2026",
+      "defaultBranch": "main",
+      "commitsInspected": 40,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 7
+    },
+    {
+      "repo": "DiegoCortes07/portfolio",
+      "url": "https://github.com/DiegoCortes07/portfolio",
+      "defaultBranch": "main",
+      "commitsInspected": 8,
+      "lastAuditedAt": "2026-12-31T14:51:07.579Z",
+      "exhibitsFound": 4
     }
   ],
   "rounds": [
     {
+      "alreadyCatalogued": 0,
+      "boxArchive": {
+        "archived": true,
+        "fileId": null,
+        "filename": "coal-commits-round-001.json",
+        "sha256": "3df4105e2872869bdbb5fadc442d1f4ef3a953f5cf0dfb938000069c34eca227"
+      },
+      "commitsAudited": 232,
+      "connectorsUsed": [
+        "github",
+        "box"
+      ],
+      "newExhibits": 48,
+      "note": "Round #1: 48 new exhibit(s) added to the Coal \u0026 Commits catalog (0 already catalogued).",
+      "reposInspected": 8,
       "roundId": "round-001",
       "roundNumber": 1,
-      "timestamp": "2026-12-29T03:15:00.000Z",
-      "source": "demo",
-      "reposInspected": 1,
-      "commitsAudited": 9,
-      "newExhibits": 7,
-      "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 7,
-      "connectorsUsed": [
-        "local-git-replay"
-      ],
-      "boxArchive": {
-        "archived": false,
-        "fileId": null,
-        "filename": "museo-dossier-2026-12-31-4ce41c16.json",
-        "sha256": "4ce41c169ec9977599bd141a90234fd562cef9d51f2b9abac9921320c7cf91e0"
-      },
-      "note": "Round #1 (reproducible demo): forensic audit of northpole-dev/checkout-legacy with secrets redacted at ingestion."
+      "source": "github",
+      "timestamp": "2026-12-31T13:47:11.151Z",
+      "totalExhibitsAfter": 48
     },
     {
+      "alreadyCatalogued": 48,
+      "boxArchive": {
+        "archived": true,
+        "fileId": null,
+        "filename": "coal-commits-round-002.json",
+        "sha256": "e2de8d373c46b96c65499cb4b9710f10d1ee10ff1f405ab42b1c3d40aa58b524"
+      },
+      "commitsAudited": 232,
+      "connectorsUsed": [
+        "github",
+        "box"
+      ],
+      "newExhibits": 0,
+      "note": "Round #2: no new exhibits (48 already catalogued exhibit(s) verified).",
+      "reposInspected": 8,
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-31T14:30:14.249Z",
-      "source": "demo",
-      "reposInspected": 1,
-      "commitsAudited": 6,
-      "newExhibits": 6,
+      "source": "github",
+      "timestamp": "2026-12-31T13:50:19.601Z",
+      "totalExhibitsAfter": 48
+    },
+    {
+      "roundId": "round-003",
+      "roundNumber": 3,
+      "timestamp": "2026-12-31T14:51:07.579Z",
+      "source": "github",
+      "reposInspected": 8,
+      "commitsAudited": 234,
+      "newExhibits": 48,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 13,
+      "totalExhibitsAfter": 48,
       "connectorsUsed": [
-        "local-git-replay"
+        "github",
+        "box"
       ],
       "boxArchive": {
-        "archived": false,
+        "archived": true,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-66f79328.json",
-        "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c"
+        "filename": "coal-commits-round-003.json",
+        "sha256": "f80b3c19e2d590bb548f05eab18cf5af1a8117a2689fb65674ea4e8380f26566"
       },
-      "note": "Round #2 (reproducible demo): added northpole-dev/holiday-landing, completing the Coal \u0026 Commits gallery."
+      "note": "Round #3: 48 new exhibit(s) added to the Coal \u0026 Commits catalog (0 already catalogued)."
     }
   ],
-  "warnings": [],
+  "warnings": [
+    "Curation limited to the 8 most recently pushed public repositories.",
+    "Deepgram connector not connected (available); audioguides will use offline browser narration.",
+    "Pinecone connector not connected (available); the local hybrid index will be used."
+  ],
   "exhibits": [
     {
-      "id": "boveda-censurada--sealed--vault-s-8998429a",
+      "id": "boveda-censurada--sealed--vault-s-460d16f4",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
-      "title": "Vault sealed: AWS Access Key",
-      "subtitle": "Redacted at ingestion · 3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File)",
+      "title": "Vault sealed: OpenAI/Anthropic API Key",
+      "subtitle": "Redacted at ingestion · 2 sensitive finding(s) sealed (OpenAI/Anthropic API Key)",
       "severity": "critica",
-      "shameScore": 99,
-      "curatorNote": "This artifact rests behind armored glass and classified tape: 3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File). The label shows no repository, date, message or path, because any of them could lead a visitor to the key. The owner finds the real commit in the private vault file. Rotate the credential first, then clean the history.",
+      "shameScore": 94,
+      "curatorNote": "This artifact rests behind armored glass and classified tape: 2 sensitive finding(s) sealed (OpenAI/Anthropic API Key). The label shows no repository, date, message or path, because any of them could lead a visitor to the key. The owner finds the real commit in the private vault file. Rotate the credential first, then clean the history.",
       "evidence": {
         "repo": "Sealed",
-        "sha": "VAULT-SEAL-8998429A",
-        "shortSha": "SEAL-8998",
+        "sha": "VAULT-SEAL-460D16F4",
+        "shortSha": "SEAL-460D",
         "commitUrl": null,
         "author": "Sealed",
         "date": null,
         "localTime": null,
         "subject": "Commit details sealed",
         "files": [],
-        "excerpt": "Sensitive file: Environment File\nAWS Access Key: [REDACTED · aws-access-key]\nStripe Secret Key: [REDACTED · stripe-key]",
+        "excerpt": "OpenAI/Anthropic API Key: [REDACTED · ai-api-key]\nOpenAI/Anthropic API Key: [REDACTED · ai-api-key]",
         "relatedCommits": [],
         "redacted": true,
-        "redactionSummary": "3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File)",
+        "redactionSummary": "2 sensitive finding(s) sealed (OpenAI/Anthropic API Key)",
         "vaultSealed": true
       },
       "metrics": {
         "secretFindingsCount": 2,
-        "sensitiveFilesCount": 1,
-        "ruleTypesCount": 3
+        "sensitiveFilesCount": 0,
+        "ruleTypesCount": 1
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 21,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Restricted access: you are standing before The Redacted Vault. Our curator flagged 3 sensitive findings and sealed the rest: the repository, the date, and the file stay off this label. No raw value was ever stored or spoken in this recording. Curator's lesson: rotate exposed credentials immediately, scrub your Git history, and enable secret scanning before every push.",
+        "script": "Restricted access: you are standing before The Redacted Vault. Our curator flagged 2 sensitive findings and sealed the rest: the repository, the date, and the file stay off this label. No raw value was ever stored or spoken in this recording. Curator's lesson: rotate exposed credentials immediately, scrub your Git history, and enable secret scanning before every push.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Rotate first, scrub Git history, and block leaks at pre-commit",
-        "summary": "The Redacted Vault caught 3 credential or sensitive-file finding(s), redacted at ingestion. Any secret that touched Git must be treated as compromised even if deleted later.",
+        "summary": "The Redacted Vault caught 2 credential or sensitive-file finding(s), redacted at ingestion. Any secret that touched Git must be treated as compromised even if deleted later.",
         "whyItMatters": "Automated scanners scrape public repositories within seconds of a push; leaking credentials or `.env` files exposes cloud accounts, databases, and billing.",
         "targets": [
           "Sealed in the private vault file"
@@ -425,286 +504,206 @@ window.__MUSEO_DATA__ = {
         "redacted",
         "secrets",
         "vault-sealed",
-        "aws-access-key",
-        "stripe-secret-key",
-        "sensitive-env-file"
+        "openai-key"
       ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
-    },
-    {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-hero-final-v2-css",
-      "catalogNumber": "CAT-02",
-      "wing": "archivo-inmortal",
-      "title": "Ghost copy \"hero_final_v2.css\"",
-      "subtitle": "2 ghost file(s) coexisting in a cluster of 3 variants",
-      "severity": "alta",
-      "shameScore": 91,
-      "curatorNote": "Git was invented in 2005 to version files without renaming them, yet \"hero_final_v2.css\" decided not to take chances. In the same directory, 3 sibling variants coexist (hero.css, hero_final_v2.css, hero_old.css), multiplying the odds of editing the wrong file. A clean git rm sweep will restore peace to the folder.",
-      "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-        "shortSha": "1f63f30",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-        "author": "northpole-dev",
-        "date": "2026-12-09T18:45:00-03:00",
-        "localTime": "18:45",
-        "subject": "chore(assets): keep backup versions of hero and proposal",
-        "files": [
-          "styles/hero_final_v2.css",
-          "styles/hero_old.css"
-        ],
-        "excerpt": "Ghost files: styles/hero_final_v2.css, styles/hero_old.css. Detected cluster (3): styles/hero.css, styles/hero_final_v2.css, styles/hero_old.css.",
-        "relatedCommits": [
-          {
-            "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
-            "shortSha": "fbf76c4",
-            "subject": "feat(landing): initial holiday campaign page",
-            "date": "2026-12-01T11:30:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e"
-          },
-          {
-            "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-            "shortSha": "1f63f30",
-            "subject": "chore(assets): keep backup versions of hero and proposal",
-            "date": "2026-12-09T18:45:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2"
-          }
-        ],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "hauntedFilesCount": 2,
-        "siblingClusterSize": 3,
-        "patternsMatchedCount": 2
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 21,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Pause before The File That Never Sleeps. On December 9, 2026, in holiday-landing, hero_final_v2.css appeared alongside 3 sibling variants in the project. Git has preserved every revision since two thousand five, yet the fear of deleting old code left duplicates haunting the folder. Curator's lesson: keep one source of truth, remove stale backups, and trust your version history.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Trust Git history and retire ghost backup files",
-        "summary": "Detected 3 sibling variants or ghost copies (styles/hero_final_v2.css, styles/hero_old.css). Consolidate onto one source of truth and let Git archive previous revisions.",
-        "whyItMatters": "Keeping `_old`, `_backup`, or `_final_final_v2` copies invites edits to the wrong file, phantom bugs in production, and extra cognitive load for teammates.",
-        "targets": [
-          "styles/hero_final_v2.css",
-          "styles/hero_old.css"
-        ],
-        "commands": [
-          "git log --stat -- styles/hero_final_v2.css",
-          "git rm styles/hero_final_v2.css styles/hero_old.css",
-          "git tag archive/backup-before-cleanup \u0026\u0026 git status"
-        ],
-        "checklist": [
-          {
-            "id": "arc-1",
-            "text": "Run `git diff --no-index` between the live file and styles/hero_final_v2.css to confirm no unique logic is lost."
-          },
-          {
-            "id": "arc-2",
-            "text": "Create a lightweight Git tag if you want a quick bookmark instead of duplicating files in the tree."
-          },
-          {
-            "id": "arc-3",
-            "text": "Remove obsolete `_final`, `_old`, `_bak`, `_copy`, and `_v2` duplicates with `git rm`."
-          },
-          {
-            "id": "arc-4",
-            "text": "Update `.gitignore` so `.bak`, `.orig`, and `.tmp` files never enter the index again."
-          }
-        ],
-        "guardrail": "Add a CI filename lint rule and `.gitignore` entries blocking `*final_final*`, `*_old*`, `*_backup*`, `*_copy*`, `*.bak`, and `*.orig`."
-      },
-      "tags": [
-        "archivo-inmortal",
-        "ghost-copy",
-        "file-hygiene",
-        "suffix-version",
-        "suffix-old"
-      ],
-      "firstCataloguedRound": 2,
+      "firstCataloguedRound": 3,
       "isNewThisRound": true,
       "fixProposal": {
-        "status": "demo-preview",
-        "isDemoPreview": true,
-        "branch": "coal-commits/night-fix-ghost-files",
-        "title": "chore(hygiene): retire 2 ghost file(s) \u0026 guard .gitignore",
-        "summary": "Removes 2 unreferenced ghost copy file(s) (styles/hero_final_v2.css, styles/hero_old.css) and adds backup-suffix rules to .gitignore.",
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/vault-guard-a69e6fb5",
+        "title": "security(vault-guard): ignore secret files \u0026 add secret-guard CI workflow",
+        "summary": "Adds .env/*.pem/*.key/credentials.json rules to .gitignore and installs .github/workflows/secret-guard.yml (never touches Git history or quotes secrets).",
         "filesChanged": [
-          "styles/hero_final_v2.css",
-          "styles/hero_old.css",
-          ".gitignore"
+          ".gitignore",
+          ".github/workflows/secret-guard.yml"
         ],
-        "diffPreview": "diff --git a/styles/hero_final_v2.css b/styles/hero_final_v2.css\ndeleted file mode 100644\n--- a/styles/hero_final_v2.css\n+++ /dev/null\n@@ -1 +0,0 @@\n-// Ghost copy removed cleanly by Coal \u0026 Commits (styles/hero_final_v2.css)\n\ndiff --git a/styles/hero_old.css b/styles/hero_old.css\ndeleted file mode 100644\n--- a/styles/hero_old.css\n+++ /dev/null\n@@ -1 +0,0 @@\n-// Ghost copy removed cleanly by Coal \u0026 Commits (styles/hero_old.css)\n\ndiff --git a/.gitignore b/.gitignore\nnew file mode 100644\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,7 @@\n+# Coal \u0026 Commits: prevent ghost backup files from entering Git\n+*_old.*\n+*_final_v2.*\n+*_final_final*\n+*_backup.*\n+*.bak\n+*.orig",
+        "diffPreview": "diff --git a/.gitignore b/.gitignore\nnew file mode 100644\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,7 @@\n+# Coal \u0026 Commits Vault Guard: never commit credentials or private keys\n+.env\n+.env.*\n+!.env.example\n+*.pem\n+*.key\n+credentials.json\n\ndiff --git a/.github/workflows/secret-guard.yml b/.github/workflows/secret-guard.yml\nnew file mode 100644\n--- /dev/null\n+++ b/.github/workflows/secret-guard.yml\n@@ -0,0 +1,22 @@\n+name: Coal \u0026 Commits Secret Guard\n+\n+on:\n+  push:\n+  pull_request:\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  secret-scan:\n+    name: Block accidental secrets\n+    runs-on: ubuntu-latest\n+    steps:\n+      - name: Checkout repository\n+        uses: actions/checkout@v4\n+        with:\n+          fetch-depth: 0\n+      - name: Scan with Gitleaks\n+        uses: gitleaks/gitleaks-action@v2\n+        env:\n+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
         "prNumber": null,
         "prUrl": null
       }
     },
     {
-      "id": "gran-commit-unico--northpole-dev-checkout-legacy--107c152",
-      "catalogNumber": "CAT-03",
-      "wing": "gran-commit-unico",
-      "title": "Monolith \"update\" across 10 files",
-      "subtitle": "470 lines changed (+470/-0) with zero context",
+      "id": "gran-purga--diegocortes07-frontend-proyecto-solucion--21da0d1-purge",
+      "catalogNumber": "CAT-02",
+      "wing": "gran-purga",
+      "title": "The Great Purge: -770 lines erased",
+      "subtitle": "18 file(s) removed (+1485/-770)",
       "severity": "alta",
-      "shameScore": 91,
-      "curatorNote": "A true work of brutalist engineering: 10 files and 470 lines packed behind the cryptic inscription \"update\". Anyone running git bisect through 107c152 will discover the entire season finale shipped in one episode. We admire the nerve, though Santa prefers atomic commits next holiday.",
+      "shameScore": 100,
+      "curatorNote": "Sweet catharsis in 21da0d1: \"feat: Biblioteca y interfaz de usuario (layout) actualizados\" wiped out 770 lines and retired 18 file(s). Deleting dead code is one of engineering's purest joys — right until an undocumented script asks where that helper went.",
       "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-        "shortSha": "107c152",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-        "author": "northpole-dev",
-        "date": "2026-10-14T19:22:00-03:00",
-        "localTime": "19:22",
-        "subject": "update",
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "21da0d1483bd4cf4f399ebc0c930abcaf3aee599",
+        "shortSha": "21da0d1",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/21da0d1483bd4cf4f399ebc0c930abcaf3aee599",
+        "author": "DiegoCortes07",
+        "date": "2025-12-03T23:22:43-03:00",
+        "localTime": "23:22",
+        "subject": "feat: Biblioteca y interfaz de usuario (layout) actualizados",
         "files": [
-          "src/legacy/module_1.js",
-          "src/legacy/module_10.js",
-          "src/legacy/module_2.js",
-          "src/legacy/module_3.js",
-          "src/legacy/module_4.js",
-          "src/legacy/module_5.js",
-          "src/legacy/module_6.js",
-          "src/legacy/module_7.js",
-          "src/legacy/module_8.js",
-          "src/legacy/module_9.js"
+          "assets/images/android-icon-background.png",
+          "assets/images/android-icon-foreground.png",
+          "assets/images/android-icon-monochrome.png",
+          "assets/images/favicon.png",
+          "assets/images/icon.png",
+          "assets/images/partial-react-logo.png",
+          "assets/images/sound-icon.png",
+          "assets/images/splash-icon.png",
+          "components/external-link.tsx",
+          "components/haptic-tab.tsx",
+          "components/hello-wave.tsx",
+          "components/parallax-scroll-view.tsx"
         ],
-        "excerpt": "Commit 107c152 (\"update\"): 10 files, +470/-0. Sample: src/legacy/module_1.js (+47/-0), src/legacy/module_10.js (+47/-0), src/legacy/module_2.js (+47/-0), src/legacy/module_3.js (+47/-0), src/legacy/module_4.js (+47/-0).",
+        "excerpt": "Commit 21da0d1 (\"feat: Biblioteca y interfaz de usuario (layout) actualizados\"): +1485/-770 lines across 42 file(s).",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
       },
       "metrics": {
-        "filesChanged": 10,
-        "additions": 470,
-        "deletions": 0,
-        "totalLines": 470,
-        "subjectLength": 6
+        "additions": 1485,
+        "deletions": 770,
+        "netDeleted": 0,
+        "removedFilesCount": 18
       },
       "audioguide": {
         "language": "en",
-        "estimatedSeconds": 20,
+        "estimatedSeconds": 22,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to The Grand Monolith wing. In checkout-legacy, on October 14, 2026, a single push bundled 10 files and 470 lines under a nearly silent message: \"update\". When everything ships in one giant block, nobody can review or revert without holding their breath. Curator's lesson: split work into atomic commits and always explain the why.",
+        "script": "Behold The Great Purge. On December 3, 2025, in Frontend_Proyecto_Soluciones_Moviles, a single bold sweep erased 770 lines around android-icon-background.png, trimming far more code than it added. Deleting dead code is healthy, yet sweeping purges without a safety net can silently break forgotten callers. Curator's lesson: run a clean reference audit and smoke test suite before celebrating a giant red diff.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
-        "title": "Atomic commits and intentional messages (Conventional Commits)",
-        "summary": "Commit 107c152 packed 10 file(s) and 470 lines behind a cryptic subject. Split independent changes with interactive staging and document the why before pushing.",
-        "whyItMatters": "Monolithic commits without context break git bisect, stall code reviews, and turn a simple revert into high-risk surgery.",
+        "title": "Celebrate clean deletions — with reference checks and smoke tests",
+        "summary": "Commit 21da0d1 removed 770 lines from DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. Deleting dead code improves maintainability as long as callers, exports, and tests are verified first.",
+        "whyItMatters": "Large deletions feel cathartic, but missing a dynamic import, CLI flag, or config consumer can cause silent runtime failures.",
         "targets": [
-          "src/legacy/module_1.js",
-          "src/legacy/module_10.js",
-          "src/legacy/module_2.js",
-          "src/legacy/module_3.js",
-          "src/legacy/module_4.js",
-          "src/legacy/module_5.js"
+          "assets/images/android-icon-background.png",
+          "assets/images/android-icon-foreground.png",
+          "assets/images/android-icon-monochrome.png",
+          "assets/images/favicon.png",
+          "assets/images/icon.png",
+          "assets/images/partial-react-logo.png"
         ],
         "commands": [
-          "git show --stat 107c152",
-          "git add -p",
-          "git log -n 5 --oneline -- src/legacy/module_1.js"
+          "git show --stat 21da0d1",
+          "git diff 21da0d1~1 21da0d1 --summary",
+          "git grep -n \"deprecated-symbol\" || true"
         ],
         "checklist": [
           {
-            "id": "gcu-1",
-            "text": "Audit the blast radius of 107c152 and separate refactors, styling, and business logic in future PRs."
+            "id": "pur-1",
+            "text": "Search across the repo (and docs/CI scripts) for any remaining references to deleted files or exports."
           },
           {
-            "id": "gcu-2",
-            "text": "Use `git add -p` to stage only hunks belonging to a single logical intent."
+            "id": "pur-2",
+            "text": "Run the full test suite and build check immediately after large cleanups."
           },
           {
-            "id": "gcu-3",
-            "text": "Adopt `type(scope): imperative summary` with the rationale documented in the commit body."
-          },
-          {
-            "id": "gcu-4",
-            "text": "Set a soft PR size guardrail (~300–400 changed lines) with automated CI nudges."
+            "id": "pur-3",
+            "text": "Note in the commit body why the removed code is safe to retire."
           }
         ],
-        "guardrail": "Add a `commit-msg` hook (or CI check) rejecting generic messages (`wip`, `update`, `changes`, `fix`) and flagging PRs above 400 modified lines."
+        "guardrail": "Keep dead-code purges in their own dedicated PR separate from feature edits so reviewers can verify nothing active was dropped."
       },
       "tags": [
-        "gran-commit-unico",
-        "monolith",
-        "vague-message",
-        "blast-radius"
+        "gran-purga",
+        "deletion",
+        "purge",
+        "cleanup"
       ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-gran-purga-02b38377",
+        "title": "chore(guardrail): add tailored PR checklist (gran-purga)",
+        "summary": "Adds .github/pull_request_template.md tailored to gran-purga covering assets/images/android-icon-background.png, assets/images/android-icon-foreground.png.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles` (assets/images/android-icon-background.png, assets/images/android-icon-foreground.png, assets/images/android-icon-monochrome.png, assets/images/favicon.png).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
-      "id": "fix-eterno--northpole-dev-checkout-legacy--3f9d1a4-streak-6",
-      "catalogNumber": "CAT-04",
+      "id": "fix-eterno--diegocortes07-aether--2e794f1-streak-6",
+      "catalogNumber": "CAT-03",
       "wing": "fix-eterno",
       "title": "Streak of 6 consecutive fixes",
-      "subtitle": "6 retries in 22298 min touching src/cart.js",
+      "subtitle": "6 retries in 37 min touching docs/aether-chat-processes.md",
       "severity": "alta",
-      "shameScore": 90,
-      "curatorNote": "A choreography of optimism and grit: 6 back-to-back commits trying to tame the exact same issue in just 22298 minutes. Each subject reads a little more desperate than the last while src/cart.js absorbed patch after patch. Running tests locally and squashing the branch would have spared the log a few gray hairs.",
+      "shameScore": 95,
+      "curatorNote": "A choreography of optimism and grit: 6 back-to-back commits trying to tame the exact same issue in just 37 minutes. Each subject reads a little more desperate than the last while docs/aether-chat-processes.md absorbed patch after patch. Running tests locally and squashing the branch would have spared the log a few gray hairs.",
       "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-        "shortSha": "3f9d1a4",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-        "author": "northpole-dev",
-        "date": "2026-11-06T03:42:18-03:00",
-        "localTime": "03:42",
-        "subject": "urgent prod crash help pls work",
+        "repo": "DiegoCortes07/aether",
+        "sha": "2e794f1df48078caa932dfc1520459bbbff12cda",
+        "shortSha": "2e794f1",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/2e794f1df48078caa932dfc1520459bbbff12cda",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T23:12:28-03:00",
+        "localTime": "23:12",
+        "subject": "fix(git): prepare divergent local merges without running installed LFS filters",
         "files": [
-          "src/cart.js"
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs",
+          "src-tauri/src/aether/compute/auto/chat/tests.rs",
+          "src-tauri/src/aether/dispatch/tools_tests.rs",
+          "src-tauri/src/aether/native_schemas.rs",
+          "src-tauri/src/aether/native_tools.rs",
+          "src-tauri/src/aether/processes/git.rs",
+          "src-tauri/src/aether/processes/git/merge.rs",
+          "src-tauri/src/aether/processes/routing.rs",
+          "src-tauri/src/aether/processes/routing/tests.rs",
+          "src-tauri/src/aether/tests.rs"
         ],
-        "excerpt": "Full sequence (6 commits): 8e2d2db \"fix\" → 446ad4e \"fix2\" → 4fdfa58 \"again\" → 7d002fb \"pls work\" → 2d720e9 \"typo\" → 3f9d1a4 \"urgent prod crash help pls work\".",
+        "excerpt": "Full sequence (6 commits): 6eb72e5 \"fix(chat): distinguish code defects from failed commands when routing tasks\" → 1b206c3 \"fix(claude): recognize canonical local drive paths without allowing UNC targets\" → c417784 \"fix(tui): describe file, command and cancellation activity in the chat\" → bf20aa2 \"fix(chat): fit agent guidance and the complete toolbox in compact model budgets\" → 2b7aba0 \"fix(compute): reconcile VM slots and job rows after refreshing status\" → 2e794f1 \"fix(git): prepare divergent local merges without running installed LFS filters\".",
         "relatedCommits": [
           {
-            "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
-            "shortSha": "8e2d2db",
-            "subject": "fix",
-            "date": "2026-10-21T16:04:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138"
+            "sha": "6eb72e5d6c10ef0afdfd80586c827e128ff2e700",
+            "shortSha": "6eb72e5",
+            "subject": "fix(chat): distinguish code defects from failed commands when routing tasks",
+            "date": "2026-12-30T22:35:03-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/6eb72e5d6c10ef0afdfd80586c827e128ff2e700"
           },
           {
-            "sha": "446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14",
-            "shortSha": "446ad4e",
-            "subject": "fix2",
-            "date": "2026-10-21T16:09:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14"
+            "sha": "1b206c3c98e207e95571e94816ea3a2a9a172660",
+            "shortSha": "1b206c3",
+            "subject": "fix(claude): recognize canonical local drive paths without allowing UNC targets",
+            "date": "2026-12-30T22:35:09-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/1b206c3c98e207e95571e94816ea3a2a9a172660"
           },
           {
-            "sha": "4fdfa5836d717e4d01caaf9c8c4d005f979d55dd",
-            "shortSha": "4fdfa58",
-            "subject": "again",
-            "date": "2026-10-21T16:14:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4fdfa5836d717e4d01caaf9c8c4d005f979d55dd"
+            "sha": "c417784daffd69f3c28f6da3e9b7bee81c15ce06",
+            "shortSha": "c417784",
+            "subject": "fix(tui): describe file, command and cancellation activity in the chat",
+            "date": "2026-12-30T22:35:20-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/c417784daffd69f3c28f6da3e9b7bee81c15ce06"
           },
           {
-            "sha": "7d002fb6a04e09064d8f16b8611c48809cfda933",
-            "shortSha": "7d002fb",
-            "subject": "pls work",
-            "date": "2026-10-21T16:19:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/7d002fb6a04e09064d8f16b8611c48809cfda933"
+            "sha": "bf20aa2e1094807f092106a7ccb3a96e92cb4d75",
+            "shortSha": "bf20aa2",
+            "subject": "fix(chat): fit agent guidance and the complete toolbox in compact model budgets",
+            "date": "2026-12-30T22:38:56-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/bf20aa2e1094807f092106a7ccb3a96e92cb4d75"
           },
           {
-            "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
-            "shortSha": "2d720e9",
-            "subject": "typo",
-            "date": "2026-10-21T16:25:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2"
+            "sha": "2b7aba0c935434d7d9c2b231c034b82d7fec71b6",
+            "shortSha": "2b7aba0",
+            "subject": "fix(compute): reconcile VM slots and job rows after refreshing status",
+            "date": "2026-12-30T22:39:54-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/2b7aba0c935434d7d9c2b231c034b82d7fec71b6"
           },
           {
-            "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-            "shortSha": "3f9d1a4",
-            "subject": "urgent prod crash help pls work",
-            "date": "2026-11-06T03:42:18-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb"
+            "sha": "2e794f1df48078caa932dfc1520459bbbff12cda",
+            "shortSha": "2e794f1",
+            "subject": "fix(git): prepare divergent local merges without running installed LFS filters",
+            "date": "2026-12-30T23:12:28-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/2e794f1df48078caa932dfc1520459bbbff12cda"
           }
         ],
         "redacted": false,
@@ -712,29 +711,34 @@ window.__MUSEO_DATA__ = {
       },
       "metrics": {
         "streakLength": 6,
-        "elapsedMinutes": 22298,
-        "thrashedFilesCount": 1,
+        "elapsedMinutes": 37,
+        "thrashedFilesCount": 0,
         "totalCommitsInStreak": 6
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 22,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Step up to The Eternal Fix. On November 6, 2026, in checkout-legacy, the log chained 6 consecutive retries in 372 hours touching cart.js, turning commit messages into a live cry for help. Treating your remote repository like a compiler floods the history and buries the root cause. Curator's lesson: run fast tests locally and squash your trials before you push.",
+        "script": "Step up to The Eternal Fix. On December 30, 2026, in aether, the log chained 6 consecutive retries in 37 minutes touching aether-chat-processes.md, turning commit messages into a live cry for help. Treating your remote repository like a compiler floods the history and buries the root cause. Curator's lesson: run fast tests locally and squash your trials before you push.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Validate locally and squash retry chains before pushing",
-        "summary": "northpole-dev/checkout-legacy recorded 6 consecutive fix commits in 22298 minutes. Verify fixes locally with fast targeted tests and autosquash noise before sharing your branch.",
+        "summary": "DiegoCortes07/aether recorded 6 consecutive fix commits in 37 minutes. Verify fixes locally with fast targeted tests and autosquash noise before sharing your branch.",
         "whyItMatters": "Using the remote repository or CI as a compiler pollutes git log, burns pipeline minutes, and obscures the true root cause of a defect.",
         "targets": [
-          "src/cart.js"
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs",
+          "src-tauri/src/aether/compute/auto/chat/tests.rs",
+          "src-tauri/src/aether/dispatch/tools_tests.rs",
+          "src-tauri/src/aether/native_schemas.rs"
         ],
         "commands": [
-          "git log -n 6 --oneline 3f9d1a4",
-          "git rebase -i --autosquash 3f9d1a4~6",
-          "git commit --fixup=3f9d1a4"
+          "git log -n 6 --oneline 2e794f1",
+          "git rebase -i --autosquash 2e794f1~6",
+          "git commit --fixup=2e794f1"
         ],
         "checklist": [
           {
@@ -751,7 +755,7 @@ window.__MUSEO_DATA__ = {
           },
           {
             "id": "fix-4",
-            "text": "Review src/cart.js for accumulated band-aid patches and leftover debug code."
+            "text": "Review docs/aether-chat-processes.md for accumulated band-aid patches and leftover debug code."
           }
         ],
         "guardrail": "Wire a `pre-push` hook running fast unit tests and enable Squash \u0026 Merge on pull requests to keep the main branch readable."
@@ -762,164 +766,237 @@ window.__MUSEO_DATA__ = {
         "retries",
         "history-noise"
       ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fix-eterno-f78cebdf",
+        "title": "chore(guardrail): add tailored PR checklist (fix-eterno)",
+        "summary": "Adds .github/pull_request_template.md tailored to fix-eterno covering docs/aether-chat-processes.md, src-tauri/src/aether.rs.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Local Verification \u0026 Squash Guardrail\n+\n+Triggered by consecutive retry commits touching `docs/aether-chat-processes.md, src-tauri/src/aether.rs, src-tauri/src/aether/compute/auto/chat.rs, src-tauri/src/aether/compute/auto/chat/tests.rs` in `DiegoCortes07/aether`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Targeted tests and linter passed locally before pushing.\n+- [ ] Trial commits (`fix2`, `typo`, `pls work`) were squashed or marked for Squash \u0026 Merge.\n+- [ ] Regression test added for the root cause.",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
-      "id": "madrugada-panico--northpole-dev-checkout-legacy--3f9d1a4",
-      "catalogNumber": "CAT-05",
-      "wing": "madrugada-panico",
-      "title": "Late-night commit at 03:42 (-03:00)",
-      "subtitle": "Panic signals detected (urgent, prod, help) in the dead of night",
+      "id": "fix-eterno--diegocortes07-aether--dce9828-streak-5",
+      "catalogNumber": "CAT-04",
+      "wing": "fix-eterno",
+      "title": "Streak of 5 consecutive fixes",
+      "subtitle": "5 consecutive retries in git history",
       "severity": "alta",
-      "shameScore": 90,
-      "curatorNote": "At 03:42 local time (-03:00), northpole-dev pushed \"urgent prod crash help pls work\" to northpole-dev/checkout-legacy. Urgency signals (urgent, prod, help) confirm the elevated heart rate of the moment. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "shameScore": 95,
+      "curatorNote": "A choreography of optimism and grit: 5 back-to-back commits trying to tame the exact same issue. Each subject reads a little more desperate than the last while docs/aether-chat-processes.md absorbed patch after patch. Running tests locally and squashing the branch would have spared the log a few gray hairs.",
       "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-        "shortSha": "3f9d1a4",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-        "author": "northpole-dev",
-        "date": "2026-11-06T03:42:18-03:00",
-        "localTime": "03:42",
-        "subject": "urgent prod crash help pls work",
+        "repo": "DiegoCortes07/aether",
+        "sha": "dce9828a8afd4904776e71ec4695865d8098397d",
+        "shortSha": "dce9828",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/dce9828a8afd4904776e71ec4695865d8098397d",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T18:37:06-03:00",
+        "localTime": "18:37",
+        "subject": "fix(tui): keep what the user reads when a turn opens by itself",
         "files": [
-          "src/deploy/hotfix-gateway.js"
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs",
+          "src-tauri/src/aether/compute/auto/chat/tests.rs",
+          "src-tauri/src/aether/dispatch/tools.rs",
+          "src-tauri/src/aether/native_turn.rs",
+          "src-tauri/src/aether/waits.rs",
+          "src-tauri/src/aether/waits/tests.rs",
+          "src-tauri/src/aether/waits/wait_for.rs"
         ],
-        "excerpt": "Author local clock: 03:42 (-03:00) on 2026-11-06. Message: \"urgent prod crash help pls work\".",
-        "relatedCommits": [],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "localHour": 3,
-        "localMinute": 42,
-        "localTime": "03:42",
-        "timezoneOffset": "-03:00",
-        "panicKeywordCount": 5,
-        "totalLines": 2
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 20,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to the 3 AM Panic wing. On November 6, 2026, at 03:42 local time, someone pushed changes to checkout-legacy touching hotfix-gateway.js while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
-        "summary": "Commit 3f9d1a4 was authored at 03:42 local time in northpole-dev/checkout-legacy. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
-        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
-        "targets": [
-          "src/deploy/hotfix-gateway.js"
-        ],
-        "commands": [
-          "git show 3f9d1a4",
-          "git revert --no-edit 3f9d1a4",
-          "git log --since=\"1 day ago\" --stat -- src/deploy/hotfix-gateway.js"
-        ],
-        "checklist": [
-          {
-            "id": "mad-1",
-            "text": "Perform a fresh daylight code review over the complete diff of 3f9d1a4."
-          },
-          {
-            "id": "mad-2",
-            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
-          },
-          {
-            "id": "mad-3",
-            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
-          },
-          {
-            "id": "mad-4",
-            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
-          }
-        ],
-        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
-      },
-      "tags": [
-        "madrugada-panico",
-        "late-night",
-        "3am",
-        "panic"
-      ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
-    },
-    {
-      "id": "borrar-y-pegar--northpole-dev-holiday-landing--8f48be8-double-revert",
-      "catalogNumber": "CAT-06",
-      "wing": "borrar-y-pegar",
-      "title": "Double backflip: Revert of a Revert",
-      "subtitle": "Round-trip on \"feat(snow): add holiday snow engine\" in 33 min",
-      "severity": "alta",
-      "shameScore": 86,
-      "curatorNote": "The classic production pendulum: first \"feat(snow): add holiday snow engine\" was reverted in 6a41995, and 33 minutes later the revert itself was reverted in 8f48be8. Trapeze choreography that a preview branch would have prevented altogether.",
-      "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
-        "shortSha": "8f48be8",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/8f48be8b17aeb47365eb20f721e48a973528c695",
-        "author": "northpole-dev",
-        "date": "2026-12-14T15:05:00-03:00",
-        "localTime": "15:05",
-        "subject": "Revert \"Revert \"feat(snow): add holiday snow engine\"\"",
-        "files": [
-          "src/snow-engine.js"
-        ],
-        "excerpt": "Detected pair: 6a41995 (\"Revert \"feat(snow): add holiday snow engine\"\") → 8f48be8 (\"Revert \"Revert \"feat(snow): add holiday snow engine\"\"\").",
+        "excerpt": "Full sequence (5 commits): 1332c31 \"fix(aether): ask before a turn nobody wrote changes anything\" → 5cbdf88 \"fix(aether): tell a scheduled integration's news in the chat that asked\" → a3c7e91 \"fix(aether): keep what pipelines and encargos launch in the chat that asked\" → 3b97a01 \"fix(aether): keep the answer honest when its extra step fails\" → dce9828 \"fix(tui): keep what the user reads when a turn opens by itself\".",
         "relatedCommits": [
           {
-            "sha": "6a419953a3f702a108da4c4a57546ee01527ab26",
-            "shortSha": "6a41995",
-            "subject": "Revert \"feat(snow): add holiday snow engine\"",
-            "date": "2026-12-14T14:32:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/6a419953a3f702a108da4c4a57546ee01527ab26"
+            "sha": "1332c31be9f04deeb1ffaa12f10953acd9b1c5ee",
+            "shortSha": "1332c31",
+            "subject": "fix(aether): ask before a turn nobody wrote changes anything",
+            "date": "2026-12-30T18:36:59-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/1332c31be9f04deeb1ffaa12f10953acd9b1c5ee"
           },
           {
-            "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
-            "shortSha": "8f48be8",
-            "subject": "Revert \"Revert \"feat(snow): add holiday snow engine\"\"",
-            "date": "2026-12-14T15:05:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/8f48be8b17aeb47365eb20f721e48a973528c695"
+            "sha": "5cbdf8818267aeab8ba88adc0033c1f2bb7d66a9",
+            "shortSha": "5cbdf88",
+            "subject": "fix(aether): tell a scheduled integration's news in the chat that asked",
+            "date": "2026-12-30T18:37:01-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/5cbdf8818267aeab8ba88adc0033c1f2bb7d66a9"
+          },
+          {
+            "sha": "a3c7e914acfeae10e7dc63ce3f34fcf66329f451",
+            "shortSha": "a3c7e91",
+            "subject": "fix(aether): keep what pipelines and encargos launch in the chat that asked",
+            "date": "2026-12-30T18:37:02-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/a3c7e914acfeae10e7dc63ce3f34fcf66329f451"
+          },
+          {
+            "sha": "3b97a01a0beb3fecaebe77f65a1a8200e43aaa20",
+            "shortSha": "3b97a01",
+            "subject": "fix(aether): keep the answer honest when its extra step fails",
+            "date": "2026-12-30T18:37:05-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/3b97a01a0beb3fecaebe77f65a1a8200e43aaa20"
+          },
+          {
+            "sha": "dce9828a8afd4904776e71ec4695865d8098397d",
+            "shortSha": "dce9828",
+            "subject": "fix(tui): keep what the user reads when a turn opens by itself",
+            "date": "2026-12-30T18:37:06-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/dce9828a8afd4904776e71ec4695865d8098397d"
           }
         ],
         "redacted": false,
         "redactionSummary": null
       },
       "metrics": {
-        "pattern": "revert-de-revert",
-        "elapsedMinutes": 33,
-        "resurrectedFilesCount": 1,
-        "deletedLines": 1,
-        "readdedLines": 1
+        "streakLength": 5,
+        "elapsedMinutes": 0,
+        "thrashedFilesCount": 9,
+        "totalCommitsInStreak": 5
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 21,
         "voiceHint": "aura-2-thalia-en",
-        "script": "This display case celebrates Delete, Regret, Paste. On December 14, 2026, in holiday-landing, snow-engine.js swung through a full pendulum of revert after revert in 33 minutes. When we delete and resurrect code without a safety net, history loses clarity and old bugs sneak back in. Curator's lesson: test on short-lived branches and run smoke tests before reverting.",
+        "script": "Step up to The Eternal Fix. On December 30, 2026, in aether, the log chained 5 consecutive retries touching aether-chat-processes.md, turning commit messages into a live cry for help. Treating your remote repository like a compiler floods the history and buries the root cause. Curator's lesson: run fast tests locally and squash your trials before you push.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Validate locally and squash retry chains before pushing",
+        "summary": "DiegoCortes07/aether recorded 5 consecutive fix commits. Verify fixes locally with fast targeted tests and autosquash noise before sharing your branch.",
+        "whyItMatters": "Using the remote repository or CI as a compiler pollutes git log, burns pipeline minutes, and obscures the true root cause of a defect.",
+        "targets": [
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs",
+          "src-tauri/src/aether/compute/auto/chat/tests.rs",
+          "src-tauri/src/aether/dispatch/tools.rs",
+          "src-tauri/src/aether/native_turn.rs"
+        ],
+        "commands": [
+          "git log -n 5 --oneline dce9828",
+          "git rebase -i --autosquash dce9828~5",
+          "git commit --fixup=dce9828"
+        ],
+        "checklist": [
+          {
+            "id": "fix-1",
+            "text": "Reproduce the bug locally and write a focused regression test before editing the fix."
+          },
+          {
+            "id": "fix-2",
+            "text": "Run your linter and targeted tests locally before every `git push`."
+          },
+          {
+            "id": "fix-3",
+            "text": "Fold trial commits (`fix2`, `typo`, `pls work`) with `git rebase -i` or Squash \u0026 Merge on the PR."
+          },
+          {
+            "id": "fix-4",
+            "text": "Review docs/aether-chat-processes.md for accumulated band-aid patches and leftover debug code."
+          }
+        ],
+        "guardrail": "Wire a `pre-push` hook running fast unit tests and enable Squash \u0026 Merge on pull requests to keep the main branch readable."
+      },
+      "tags": [
+        "fix-eterno",
+        "fix-streak",
+        "retries",
+        "history-noise"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fix-eterno-b11bf710",
+        "title": "chore(guardrail): add tailored PR checklist (fix-eterno)",
+        "summary": "Adds .github/pull_request_template.md tailored to fix-eterno covering docs/aether-chat-processes.md, src-tauri/src/aether.rs.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Local Verification \u0026 Squash Guardrail\n+\n+Triggered by consecutive retry commits touching `docs/aether-chat-processes.md, src-tauri/src/aether.rs, src-tauri/src/aether/compute/auto/chat.rs, src-tauri/src/aether/compute/auto/chat/tests.rs` in `DiegoCortes07/aether`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Targeted tests and linter passed locally before pushing.\n+- [ ] Trial commits (`fix2`, `typo`, `pls work`) were squashed or marked for Squash \u0026 Merge.\n+- [ ] Regression test added for the root cause.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "borrar-y-pegar--diegocortes07-aether--7ba2d6a-mass-churn",
+      "catalogNumber": "CAT-05",
+      "wing": "borrar-y-pegar",
+      "title": "Demolition and rebuild (-316 / +244)",
+      "subtitle": "1 file(s) gutted in 356075f and restored 3 commit(s) later",
+      "severity": "alta",
+      "shameScore": 90,
+      "curatorNote": "In 356075f, 316 lines vanished from src-tauri/src/tui/chat/panel/conversation/tests.rs, and just 3 commit(s) later 7ba2d6a pasted 244 lines right back into the same files. A memorable accordion maneuver proving why feature flags beat impulsive scissors.",
+      "evidence": {
+        "repo": "DiegoCortes07/aether",
+        "sha": "7ba2d6af7f581eeec2bacc8c2febef000981c09c",
+        "shortSha": "7ba2d6a",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/7ba2d6af7f581eeec2bacc8c2febef000981c09c",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T20:54:51-03:00",
+        "localTime": "20:54",
+        "subject": "feat(chat): enable local project tools by default and answer diagnostics directly",
+        "files": [
+          "src-tauri/src/tui/chat/panel/conversation/tests.rs"
+        ],
+        "excerpt": "Demolition 356075f (-316/+83) → Rebuild 7ba2d6a (+244/-34) on src-tauri/src/tui/chat/panel/conversation/tests.rs.",
+        "relatedCommits": [
+          {
+            "sha": "356075fe98079bb3f128d81a090d968faf6bc9fd",
+            "shortSha": "356075f",
+            "subject": "refactor(tui): remove plan mode and keep automatic chat as the only mode",
+            "date": "2026-12-30T20:21:38-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/356075fe98079bb3f128d81a090d968faf6bc9fd"
+          },
+          {
+            "sha": "7ba2d6af7f581eeec2bacc8c2febef000981c09c",
+            "shortSha": "7ba2d6a",
+            "subject": "feat(chat): enable local project tools by default and answer diagnostics directly",
+            "date": "2026-12-30T20:54:51-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/7ba2d6af7f581eeec2bacc8c2febef000981c09c"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "pattern": "borrado-y-reagregado-masivo",
+        "elapsedMinutes": 33,
+        "resurrectedFilesCount": 1,
+        "deletedLines": 316,
+        "readdedLines": 244
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "This display case celebrates Delete, Regret, Paste. On December 30, 2026, in aether, tests.rs swung through a full pendulum of mass deletion and restoration in 33 minutes. When we delete and resurrect code without a safety net, history loses clarity and old bugs sneak back in. Curator's lesson: test on short-lived branches and run smoke tests before reverting.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Use short-lived branches, feature flags, and smoke tests before chain-reverting",
-        "summary": "Detected a \"revert-of-revert\" cycle around 8f48be8 in northpole-dev/holiday-landing. Isolate risky experiments on short-lived branches and validate with smoke tests before deleting or restoring large blocks.",
+        "summary": "Detected a \"mass delete-and-restore\" cycle around 7ba2d6a in DiegoCortes07/aether. Isolate risky experiments on short-lived branches and validate with smoke tests before deleting or restoring large blocks.",
         "whyItMatters": "Reverts of reverts and resurrected files scramble git blame provenance, reintroduce fixed bugs, and trigger painful merge conflicts across parallel work.",
         "targets": [
-          "src/snow-engine.js"
+          "src-tauri/src/tui/chat/panel/conversation/tests.rs"
         ],
         "commands": [
-          "git log --oneline --graph -n 10 -- src/snow-engine.js",
-          "git diff 8f48be8~1 8f48be8 --stat",
+          "git log --oneline --graph -n 10 -- src-tauri/src/tui/chat/panel/conversation/tests.rs",
+          "git diff 7ba2d6a~1 7ba2d6a --stat",
           "git switch -c feat/isolated-experiment"
         ],
         "checklist": [
           {
             "id": "byp-1",
-            "text": "Inspect the commit graph of src/snow-engine.js to verify no intermediate fix was dropped during the pendulum swing."
+            "text": "Inspect the commit graph of src-tauri/src/tui/chat/panel/conversation/tests.rs to verify no intermediate fix was dropped during the pendulum swing."
           },
           {
             "id": "byp-2",
@@ -938,400 +1015,183 @@ window.__MUSEO_DATA__ = {
       },
       "tags": [
         "borrar-y-pegar",
-        "revert",
-        "double-revert",
+        "mass-delete",
+        "restoration",
         "pendulum"
       ],
-      "firstCataloguedRound": 2,
-      "isNewThisRound": true
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-borrar-y-pegar-b444b050",
+        "title": "chore(guardrail): add tailored PR checklist (borrar-y-pegar)",
+        "summary": "Adds .github/pull_request_template.md tailored to borrar-y-pegar covering src-tauri/src/tui/chat/panel/conversation/tests.rs.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Smoke Test \u0026 Pendulum Prevention Guardrail\n+\n+Triggered by delete/revert pendulum churn touching `src-tauri/src/tui/chat/panel/conversation/tests.rs` in `DiegoCortes07/aether`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Smoke tests ran on this branch before deleting or restoring critical modules.\n+- [ ] If reverting, the root cause and verification plan before re-landing are documented.\n+- [ ] Feature flag or preview branch considered for risky toggles.",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
-      "id": "madrugada-panico--northpole-dev-holiday-landing--af97397",
+      "id": "gran-purga--diegocortes07-hackadisc2026--875f79a-purge",
+      "catalogNumber": "CAT-06",
+      "wing": "gran-purga",
+      "title": "The Great Purge: -3592 lines erased",
+      "subtitle": "2 file(s) removed (+501/-3592)",
+      "severity": "alta",
+      "shameScore": 88,
+      "curatorNote": "Sweet catharsis in 875f79a: \"feat(pronostico): suma las cotizaciones del mes anterior al modelo\" wiped out 3592 lines and retired 2 file(s). Deleting dead code is one of engineering's purest joys — right until an undocumented script asks where that helper went.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "875f79aad08ef2ee3f67c611bfb474d130e19925",
+        "shortSha": "875f79a",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/875f79aad08ef2ee3f67c611bfb474d130e19925",
+        "author": "SinLeeke",
+        "date": "2026-08-04T18:24:26-04:00",
+        "localTime": "18:24",
+        "subject": "feat(pronostico): suma las cotizaciones del mes anterior al modelo",
+        "files": [
+          "Backend/data/sales_snapshot.json",
+          "Backend/scripts/build_dataset.py"
+        ],
+        "excerpt": "Commit 875f79a (\"feat(pronostico): suma las cotizaciones del mes anterior al modelo\"): +501/-3592 lines across 9 file(s).",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "additions": 501,
+        "deletions": 3592,
+        "netDeleted": 3091,
+        "removedFilesCount": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Behold The Great Purge. On August 4, 2026, in Hackadisc2026, a single bold sweep erased 3592 lines around sales_snapshot.json, trimming far more code than it added. Deleting dead code is healthy, yet sweeping purges without a safety net can silently break forgotten callers. Curator's lesson: run a clean reference audit and smoke test suite before celebrating a giant red diff.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Celebrate clean deletions — with reference checks and smoke tests",
+        "summary": "Commit 875f79a removed 3592 lines from DiegoCortes07/Hackadisc2026. Deleting dead code improves maintainability as long as callers, exports, and tests are verified first.",
+        "whyItMatters": "Large deletions feel cathartic, but missing a dynamic import, CLI flag, or config consumer can cause silent runtime failures.",
+        "targets": [
+          "Backend/data/sales_snapshot.json",
+          "Backend/scripts/build_dataset.py"
+        ],
+        "commands": [
+          "git show --stat 875f79a",
+          "git diff 875f79a~1 875f79a --summary",
+          "git grep -n \"deprecated-symbol\" || true"
+        ],
+        "checklist": [
+          {
+            "id": "pur-1",
+            "text": "Search across the repo (and docs/CI scripts) for any remaining references to deleted files or exports."
+          },
+          {
+            "id": "pur-2",
+            "text": "Run the full test suite and build check immediately after large cleanups."
+          },
+          {
+            "id": "pur-3",
+            "text": "Note in the commit body why the removed code is safe to retire."
+          }
+        ],
+        "guardrail": "Keep dead-code purges in their own dedicated PR separate from feature edits so reviewers can verify nothing active was dropped."
+      },
+      "tags": [
+        "gran-purga",
+        "deletion",
+        "purge",
+        "cleanup"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-gran-purga-11742e8f",
+        "title": "chore(guardrail): add tailored PR checklist (gran-purga)",
+        "summary": "Adds .github/pull_request_template.md tailored to gran-purga covering Backend/data/sales_snapshot.json, Backend/scripts/build_dataset.py.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Hackadisc2026` (Backend/data/sales_snapshot.json, Backend/scripts/build_dataset.py).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-frontend-proyecto-solucion--66e7fa9-friday-deploy",
       "catalogNumber": "CAT-07",
-      "wing": "madrugada-panico",
-      "title": "Late-night commit at 02:18 (-03:00)",
-      "subtitle": "Panic signals detected (deploy, hotfix, broken) in the dead of night",
-      "severity": "alta",
-      "shameScore": 78,
-      "curatorNote": "At 02:18 local time (-03:00), northpole-dev pushed \"hotfix deploy countdown broken on safari\" to northpole-dev/holiday-landing. Urgency signals (deploy, hotfix, broken) confirm the elevated heart rate of the moment. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
-      "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-        "shortSha": "af97397",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-        "author": "northpole-dev",
-        "date": "2026-12-19T02:18:40-03:00",
-        "localTime": "02:18",
-        "subject": "hotfix deploy countdown broken on safari",
-        "files": [
-          "src/countdown.js"
-        ],
-        "excerpt": "Author local clock: 02:18 (-03:00) on 2026-12-19. Message: \"hotfix deploy countdown broken on safari\".",
-        "relatedCommits": [],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "localHour": 2,
-        "localMinute": 18,
-        "localTime": "02:18",
-        "timezoneOffset": "-03:00",
-        "panicKeywordCount": 3,
-        "totalLines": 1
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 20,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to the 3 AM Panic wing. On December 19, 2026, at 02:18 local time, someone pushed changes to holiday-landing touching countdown.js while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
-        "summary": "Commit af97397 was authored at 02:18 local time in northpole-dev/holiday-landing. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
-        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
-        "targets": [
-          "src/countdown.js"
-        ],
-        "commands": [
-          "git show af97397",
-          "git revert --no-edit af97397",
-          "git log --since=\"1 day ago\" --stat -- src/countdown.js"
-        ],
-        "checklist": [
-          {
-            "id": "mad-1",
-            "text": "Perform a fresh daylight code review over the complete diff of af97397."
-          },
-          {
-            "id": "mad-2",
-            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
-          },
-          {
-            "id": "mad-3",
-            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
-          },
-          {
-            "id": "mad-4",
-            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
-          }
-        ],
-        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
-      },
-      "tags": [
-        "madrugada-panico",
-        "late-night",
-        "3am",
-        "panic"
-      ],
-      "firstCataloguedRound": 2,
-      "isNewThisRound": true
-    },
-    {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--107c152-cryptic",
-      "catalogNumber": "CAT-08",
-      "wing": "mensaje-criptico",
-      "title": "Cryptic message \"update\"",
-      "subtitle": "one-word mystery subject (10 file(s), 470 lines changed)",
-      "severity": "alta",
-      "shameScore": 78,
-      "curatorNote": "Minimalism taken to extremes: commit 107c152 whispers only \"update\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
-      "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-        "shortSha": "107c152",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-        "author": "northpole-dev",
-        "date": "2026-10-14T19:22:00-03:00",
-        "localTime": "19:22",
-        "subject": "update",
-        "files": [
-          "src/legacy/module_1.js",
-          "src/legacy/module_10.js",
-          "src/legacy/module_2.js",
-          "src/legacy/module_3.js",
-          "src/legacy/module_4.js",
-          "src/legacy/module_5.js",
-          "src/legacy/module_6.js",
-          "src/legacy/module_7.js",
-          "src/legacy/module_8.js",
-          "src/legacy/module_9.js"
-        ],
-        "excerpt": "Commit 107c152 (\"update\") — one-word mystery subject, +470/-0.",
-        "relatedCommits": [],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "subjectLength": 6,
-        "totalLines": 470,
-        "filesChanged": 10
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 21,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Lean in closely at The Cryptic Whisper. On October 14, 2026, in checkout-legacy, a commit slipped into history carrying only the mysterious inscription \"update\". Six months from now, whoever runs git blame will need a crystal ball to guess what changed and why. Curator's lesson: spend ten extra seconds writing an imperative subject and one line of context.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Write commit messages that explain intent, not mystery",
-        "summary": "Commit 107c152 in northpole-dev/checkout-legacy used the cryptic subject \"update\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
-        "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
-        "targets": [
-          "src/legacy/module_1.js",
-          "src/legacy/module_10.js",
-          "src/legacy/module_2.js",
-          "src/legacy/module_3.js",
-          "src/legacy/module_4.js",
-          "src/legacy/module_5.js"
-        ],
-        "commands": [
-          "git show --stat 107c152",
-          "git config commit.template .gitmessage",
-          "git log -n 8 --oneline -- src/legacy/module_1.js"
-        ],
-        "checklist": [
-          {
-            "id": "cri-1",
-            "text": "Use `type(scope): imperative summary` (e.g. `fix(auth): refresh expired token before retry`)."
-          },
-          {
-            "id": "cri-2",
-            "text": "Add a one-sentence commit body explaining the why whenever a fix is non-obvious."
-          },
-          {
-            "id": "cri-3",
-            "text": "Configure a lightweight `.gitmessage` template or commitlint check on the repo."
-          }
-        ],
-        "guardrail": "Add a `commit-msg` hook rejecting generic single-word subjects (`update`, `wip`, `changes`, `ok`, `.`) on protected branches."
-      },
-      "tags": [
-        "mensaje-criptico",
-        "cryptic-message",
-        "git-log",
-        "vague-subject"
-      ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
-    },
-    {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--8e2d2db-cryptic",
-      "catalogNumber": "CAT-09",
-      "wing": "mensaje-criptico",
-      "title": "Cryptic message \"fix\"",
-      "subtitle": "ultra-short cipher (1 file(s), 2 lines changed)",
-      "severity": "alta",
-      "shameScore": 74,
-      "curatorNote": "Minimalism taken to extremes: commit 8e2d2db whispers only \"fix\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
-      "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
-        "shortSha": "8e2d2db",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138",
-        "author": "northpole-dev",
-        "date": "2026-10-21T16:04:00-03:00",
-        "localTime": "16:04",
-        "subject": "fix",
-        "files": [
-          "src/cart.js"
-        ],
-        "excerpt": "Commit 8e2d2db (\"fix\") — ultra-short cipher, +1/-1.",
-        "relatedCommits": [],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "subjectLength": 3,
-        "totalLines": 2,
-        "filesChanged": 1
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 21,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Lean in closely at The Cryptic Whisper. On October 21, 2026, in checkout-legacy, a commit slipped into history carrying only the mysterious inscription \"fix\". Six months from now, whoever runs git blame will need a crystal ball to guess what changed and why. Curator's lesson: spend ten extra seconds writing an imperative subject and one line of context.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Write commit messages that explain intent, not mystery",
-        "summary": "Commit 8e2d2db in northpole-dev/checkout-legacy used the cryptic subject \"fix\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
-        "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
-        "targets": [
-          "src/cart.js"
-        ],
-        "commands": [
-          "git show --stat 8e2d2db",
-          "git config commit.template .gitmessage",
-          "git log -n 8 --oneline -- src/cart.js"
-        ],
-        "checklist": [
-          {
-            "id": "cri-1",
-            "text": "Use `type(scope): imperative summary` (e.g. `fix(auth): refresh expired token before retry`)."
-          },
-          {
-            "id": "cri-2",
-            "text": "Add a one-sentence commit body explaining the why whenever a fix is non-obvious."
-          },
-          {
-            "id": "cri-3",
-            "text": "Configure a lightweight `.gitmessage` template or commitlint check on the repo."
-          }
-        ],
-        "guardrail": "Add a `commit-msg` hook rejecting generic single-word subjects (`update`, `wip`, `changes`, `ok`, `.`) on protected branches."
-      },
-      "tags": [
-        "mensaje-criptico",
-        "cryptic-message",
-        "git-log",
-        "vague-subject"
-      ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
-    },
-    {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-proposal-final-final-v2-",
-      "catalogNumber": "CAT-10",
-      "wing": "archivo-inmortal",
-      "title": "Ghost copy \"proposal_final_final_v2.md\"",
-      "subtitle": "Immortal naming pattern spotted in northpole-dev/holiday-landing",
-      "severity": "media",
-      "shameScore": 72,
-      "curatorNote": "Git was invented in 2005 to version files without renaming them, yet \"proposal_final_final_v2.md\" decided not to take chances. Its suffix betrays the universal developer fear of deleting old code. A clean git rm sweep will restore peace to the folder.",
-      "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-        "shortSha": "1f63f30",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-        "author": "northpole-dev",
-        "date": "2026-12-09T18:45:00-03:00",
-        "localTime": "18:45",
-        "subject": "chore(assets): keep backup versions of hero and proposal",
-        "files": [
-          "docs/proposal_final_final_v2.md"
-        ],
-        "excerpt": "Ghost files: docs/proposal_final_final_v2.md. Detected cluster (1): docs/proposal_final_final_v2.md.",
-        "relatedCommits": [
-          {
-            "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-            "shortSha": "1f63f30",
-            "subject": "chore(assets): keep backup versions of hero and proposal",
-            "date": "2026-12-09T18:45:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2"
-          }
-        ],
-        "redacted": false,
-        "redactionSummary": null
-      },
-      "metrics": {
-        "hauntedFilesCount": 1,
-        "siblingClusterSize": 1,
-        "patternsMatchedCount": 2
-      },
-      "audioguide": {
-        "language": "en",
-        "estimatedSeconds": 21,
-        "voiceHint": "aura-2-thalia-en",
-        "script": "Pause before The File That Never Sleeps. On December 9, 2026, in holiday-landing, proposal_final_final_v2.md appeared as a ghost copy inside the project. Git has preserved every revision since two thousand five, yet the fear of deleting old code left duplicates haunting the folder. Curator's lesson: keep one source of truth, remove stale backups, and trust your version history.",
-        "file": null,
-        "mode": "transcript-webspeech"
-      },
-      "lesson": {
-        "title": "Trust Git history and retire ghost backup files",
-        "summary": "Detected 1 sibling variants or ghost copies (docs/proposal_final_final_v2.md). Consolidate onto one source of truth and let Git archive previous revisions.",
-        "whyItMatters": "Keeping `_old`, `_backup`, or `_final_final_v2` copies invites edits to the wrong file, phantom bugs in production, and extra cognitive load for teammates.",
-        "targets": [
-          "docs/proposal_final_final_v2.md"
-        ],
-        "commands": [
-          "git log --stat -- docs/proposal_final_final_v2.md",
-          "git rm docs/proposal_final_final_v2.md",
-          "git tag archive/backup-before-cleanup \u0026\u0026 git status"
-        ],
-        "checklist": [
-          {
-            "id": "arc-1",
-            "text": "Run `git diff --no-index` between the live file and docs/proposal_final_final_v2.md to confirm no unique logic is lost."
-          },
-          {
-            "id": "arc-2",
-            "text": "Create a lightweight Git tag if you want a quick bookmark instead of duplicating files in the tree."
-          },
-          {
-            "id": "arc-3",
-            "text": "Remove obsolete `_final`, `_old`, `_bak`, `_copy`, and `_v2` duplicates with `git rm`."
-          },
-          {
-            "id": "arc-4",
-            "text": "Update `.gitignore` so `.bak`, `.orig`, and `.tmp` files never enter the index again."
-          }
-        ],
-        "guardrail": "Add a CI filename lint rule and `.gitignore` entries blocking `*final_final*`, `*_old*`, `*_backup*`, `*_copy*`, `*.bak`, and `*.orig`."
-      },
-      "tags": [
-        "archivo-inmortal",
-        "ghost-copy",
-        "file-hygiene",
-        "final-final",
-        "suffix-version"
-      ],
-      "firstCataloguedRound": 2,
-      "isNewThisRound": true
-    },
-    {
-      "id": "fin-de-semana--northpole-dev-holiday-landing--af97397-weekend",
-      "catalogNumber": "CAT-11",
       "wing": "fin-de-semana",
-      "title": "Saturday code session at 02:18",
-      "subtitle": "\"hotfix deploy countdown broken on safari\" on Saturday (-03:00)",
-      "severity": "media",
-      "shameScore": 46,
-      "curatorNote": "No rest for the elves: commit af97397 arrived on Saturday at 02:18 (-03:00) touching src/countdown.js. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "title": "Friday evening push at 21:42",
+      "subtitle": "\"feat; cover de playlists y Alias:\" on Friday evening (-03:00)",
+      "severity": "alta",
+      "shameScore": 86,
+      "curatorNote": "Bold holiday energy: commit 66e7fa9 sailed into DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles on Friday at 21:42 (-03:00) right when sensible engineers were closing their laptops. May your tests stay green and your weekend phone stay silent.",
       "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-        "shortSha": "af97397",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-        "author": "northpole-dev",
-        "date": "2026-12-19T02:18:40-03:00",
-        "localTime": "02:18",
-        "subject": "hotfix deploy countdown broken on safari",
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "66e7fa9bc17ee22baba155e5cb6d851c770fcd81",
+        "shortSha": "66e7fa9",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/66e7fa9bc17ee22baba155e5cb6d851c770fcd81",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-12T21:42:11-03:00",
+        "localTime": "21:42",
+        "subject": "feat; cover de playlists y Alias:",
         "files": [
-          "src/countdown.js"
+          ".env",
+          ".gitignore",
+          "api/album.js",
+          "api/auth.js",
+          "api/conexion/axiosConfig.js",
+          "api/songs.js",
+          "package-lock.json",
+          "package.json",
+          "src/app/navigation/RootNavigator.tsx",
+          "src/components/PlaylistPicker.tsx",
+          "src/components/layout/AppLayout.tsx",
+          "src/features/account/components/popup.tsx"
         ],
-        "excerpt": "Saturday 02:18 (-03:00) · af97397 (\"hotfix deploy countdown broken on safari\").",
+        "excerpt": "Friday evening 21:42 (-03:00) · 66e7fa9 (\"feat; cover de playlists y Alias:\").",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
       },
       "metrics": {
-        "dayOfWeek": 6,
-        "dayLabel": "Saturday",
-        "localTime": "02:18",
-        "isFridayDeploy": false
+        "dayOfWeek": 5,
+        "dayLabel": "Friday evening",
+        "localTime": "21:42",
+        "isFridayDeploy": true
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 20,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to the Friday and Weekend Push wing. On December 19, 2026, at 02:18 on Saturday, changes landed in holiday-landing touching countdown.js while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "script": "Welcome to the Friday and Weekend Push wing. On December 12, 2025, at 21:42 on Friday evening, changes landed in Frontend_Proyecto_Soluciones_Moviles touching .env while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Protect Fridays and weekends with preview deploys and feature flags",
-        "summary": "Commit af97397 landed in northpole-dev/holiday-landing on Saturday at 02:18. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "summary": "Commit 66e7fa9 landed in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles on Friday evening at 21:42. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
         "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
         "targets": [
-          "src/countdown.js"
+          ".env",
+          ".gitignore",
+          "api/album.js",
+          "api/auth.js",
+          "api/conexion/axiosConfig.js",
+          "api/songs.js"
         ],
         "commands": [
-          "git show --stat af97397",
+          "git show --stat 66e7fa9",
           "git switch -c feat/monday-release",
           "git log --since=\"7 days ago\" --oneline"
         ],
@@ -1357,92 +1217,1274 @@ window.__MUSEO_DATA__ = {
         "friday-deploy",
         "off-hours"
       ],
-      "firstCataloguedRound": 2,
-      "isNewThisRound": true
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-a0653e43",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering .env, .gitignore.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles` (.env, .gitignore, api/album.js, api/auth.js).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
-      "id": "reliquia-genesis--northpole-dev-checkout-legacy--2d720e9-sprint-5",
-      "catalogNumber": "CAT-12",
-      "wing": "reliquia-genesis",
-      "title": "5-commit marathon on 2026-10-21",
-      "subtitle": "High-velocity burst inside northpole-dev/checkout-legacy",
-      "severity": "baja",
-      "shameScore": 65,
-      "curatorNote": "Pure workshop energy: on 2026-10-21, northpole-dev/checkout-legacy absorbed 5 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "id": "madrugada-panico--diegocortes07-frontend-proyecto-solucion--bfd3739",
+      "catalogNumber": "CAT-08",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 04:40 (-03:00)",
+      "subtitle": "Pushed at 04:40 local time while the city slept",
+      "severity": "alta",
+      "shameScore": 78,
+      "curatorNote": "At 04:40 local time (-03:00), CrisPalaUnion pushed \"feat(Creacion de paginas de login. register y register con email\" to DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
       "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
-        "shortSha": "2d720e9",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2",
-        "author": "northpole-dev",
-        "date": "2026-10-21T16:25:00-03:00",
-        "localTime": "16:25",
-        "subject": "typo",
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "bfd37397520b9b4bcbe0f26ac976ad3abf94cce2",
+        "shortSha": "bfd3739",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/bfd37397520b9b4bcbe0f26ac976ad3abf94cce2",
+        "author": "CrisPalaUnion",
+        "date": "2025-11-23T04:40:25-03:00",
+        "localTime": "04:40",
+        "subject": "feat(Creacion de paginas de login. register y register con email):",
         "files": [
-          "src/cart.js"
+          "App.tsx",
+          "app.json",
+          "app/(tabs)/_layout.tsx",
+          "app/(tabs)/explore.tsx",
+          "app/(tabs)/index.tsx",
+          "app/_layout.tsx",
+          "app/modal.tsx",
+          "constants/theme.ts",
+          "environments/environment.prod.ts",
+          "environments/environment.ts",
+          "eslint.config.js",
+          "hooks/use-color-scheme.ts"
         ],
-        "excerpt": "Sprint on 2026-10-21: 8e2d2db \"fix\" → 446ad4e \"fix2\" → 4fdfa58 \"again\" → 7d002fb \"pls work\" → 2d720e9 \"typo\".",
+        "excerpt": "Author local clock: 04:40 (-03:00) on 2025-11-23. Message: \"feat(Creacion de paginas de login. register y register con email):\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 4,
+        "localMinute": 40,
+        "localTime": "04:40",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 1486
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On November 23, 2025, at 04:40 local time, someone pushed changes to Frontend_Proyecto_Soluciones_Moviles touching App.tsx while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit bfd3739 was authored at 04:40 local time in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "App.tsx",
+          "app.json",
+          "app/(tabs)/_layout.tsx",
+          "app/(tabs)/explore.tsx",
+          "app/(tabs)/index.tsx",
+          "app/_layout.tsx"
+        ],
+        "commands": [
+          "git show bfd3739",
+          "git revert --no-edit bfd3739",
+          "git log --since=\"1 day ago\" --stat -- App.tsx"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of bfd3739."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-62916e96",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering App.tsx, app.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `App.tsx, app.json, app/(tabs)/_layout.tsx, app/(tabs)/explore.tsx` in `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-diegocortes07--120bbca-docs-39",
+      "catalogNumber": "CAT-09",
+      "wing": "espejismo-docs",
+      "title": "39 back-to-back README \u0026 docs tweaks",
+      "subtitle": "Touching README.md across 39 commits",
+      "severity": "media",
+      "shameScore": 100,
+      "curatorNote": "True holiday perfectionism: 39 consecutive commits dedicated purely to polishing README.md. Every engineer knows the sacred ritual of pushing, refreshing GitHub, spotting one misaligned badge, and pushing again.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "120bbcae463f559cc2333154386a531cebd1903c",
+        "shortSha": "120bbca",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/120bbcae463f559cc2333154386a531cebd1903c",
+        "author": "DiegoCortes07",
+        "date": "2026-12-27T23:23:38-03:00",
+        "localTime": "23:23",
+        "subject": "docs: actualizar README del perfil de GitHub",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "cf9a5d0 \"chore: sincronizar README del perfil [skip ci]\" → 17ed218 \"chore: sincronizar README del perfil [skip ci]\" → 96489d7 \"chore: sincronizar README del perfil [skip ci]\" → 313c33c \"chore: sincronizar README del perfil [skip ci]\" → 54008fa \"chore: sincronizar README del perfil [skip ci]\"",
         "relatedCommits": [
           {
-            "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
-            "shortSha": "8e2d2db",
-            "subject": "fix",
-            "date": "2026-10-21T16:04:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138"
+            "sha": "cf9a5d071860028ea998a0b84ee6088926c8536c",
+            "shortSha": "cf9a5d0",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-19T21:15:08-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/cf9a5d071860028ea998a0b84ee6088926c8536c"
           },
           {
-            "sha": "446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14",
-            "shortSha": "446ad4e",
-            "subject": "fix2",
-            "date": "2026-10-21T16:09:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14"
+            "sha": "17ed2180a4dd41c1c88dff69329bfff9329bd4b8",
+            "shortSha": "17ed218",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-21T02:28:38-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/17ed2180a4dd41c1c88dff69329bfff9329bd4b8"
           },
           {
-            "sha": "4fdfa5836d717e4d01caaf9c8c4d005f979d55dd",
-            "shortSha": "4fdfa58",
-            "subject": "again",
-            "date": "2026-10-21T16:14:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4fdfa5836d717e4d01caaf9c8c4d005f979d55dd"
+            "sha": "96489d7695c5dc44191c57e38ba958239624da58",
+            "shortSha": "96489d7",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-22T01:53:31-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/96489d7695c5dc44191c57e38ba958239624da58"
           },
           {
-            "sha": "7d002fb6a04e09064d8f16b8611c48809cfda933",
-            "shortSha": "7d002fb",
-            "subject": "pls work",
-            "date": "2026-10-21T16:19:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/7d002fb6a04e09064d8f16b8611c48809cfda933"
+            "sha": "313c33c5c723ab450a26b9bfb2f2ec91fe34693b",
+            "shortSha": "313c33c",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-23T02:33:38-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/313c33c5c723ab450a26b9bfb2f2ec91fe34693b"
           },
           {
-            "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
-            "shortSha": "2d720e9",
-            "subject": "typo",
-            "date": "2026-10-21T16:25:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2"
+            "sha": "54008fadec92b9ddf8f58bc75cc2b8a710e8f5b5",
+            "shortSha": "54008fa",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-24T00:45:11-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/54008fadec92b9ddf8f58bc75cc2b8a710e8f5b5"
+          },
+          {
+            "sha": "a890f40f26c21fac756432066a1812a9f999295f",
+            "shortSha": "a890f40",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-24T22:52:53-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/a890f40f26c21fac756432066a1812a9f999295f"
+          },
+          {
+            "sha": "9e5ea00fe24105333681e90cc2dac13f2031d880",
+            "shortSha": "9e5ea00",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-25T22:29:32-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/9e5ea00fe24105333681e90cc2dac13f2031d880"
+          },
+          {
+            "sha": "8a174ff62c7201e68bff93c93dedefc74adee883",
+            "shortSha": "8a174ff",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-26T22:27:23-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/8a174ff62c7201e68bff93c93dedefc74adee883"
+          },
+          {
+            "sha": "4fadb7e4226032f969ef3f9657490fd5f53112a2",
+            "shortSha": "4fadb7e",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-27T22:01:19-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/4fadb7e4226032f969ef3f9657490fd5f53112a2"
+          },
+          {
+            "sha": "c5121b1206e3102ae8d8b261d437663203b00f24",
+            "shortSha": "c5121b1",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-29T02:25:48-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/c5121b1206e3102ae8d8b261d437663203b00f24"
+          },
+          {
+            "sha": "7f884d13ba1d96772e8c8f1631e2a3f61d7a68eb",
+            "shortSha": "7f884d1",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-11-30T02:57:40-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/7f884d13ba1d96772e8c8f1631e2a3f61d7a68eb"
+          },
+          {
+            "sha": "16af804451a5419037672312c48e2482b09819f0",
+            "shortSha": "16af804",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-01T11:02:45-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/16af804451a5419037672312c48e2482b09819f0"
+          },
+          {
+            "sha": "9bf56b74de376bdf99c188e85ec74d999de181ff",
+            "shortSha": "9bf56b7",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-02T11:51:40-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/9bf56b74de376bdf99c188e85ec74d999de181ff"
+          },
+          {
+            "sha": "83292d07086439c0a81d0f8dca0c1e61ffa537e3",
+            "shortSha": "83292d0",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-03T16:17:43-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/83292d07086439c0a81d0f8dca0c1e61ffa537e3"
+          },
+          {
+            "sha": "51378226bb3e06215329098762309b52552acd4b",
+            "shortSha": "5137822",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-04T09:48:51-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/51378226bb3e06215329098762309b52552acd4b"
+          },
+          {
+            "sha": "0a63f0cde4c751a1c0c5398cf8111a17091cfd5b",
+            "shortSha": "0a63f0c",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-04T21:35:40-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/0a63f0cde4c751a1c0c5398cf8111a17091cfd5b"
+          },
+          {
+            "sha": "7fc96771ec76e92708c439454407fd4ddf751eae",
+            "shortSha": "7fc9677",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-06T02:38:44-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/7fc96771ec76e92708c439454407fd4ddf751eae"
+          },
+          {
+            "sha": "f9c6b2bc21033206dd24180d45020cce84f8361d",
+            "shortSha": "f9c6b2b",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-07T02:59:13-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/f9c6b2bc21033206dd24180d45020cce84f8361d"
+          },
+          {
+            "sha": "e5ced930b86c76584123552b256782b1cae80096",
+            "shortSha": "e5ced93",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-08T06:40:44-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/e5ced930b86c76584123552b256782b1cae80096"
+          },
+          {
+            "sha": "e4cbd7e3ea6062e077ffc126d8e650d2f90414ee",
+            "shortSha": "e4cbd7e",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-09T06:25:14-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/e4cbd7e3ea6062e077ffc126d8e650d2f90414ee"
+          },
+          {
+            "sha": "2cd79709eb82938ed861673aec4b7e773a5bc929",
+            "shortSha": "2cd7970",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-09T23:19:21-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/2cd79709eb82938ed861673aec4b7e773a5bc929"
+          },
+          {
+            "sha": "3021b862cdd85e88d7cb6dd19ba3f38cb14c716f",
+            "shortSha": "3021b86",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-11T10:30:47-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/3021b862cdd85e88d7cb6dd19ba3f38cb14c716f"
+          },
+          {
+            "sha": "c5620d22da31c601299325db0f13eb1f87d50abe",
+            "shortSha": "c5620d2",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-12T06:08:30-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/c5620d22da31c601299325db0f13eb1f87d50abe"
+          },
+          {
+            "sha": "ba59743feca5fe0ced645d2d7533fdbfc5dd501f",
+            "shortSha": "ba59743",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-13T00:51:27-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/ba59743feca5fe0ced645d2d7533fdbfc5dd501f"
+          },
+          {
+            "sha": "3807a6861978fcd723b8af1ac1bf206dd127cdec",
+            "shortSha": "3807a68",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-14T09:15:49-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/3807a6861978fcd723b8af1ac1bf206dd127cdec"
+          },
+          {
+            "sha": "9f2d242d4549ffd1ee7dca20b5070f26803568a3",
+            "shortSha": "9f2d242",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-15T10:40:50-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/9f2d242d4549ffd1ee7dca20b5070f26803568a3"
+          },
+          {
+            "sha": "962e703d840d444490392949703093b2915c459e",
+            "shortSha": "962e703",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-16T05:20:58-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/962e703d840d444490392949703093b2915c459e"
+          },
+          {
+            "sha": "8a3b02c9d6e8a32a11d47a56d2747bbf1ad026d1",
+            "shortSha": "8a3b02c",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-17T01:31:44-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/8a3b02c9d6e8a32a11d47a56d2747bbf1ad026d1"
+          },
+          {
+            "sha": "1783ac889ddfe3b2c3dae7caeefdaacdf27b52e7",
+            "shortSha": "1783ac8",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-18T00:49:02-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/1783ac889ddfe3b2c3dae7caeefdaacdf27b52e7"
+          },
+          {
+            "sha": "ad4c10929013edffdaaa188f7f0d7358b3b13194",
+            "shortSha": "ad4c109",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-19T00:44:30-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/ad4c10929013edffdaaa188f7f0d7358b3b13194"
+          },
+          {
+            "sha": "1931ee7ac93d5b151e696e0633fa67d512e50bec",
+            "shortSha": "1931ee7",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-20T00:30:16-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/1931ee7ac93d5b151e696e0633fa67d512e50bec"
+          },
+          {
+            "sha": "e2bb7f870e127bb6f5fbe543368b1c02a73524d9",
+            "shortSha": "e2bb7f8",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-21T00:50:05-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/e2bb7f870e127bb6f5fbe543368b1c02a73524d9"
+          },
+          {
+            "sha": "f69303ace834a9ee441db6314bbc2f3c41a1ca75",
+            "shortSha": "f69303a",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-22T03:30:19-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/f69303ace834a9ee441db6314bbc2f3c41a1ca75"
+          },
+          {
+            "sha": "09e42e7b20b70c6d4cef2bf79801f00862f9a334",
+            "shortSha": "09e42e7",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-23T01:39:50-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/09e42e7b20b70c6d4cef2bf79801f00862f9a334"
+          },
+          {
+            "sha": "6840e164f1d59617047ecf1efb7bda27b5d3ac32",
+            "shortSha": "6840e16",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-24T01:45:20-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/6840e164f1d59617047ecf1efb7bda27b5d3ac32"
+          },
+          {
+            "sha": "523f7ca38606e17110ec5f215135ea5d073f0c84",
+            "shortSha": "523f7ca",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-25T01:29:49-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/523f7ca38606e17110ec5f215135ea5d073f0c84"
+          },
+          {
+            "sha": "2b449358ee81d7f141515bd11e79e2b024740169",
+            "shortSha": "2b44935",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-26T01:27:47-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/2b449358ee81d7f141515bd11e79e2b024740169"
+          },
+          {
+            "sha": "dd71afcae38997e7fd94b44f167791d20c920167",
+            "shortSha": "dd71afc",
+            "subject": "chore: sincronizar README del perfil [skip ci]",
+            "date": "2026-12-27T01:07:13-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/dd71afcae38997e7fd94b44f167791d20c920167"
+          },
+          {
+            "sha": "120bbcae463f559cc2333154386a531cebd1903c",
+            "shortSha": "120bbca",
+            "subject": "docs: actualizar README del perfil de GitHub",
+            "date": "2026-12-27T23:23:38-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/120bbcae463f559cc2333154386a531cebd1903c"
           }
         ],
         "redacted": false,
         "redactionSummary": null
       },
       "metrics": {
-        "sameDayCommits": 5,
-        "sprintDate": "2026-10-21"
+        "docsStreak": 39,
+        "filesChanged": 1
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 20,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to The Genesis Relic. On October 21, 2026, in checkout-legacy, our curator uncovered a spirited burst of 5 commits in a single day touching cart.js. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "script": "Pause at The README Mirage. On December 27, 2026, in DiegoCortes07, 39 back-to-back documentation tweaks centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit 120bbca in DiegoCortes07/DiegoCortes07 polished documentation around README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-0f2f60fe",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/DiegoCortes07` (README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-portfolio--f8a1b0e-deps",
+      "catalogNumber": "CAT-10",
+      "wing": "avalancha-deps",
+      "title": "Dependency avalanche in package-lock.json",
+      "subtitle": "4357 lines churned (+4357/-0)",
+      "severity": "media",
+      "shameScore": 80,
+      "curatorNote": "A classic winter snowstorm: commit f8a1b0e (\"feat: portafolio en Astro con proyectos publicos de GitHub\") shook package-lock.json for 4357 lines of lockfile choreography. Dependencies love sneaking surprises into huge diffs — keeping bumps in dedicated PRs saves reviewers' sanity.",
+      "evidence": {
+        "repo": "DiegoCortes07/portfolio",
+        "sha": "f8a1b0e57d00bc68fd80608aa262385a56352c61",
+        "shortSha": "f8a1b0e",
+        "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/f8a1b0e57d00bc68fd80608aa262385a56352c61",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T13:48:18-03:00",
+        "localTime": "13:48",
+        "subject": "feat: portafolio en Astro con proyectos publicos de GitHub",
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "excerpt": "Commit f8a1b0e (\"feat: portafolio en Astro con proyectos publicos de GitHub\"): touched package-lock.json, package.json.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "totalLines": 4357,
+        "lockfilesCount": 1,
+        "filesChanged": 18
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 18,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step carefully around the Dependency Avalanche. On October 18, 2026, in portfolio, updating package-lock.json triggered 4357 changed lines across packages and lockfiles. Mixing dependency upgrades with feature code hides supply-chain surprises inside noisy diffs. Curator's lesson: isolate dependency bumps in dedicated pull requests with automated audit checks and lockfile verification.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Isolate dependency updates and audit lockfile diffs automatically",
+        "summary": "Commit f8a1b0e modified dependency manifests or lockfiles in DiegoCortes07/portfolio. Keep package upgrades separate from application code and run automated security audits.",
+        "whyItMatters": "Bundling lockfile churn inside feature commits blinds reviewers to transitive dependency changes and supply-chain risks.",
+        "targets": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "commands": [
+          "git show --stat f8a1b0e",
+          "npm audit --omit=dev",
+          "git diff f8a1b0e~1 f8a1b0e -- package.json"
+        ],
+        "checklist": [
+          {
+            "id": "dep-1",
+            "text": "Open dependency bumps in isolated PRs with zero mixed application code changes."
+          },
+          {
+            "id": "dep-2",
+            "text": "Run automated vulnerability checks (`npm audit` / Dependabot / Renovate) before merging lockfiles."
+          },
+          {
+            "id": "dep-3",
+            "text": "Pin exact runtime versions in CI and Dockerfiles for reproducible builds."
+          }
+        ],
+        "guardrail": "Enable Dependabot or Renovate with grouped weekly updates and automated CI test gates."
+      },
+      "tags": [
+        "avalancha-deps",
+        "dependencies",
+        "lockfile",
+        "supply-chain"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-avalancha-deps-48177a88",
+        "title": "chore(guardrail): add tailored PR checklist (avalancha-deps)",
+        "summary": "Adds .github/pull_request_template.md tailored to avalancha-deps covering package-lock.json, package.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/portfolio` (package-lock.json, package.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-hackadisc2026--5420af0-deps",
+      "catalogNumber": "CAT-11",
+      "wing": "avalancha-deps",
+      "title": "Dependency avalanche in package-lock.json",
+      "subtitle": "8386 lines churned (+7601/-785)",
+      "severity": "media",
+      "shameScore": 80,
+      "curatorNote": "A classic winter snowstorm: commit 5420af0 (\"feat: Se añadió exportación CSV compatible con Excel, nuevas pruebas de formato y un análisis de estacionalidad para mejorar los pronósticos.\") shook Frontend/package-lock.json for 8386 lines of lockfile choreography. Dependencies love sneaking surprises into huge diffs — keeping bumps in dedicated PRs saves reviewers' sanity.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "5420af098150236a5c05d3b2065b4761cf1001cd",
+        "shortSha": "5420af0",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/5420af098150236a5c05d3b2065b4761cf1001cd",
+        "author": "DiegoCortes07",
+        "date": "2026-08-06T16:54:41-04:00",
+        "localTime": "16:54",
+        "subject": "feat: Se añadió exportación CSV compatible con Excel, nuevas pruebas de formato y un análisis de estacionalidad para mejorar los pronósticos.",
+        "files": [
+          "Frontend/package-lock.json",
+          "Frontend/package.json"
+        ],
+        "excerpt": "Commit 5420af0 (\"feat: Se añadió exportación CSV compatible con Excel, nuevas pruebas de formato y un análisis de estacionalidad para mejorar los pronósticos.\"): touched Frontend/package-lock.json, Frontend/package.json.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "totalLines": 8386,
+        "lockfilesCount": 1,
+        "filesChanged": 51
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 18,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step carefully around the Dependency Avalanche. On August 6, 2026, in Hackadisc2026, updating package-lock.json triggered 8386 changed lines across packages and lockfiles. Mixing dependency upgrades with feature code hides supply-chain surprises inside noisy diffs. Curator's lesson: isolate dependency bumps in dedicated pull requests with automated audit checks and lockfile verification.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Isolate dependency updates and audit lockfile diffs automatically",
+        "summary": "Commit 5420af0 modified dependency manifests or lockfiles in DiegoCortes07/Hackadisc2026. Keep package upgrades separate from application code and run automated security audits.",
+        "whyItMatters": "Bundling lockfile churn inside feature commits blinds reviewers to transitive dependency changes and supply-chain risks.",
+        "targets": [
+          "Frontend/package-lock.json",
+          "Frontend/package.json"
+        ],
+        "commands": [
+          "git show --stat 5420af0",
+          "npm audit --omit=dev",
+          "git diff 5420af0~1 5420af0 -- package.json"
+        ],
+        "checklist": [
+          {
+            "id": "dep-1",
+            "text": "Open dependency bumps in isolated PRs with zero mixed application code changes."
+          },
+          {
+            "id": "dep-2",
+            "text": "Run automated vulnerability checks (`npm audit` / Dependabot / Renovate) before merging lockfiles."
+          },
+          {
+            "id": "dep-3",
+            "text": "Pin exact runtime versions in CI and Dockerfiles for reproducible builds."
+          }
+        ],
+        "guardrail": "Enable Dependabot or Renovate with grouped weekly updates and automated CI test gates."
+      },
+      "tags": [
+        "avalancha-deps",
+        "dependencies",
+        "lockfile",
+        "supply-chain"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-avalancha-deps-17f1c6c0",
+        "title": "chore(guardrail): add tailored PR checklist (avalancha-deps)",
+        "summary": "Adds .github/pull_request_template.md tailored to avalancha-deps covering Frontend/package-lock.json, Frontend/package.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Hackadisc2026` (Frontend/package-lock.json, Frontend/package.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-backend-ayudantia-dsm--e9ec6a1-deps",
+      "catalogNumber": "CAT-12",
+      "wing": "avalancha-deps",
+      "title": "Dependency avalanche in package-lock.json",
+      "subtitle": "2578 lines churned (+2578/-0)",
+      "severity": "media",
+      "shameScore": 80,
+      "curatorNote": "A classic winter snowstorm: commit e9ec6a1 (\"inicializando proyecto express - backend\") shook package-lock.json for 2578 lines of lockfile choreography. Dependencies love sneaking surprises into huge diffs — keeping bumps in dedicated PRs saves reviewers' sanity.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+        "sha": "e9ec6a197508274b7464f80325b306adc776a6a1",
+        "shortSha": "e9ec6a1",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/e9ec6a197508274b7464f80325b306adc776a6a1",
+        "author": "DiegoCortes07",
+        "date": "2026-04-01T14:36:18-03:00",
+        "localTime": "14:36",
+        "subject": "inicializando proyecto express - backend",
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "excerpt": "Commit e9ec6a1 (\"inicializando proyecto express - backend\"): touched package-lock.json, package.json.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "totalLines": 2578,
+        "lockfilesCount": 1,
+        "filesChanged": 7
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 18,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step carefully around the Dependency Avalanche. On April 1, 2026, in Backend-Ayudantia-DSM, updating package-lock.json triggered 2578 changed lines across packages and lockfiles. Mixing dependency upgrades with feature code hides supply-chain surprises inside noisy diffs. Curator's lesson: isolate dependency bumps in dedicated pull requests with automated audit checks and lockfile verification.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Isolate dependency updates and audit lockfile diffs automatically",
+        "summary": "Commit e9ec6a1 modified dependency manifests or lockfiles in DiegoCortes07/Backend-Ayudantia-DSM. Keep package upgrades separate from application code and run automated security audits.",
+        "whyItMatters": "Bundling lockfile churn inside feature commits blinds reviewers to transitive dependency changes and supply-chain risks.",
+        "targets": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "commands": [
+          "git show --stat e9ec6a1",
+          "npm audit --omit=dev",
+          "git diff e9ec6a1~1 e9ec6a1 -- package.json"
+        ],
+        "checklist": [
+          {
+            "id": "dep-1",
+            "text": "Open dependency bumps in isolated PRs with zero mixed application code changes."
+          },
+          {
+            "id": "dep-2",
+            "text": "Run automated vulnerability checks (`npm audit` / Dependabot / Renovate) before merging lockfiles."
+          },
+          {
+            "id": "dep-3",
+            "text": "Pin exact runtime versions in CI and Dockerfiles for reproducible builds."
+          }
+        ],
+        "guardrail": "Enable Dependabot or Renovate with grouped weekly updates and automated CI test gates."
+      },
+      "tags": [
+        "avalancha-deps",
+        "dependencies",
+        "lockfile",
+        "supply-chain"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-avalancha-deps-c8860b8e",
+        "title": "chore(guardrail): add tailored PR checklist (avalancha-deps)",
+        "summary": "Adds .github/pull_request_template.md tailored to avalancha-deps covering package-lock.json, package.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend-Ayudantia-DSM` (package-lock.json, package.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-frontend-proyecto-solucion--39d44dd-deps",
+      "catalogNumber": "CAT-13",
+      "wing": "avalancha-deps",
+      "title": "Dependency avalanche in package-lock.json",
+      "subtitle": "3227 lines churned (+2531/-696)",
+      "severity": "media",
+      "shameScore": 80,
+      "curatorNote": "A classic winter snowstorm: commit 39d44dd (\"feat: Add user configuration change API and implement theme context\") shook package-lock.json for 3227 lines of lockfile choreography. Dependencies love sneaking surprises into huge diffs — keeping bumps in dedicated PRs saves reviewers' sanity.",
+      "evidence": {
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "39d44dd840f1250e3b7253d2932b8abff6cccecd",
+        "shortSha": "39d44dd",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/39d44dd840f1250e3b7253d2932b8abff6cccecd",
+        "author": "DiegoCortes07",
+        "date": "2025-12-15T18:08:54-03:00",
+        "localTime": "18:08",
+        "subject": "feat: Add user configuration change API and implement theme context",
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "excerpt": "Commit 39d44dd (\"feat: Add user configuration change API and implement theme context\"): touched package-lock.json, package.json.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "totalLines": 3227,
+        "lockfilesCount": 1,
+        "filesChanged": 45
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 18,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step carefully around the Dependency Avalanche. On December 15, 2025, in Frontend_Proyecto_Soluciones_Moviles, updating package-lock.json triggered 3227 changed lines across packages and lockfiles. Mixing dependency upgrades with feature code hides supply-chain surprises inside noisy diffs. Curator's lesson: isolate dependency bumps in dedicated pull requests with automated audit checks and lockfile verification.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Isolate dependency updates and audit lockfile diffs automatically",
+        "summary": "Commit 39d44dd modified dependency manifests or lockfiles in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. Keep package upgrades separate from application code and run automated security audits.",
+        "whyItMatters": "Bundling lockfile churn inside feature commits blinds reviewers to transitive dependency changes and supply-chain risks.",
+        "targets": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "commands": [
+          "git show --stat 39d44dd",
+          "npm audit --omit=dev",
+          "git diff 39d44dd~1 39d44dd -- package.json"
+        ],
+        "checklist": [
+          {
+            "id": "dep-1",
+            "text": "Open dependency bumps in isolated PRs with zero mixed application code changes."
+          },
+          {
+            "id": "dep-2",
+            "text": "Run automated vulnerability checks (`npm audit` / Dependabot / Renovate) before merging lockfiles."
+          },
+          {
+            "id": "dep-3",
+            "text": "Pin exact runtime versions in CI and Dockerfiles for reproducible builds."
+          }
+        ],
+        "guardrail": "Enable Dependabot or Renovate with grouped weekly updates and automated CI test gates."
+      },
+      "tags": [
+        "avalancha-deps",
+        "dependencies",
+        "lockfile",
+        "supply-chain"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-avalancha-deps-568a757f",
+        "title": "chore(guardrail): add tailored PR checklist (avalancha-deps)",
+        "summary": "Adds .github/pull_request_template.md tailored to avalancha-deps covering package-lock.json, package.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles` (package-lock.json, package.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-backend-proyecto-solucione--de9887e-deps",
+      "catalogNumber": "CAT-14",
+      "wing": "avalancha-deps",
+      "title": "Dependency avalanche in package-lock.json",
+      "subtitle": "4675 lines churned (+4675/-0)",
+      "severity": "media",
+      "shameScore": 80,
+      "curatorNote": "A classic winter snowstorm: commit de9887e (\"feat: Cambio de CommonJS a ModuleJS\") shook package-lock.json for 4675 lines of lockfile choreography. Dependencies love sneaking surprises into huge diffs — keeping bumps in dedicated PRs saves reviewers' sanity.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "de9887ef50ca8b043627325dd44cf9b986c0181e",
+        "shortSha": "de9887e",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/de9887ef50ca8b043627325dd44cf9b986c0181e",
+        "author": "DiegoCortes07",
+        "date": "2025-11-04T15:32:43-03:00",
+        "localTime": "15:32",
+        "subject": "feat: Cambio de CommonJS a ModuleJS",
+        "files": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "excerpt": "Commit de9887e (\"feat: Cambio de CommonJS a ModuleJS\"): touched package-lock.json, package.json.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "totalLines": 4675,
+        "lockfilesCount": 1,
+        "filesChanged": 22
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 18,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step carefully around the Dependency Avalanche. On November 4, 2025, in Backend_Proyecto_Soluciones_Moviles, updating package-lock.json triggered 4675 changed lines across packages and lockfiles. Mixing dependency upgrades with feature code hides supply-chain surprises inside noisy diffs. Curator's lesson: isolate dependency bumps in dedicated pull requests with automated audit checks and lockfile verification.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Isolate dependency updates and audit lockfile diffs automatically",
+        "summary": "Commit de9887e modified dependency manifests or lockfiles in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. Keep package upgrades separate from application code and run automated security audits.",
+        "whyItMatters": "Bundling lockfile churn inside feature commits blinds reviewers to transitive dependency changes and supply-chain risks.",
+        "targets": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "commands": [
+          "git show --stat de9887e",
+          "npm audit --omit=dev",
+          "git diff de9887e~1 de9887e -- package.json"
+        ],
+        "checklist": [
+          {
+            "id": "dep-1",
+            "text": "Open dependency bumps in isolated PRs with zero mixed application code changes."
+          },
+          {
+            "id": "dep-2",
+            "text": "Run automated vulnerability checks (`npm audit` / Dependabot / Renovate) before merging lockfiles."
+          },
+          {
+            "id": "dep-3",
+            "text": "Pin exact runtime versions in CI and Dockerfiles for reproducible builds."
+          }
+        ],
+        "guardrail": "Enable Dependabot or Renovate with grouped weekly updates and automated CI test gates."
+      },
+      "tags": [
+        "avalancha-deps",
+        "dependencies",
+        "lockfile",
+        "supply-chain"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-avalancha-deps-7fb049cc",
+        "title": "chore(guardrail): add tailored PR checklist (avalancha-deps)",
+        "summary": "Adds .github/pull_request_template.md tailored to avalancha-deps covering package-lock.json, package.json.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles` (package-lock.json, package.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-portfolio--f8a1b0e-weekend",
+      "catalogNumber": "CAT-15",
+      "wing": "fin-de-semana",
+      "title": "Sunday code session at 13:48",
+      "subtitle": "\"feat: portafolio en Astro con proyectos publ\" on Sunday (-03:00)",
+      "severity": "media",
+      "shameScore": 76,
+      "curatorNote": "No rest for the elves: commit f8a1b0e arrived on Sunday at 13:48 (-03:00) touching .github/workflows/deploy.yml. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "evidence": {
+        "repo": "DiegoCortes07/portfolio",
+        "sha": "f8a1b0e57d00bc68fd80608aa262385a56352c61",
+        "shortSha": "f8a1b0e",
+        "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/f8a1b0e57d00bc68fd80608aa262385a56352c61",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T13:48:18-03:00",
+        "localTime": "13:48",
+        "subject": "feat: portafolio en Astro con proyectos publicos de GitHub",
+        "files": [
+          ".github/workflows/deploy.yml",
+          ".gitignore",
+          ".vscode/extensions.json",
+          ".vscode/launch.json",
+          "AGENTS.md",
+          "README.md",
+          "astro.config.mjs",
+          "package-lock.json",
+          "package.json",
+          "public/favicon.ico",
+          "public/favicon.svg",
+          "src/components/ProjectCard.astro"
+        ],
+        "excerpt": "Sunday 13:48 (-03:00) · f8a1b0e (\"feat: portafolio en Astro con proyectos publicos de GitHub\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 0,
+        "dayLabel": "Sunday",
+        "localTime": "13:48",
+        "isFridayDeploy": false
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On October 18, 2026, at 13:48 on Sunday, changes landed in portfolio touching deploy.yml while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit f8a1b0e landed in DiegoCortes07/portfolio on Sunday at 13:48. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          ".github/workflows/deploy.yml",
+          ".gitignore",
+          ".vscode/extensions.json",
+          ".vscode/launch.json",
+          "AGENTS.md",
+          "README.md"
+        ],
+        "commands": [
+          "git show --stat f8a1b0e",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-a3a5afc5",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering .github/workflows/deploy.yml, .gitignore.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/portfolio` (.github/workflows/deploy.yml, .gitignore, .vscode/extensions.json, .vscode/launch.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fix-eterno--diegocortes07-aether--19069ae-streak-3",
+      "catalogNumber": "CAT-16",
+      "wing": "fix-eterno",
+      "title": "Streak of 3 consecutive fixes",
+      "subtitle": "3 consecutive retries in git history",
+      "severity": "media",
+      "shameScore": 75,
+      "curatorNote": "A choreography of optimism and grit: 3 back-to-back commits trying to tame the exact same issue. Each subject reads a little more desperate than the last while docs/aether-chat-processes.md absorbed patch after patch. Running tests locally and squashing the branch would have spared the log a few gray hairs.",
+      "evidence": {
+        "repo": "DiegoCortes07/aether",
+        "sha": "19069aeb0675ddf848afba5df033c6722b818ffe",
+        "shortSha": "19069ae",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/19069aeb0675ddf848afba5df033c6722b818ffe",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T20:20:23-03:00",
+        "localTime": "20:20",
+        "subject": "fix(aether): ask the model when an answer only sounds like a promise",
+        "files": [
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs"
+        ],
+        "excerpt": "Full sequence (3 commits): b0ce4cb \"fix(aether): go on where an integration was asked for, wherever its card is accepted\" → 1bd439a \"fix(aether): say how an agent at rest stands even if it left something running\" → 19069ae \"fix(aether): ask the model when an answer only sounds like a promise\".",
+        "relatedCommits": [
+          {
+            "sha": "b0ce4cbab4796801651e557e75919ad24438bd59",
+            "shortSha": "b0ce4cb",
+            "subject": "fix(aether): go on where an integration was asked for, wherever its card is accepted",
+            "date": "2026-12-30T20:20:20-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/b0ce4cbab4796801651e557e75919ad24438bd59"
+          },
+          {
+            "sha": "1bd439ae5540cc76d2e575f309745c07698d6326",
+            "shortSha": "1bd439a",
+            "subject": "fix(aether): say how an agent at rest stands even if it left something running",
+            "date": "2026-12-30T20:20:21-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/1bd439ae5540cc76d2e575f309745c07698d6326"
+          },
+          {
+            "sha": "19069aeb0675ddf848afba5df033c6722b818ffe",
+            "shortSha": "19069ae",
+            "subject": "fix(aether): ask the model when an answer only sounds like a promise",
+            "date": "2026-12-30T20:20:23-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/19069aeb0675ddf848afba5df033c6722b818ffe"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "streakLength": 3,
+        "elapsedMinutes": 0,
+        "thrashedFilesCount": 2,
+        "totalCommitsInStreak": 3
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Step up to The Eternal Fix. On December 30, 2026, in aether, the log chained 3 consecutive retries touching aether-chat-processes.md, turning commit messages into a live cry for help. Treating your remote repository like a compiler floods the history and buries the root cause. Curator's lesson: run fast tests locally and squash your trials before you push.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Validate locally and squash retry chains before pushing",
+        "summary": "DiegoCortes07/aether recorded 3 consecutive fix commits. Verify fixes locally with fast targeted tests and autosquash noise before sharing your branch.",
+        "whyItMatters": "Using the remote repository or CI as a compiler pollutes git log, burns pipeline minutes, and obscures the true root cause of a defect.",
+        "targets": [
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs"
+        ],
+        "commands": [
+          "git log -n 3 --oneline 19069ae",
+          "git rebase -i --autosquash 19069ae~3",
+          "git commit --fixup=19069ae"
+        ],
+        "checklist": [
+          {
+            "id": "fix-1",
+            "text": "Reproduce the bug locally and write a focused regression test before editing the fix."
+          },
+          {
+            "id": "fix-2",
+            "text": "Run your linter and targeted tests locally before every `git push`."
+          },
+          {
+            "id": "fix-3",
+            "text": "Fold trial commits (`fix2`, `typo`, `pls work`) with `git rebase -i` or Squash \u0026 Merge on the PR."
+          },
+          {
+            "id": "fix-4",
+            "text": "Review docs/aether-chat-processes.md for accumulated band-aid patches and leftover debug code."
+          }
+        ],
+        "guardrail": "Wire a `pre-push` hook running fast unit tests and enable Squash \u0026 Merge on pull requests to keep the main branch readable."
+      },
+      "tags": [
+        "fix-eterno",
+        "fix-streak",
+        "retries",
+        "history-noise"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fix-eterno-7a3cdcdb",
+        "title": "chore(guardrail): add tailored PR checklist (fix-eterno)",
+        "summary": "Adds .github/pull_request_template.md tailored to fix-eterno covering docs/aether-chat-processes.md, src-tauri/src/aether.rs.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Local Verification \u0026 Squash Guardrail\n+\n+Triggered by consecutive retry commits touching `docs/aether-chat-processes.md, src-tauri/src/aether.rs` in `DiegoCortes07/aether`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Targeted tests and linter passed locally before pushing.\n+- [ ] Trial commits (`fix2`, `typo`, `pls work`) were squashed or marked for Squash \u0026 Merge.\n+- [ ] Regression test added for the root cause.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-aether--e84bd4d-sprint-34",
+      "catalogNumber": "CAT-17",
+      "wing": "reliquia-genesis",
+      "title": "34-commit marathon on 2026-12-30",
+      "subtitle": "High-velocity burst inside DiegoCortes07/aether",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "Pure workshop energy: on 2026-12-30, DiegoCortes07/aether absorbed 34 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/aether",
+        "sha": "e84bd4d995103aee34d6da20040bc8238da979bd",
+        "shortSha": "e84bd4d",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/e84bd4d995103aee34d6da20040bc8238da979bd",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T23:26:17-03:00",
+        "localTime": "23:26",
+        "subject": "docs(chat): distinguish interactive defaults from the strict automation profile",
+        "files": [
+          "docs/perf/aether-native-eval.md",
+          "src-tauri/src/aether/native_turn/tests/source_eval/live.rs",
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/backlog.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs"
+        ],
+        "excerpt": "Sprint on 2026-12-30: 13a7b22 \"test(chat): exercise provider retries and real approved Git operations end to end\" → 1332c31 \"fix(aether): ask before a turn nobody wrote changes anything\" → 5cbdf88 \"fix(aether): tell a scheduled integration's news in the chat that asked\" → a3c7e91 \"fix(aether): keep what pipelines and encargos launch in the chat that asked\" → 3b97a01 \"fix(aether): keep the answer honest when its extra step fails\".",
+        "relatedCommits": [
+          {
+            "sha": "13a7b22264ac77117778e0464bd44956c5d519a9",
+            "shortSha": "13a7b22",
+            "subject": "test(chat): exercise provider retries and real approved Git operations end to end",
+            "date": "2026-12-30T18:02:25-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/13a7b22264ac77117778e0464bd44956c5d519a9"
+          },
+          {
+            "sha": "1332c31be9f04deeb1ffaa12f10953acd9b1c5ee",
+            "shortSha": "1332c31",
+            "subject": "fix(aether): ask before a turn nobody wrote changes anything",
+            "date": "2026-12-30T18:36:59-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/1332c31be9f04deeb1ffaa12f10953acd9b1c5ee"
+          },
+          {
+            "sha": "5cbdf8818267aeab8ba88adc0033c1f2bb7d66a9",
+            "shortSha": "5cbdf88",
+            "subject": "fix(aether): tell a scheduled integration's news in the chat that asked",
+            "date": "2026-12-30T18:37:01-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/5cbdf8818267aeab8ba88adc0033c1f2bb7d66a9"
+          },
+          {
+            "sha": "a3c7e914acfeae10e7dc63ce3f34fcf66329f451",
+            "shortSha": "a3c7e91",
+            "subject": "fix(aether): keep what pipelines and encargos launch in the chat that asked",
+            "date": "2026-12-30T18:37:02-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/a3c7e914acfeae10e7dc63ce3f34fcf66329f451"
+          },
+          {
+            "sha": "3b97a01a0beb3fecaebe77f65a1a8200e43aaa20",
+            "shortSha": "3b97a01",
+            "subject": "fix(aether): keep the answer honest when its extra step fails",
+            "date": "2026-12-30T18:37:05-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/3b97a01a0beb3fecaebe77f65a1a8200e43aaa20"
+          },
+          {
+            "sha": "dce9828a8afd4904776e71ec4695865d8098397d",
+            "shortSha": "dce9828",
+            "subject": "fix(tui): keep what the user reads when a turn opens by itself",
+            "date": "2026-12-30T18:37:06-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/aether/commit/dce9828a8afd4904776e71ec4695865d8098397d"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 34,
+        "sprintDate": "2026-12-30"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On December 30, 2026, in aether, our curator uncovered a spirited burst of 34 commits in a single day touching aether-native-eval.md. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Bookmark project milestones and pace intense commit marathons",
-        "summary": "Commit 2d720e9 marks a 5-commit single-day sprint in northpole-dev/checkout-legacy. Tag key releases and record architecture context while decisions are fresh.",
+        "summary": "Commit e84bd4d marks a 34-commit single-day sprint in DiegoCortes07/aether. Tag key releases and record architecture context while decisions are fresh.",
         "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
         "targets": [
-          "src/cart.js"
+          "docs/perf/aether-native-eval.md",
+          "src-tauri/src/aether/native_turn/tests/source_eval/live.rs",
+          "docs/aether-chat-processes.md",
+          "src-tauri/src/aether.rs",
+          "src-tauri/src/aether/backlog.rs",
+          "src-tauri/src/aether/compute/auto/chat.rs"
         ],
         "commands": [
-          "git show --stat 2d720e9",
+          "git show --stat e84bd4d",
           "git tag -a v0.1.0 -m \"First milestone\"",
           "git log --reverse --oneline -n 5"
         ],
@@ -1468,58 +2510,3241 @@ window.__MUSEO_DATA__ = {
         "sprint",
         "milestone"
       ],
-      "firstCataloguedRound": 1,
-      "isNewThisRound": false
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-6fa807ad",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering docs/perf/aether-native-eval.md, src-tauri/src/aether/native_turn/tests/source_eval/live.rs.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/aether` (docs/perf/aether-native-eval.md, src-tauri/src/aether/native_turn/tests/source_eval/live.rs, docs/aether-chat-processes.md, src-tauri/src/aether.rs).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
     },
     {
-      "id": "reliquia-genesis--northpole-dev-holiday-landing--fbf76c4-genesis",
-      "catalogNumber": "CAT-13",
+      "id": "reliquia-genesis--diegocortes07-coal-and-commits--3c73f35-sprint-31",
+      "catalogNumber": "CAT-18",
       "wing": "reliquia-genesis",
-      "title": "Archive relic: \"feat(landing): initial holiday cam\"",
-      "subtitle": "Earliest inspected commit in northpole-dev/holiday-landing (2026-12-01)",
+      "title": "31-commit marathon on 2026-12-30",
+      "subtitle": "High-velocity burst inside DiegoCortes07/coal-and-commits",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "Pure workshop energy: on 2026-12-30, DiegoCortes07/coal-and-commits absorbed 31 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/coal-and-commits",
+        "sha": "3c73f35f3547d683e547f6aa3940df01ac6e87b1",
+        "shortSha": "3c73f35",
+        "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/3c73f35f3547d683e547f6aa3940df01ac6e87b1",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T21:47:24-03:00",
+        "localTime": "21:47",
+        "subject": "chore(deploy): set Fly.io app name to coal-and-commits",
+        "files": [
+          ".gitignore",
+          "README.md",
+          "lib/schema.mjs",
+          "odd/tasks/museo-de-los-horrores.md",
+          "package.json",
+          "lib/connectors/box.mjs"
+        ],
+        "excerpt": "Sprint on 2026-12-30: dae2d8a \"Initial commit\" → 7b291f9 \"chore: scaffold project, ODD task tracker, and shared museum schema\" → 945e236 \"feat(connectors): add Sprites 2 gateway adapters and Spanish hybrid search\" → d1cf8f6 \"feat(curatorship): add zero-leak redaction, 6 horror detectors, audioguide scripts, and lessons\" → 9312d30 \"feat(cli): add curator CLI and zero-dependency live museum HTTP server\".",
+        "relatedCommits": [
+          {
+            "sha": "dae2d8a22eda3cc9b4bc999611cc305b6bd581e5",
+            "shortSha": "dae2d8a",
+            "subject": "Initial commit",
+            "date": "2026-12-30T18:01:47-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/dae2d8a22eda3cc9b4bc999611cc305b6bd581e5"
+          },
+          {
+            "sha": "7b291f93a5aa491d6660552e2f3b0496f6c96c77",
+            "shortSha": "7b291f9",
+            "subject": "chore: scaffold project, ODD task tracker, and shared museum schema",
+            "date": "2026-12-30T18:06:36-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/7b291f93a5aa491d6660552e2f3b0496f6c96c77"
+          },
+          {
+            "sha": "945e236ada50ad0a0c2a6cbb1a70541d92fc201c",
+            "shortSha": "945e236",
+            "subject": "feat(connectors): add Sprites 2 gateway adapters and Spanish hybrid search",
+            "date": "2026-12-30T18:16:52-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/945e236ada50ad0a0c2a6cbb1a70541d92fc201c"
+          },
+          {
+            "sha": "d1cf8f68365aacc893d192fa4683550422998d8d",
+            "shortSha": "d1cf8f6",
+            "subject": "feat(curatorship): add zero-leak redaction, 6 horror detectors, audioguide scripts, and lessons",
+            "date": "2026-12-30T18:17:29-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/d1cf8f68365aacc893d192fa4683550422998d8d"
+          },
+          {
+            "sha": "9312d30a732976239d825d55ff4604689a32ccc7",
+            "shortSha": "9312d30",
+            "subject": "feat(cli): add curator CLI and zero-dependency live museum HTTP server",
+            "date": "2026-12-30T18:23:29-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/9312d30a732976239d825d55ff4604689a32ccc7"
+          },
+          {
+            "sha": "e22ccdcb12cce743dd59567aabd6cfeadbc62cee",
+            "shortSha": "e22ccdc",
+            "subject": "feat(curator): add local Git forensics, demo replay, nightly rounds, and bundle writer",
+            "date": "2026-12-30T18:23:29-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/e22ccdcb12cce743dd59567aabd6cfeadbc62cee"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 31,
+        "sprintDate": "2026-12-30"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On December 30, 2026, in coal-and-commits, our curator uncovered a spirited burst of 31 commits in a single day touching .gitignore. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 3c73f35 marks a 31-commit single-day sprint in DiegoCortes07/coal-and-commits. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          ".gitignore",
+          "README.md",
+          "lib/schema.mjs",
+          "odd/tasks/museo-de-los-horrores.md",
+          "package.json",
+          "lib/connectors/box.mjs"
+        ],
+        "commands": [
+          "git show --stat 3c73f35",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-b32db3ee",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering .gitignore, README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/coal-and-commits` (.gitignore, README.md, lib/schema.mjs, odd/tasks/museo-de-los-horrores.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-diegocortes07--9efee38-weekend",
+      "catalogNumber": "CAT-19",
+      "wing": "fin-de-semana",
+      "title": "Sunday code session at 23:38",
+      "subtitle": "\"style: agregar banners SVG adaptativos y ace\" on Sunday (-03:00)",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "No rest for the elves: commit 9efee38 arrived on Sunday at 23:38 (-03:00) touching README.md. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "9efee3872a3d4cc923d7eeee58b99c51b0aab9b3",
+        "shortSha": "9efee38",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/9efee3872a3d4cc923d7eeee58b99c51b0aab9b3",
+        "author": "DiegoCortes07",
+        "date": "2026-12-27T23:38:54-03:00",
+        "localTime": "23:38",
+        "subject": "style: agregar banners SVG adaptativos y acentos visuales al perfil",
+        "files": [
+          "README.md",
+          "assets/aether-card-dark.svg",
+          "assets/aether-card-light.svg",
+          "assets/banner-dark.svg",
+          "assets/banner-light.svg"
+        ],
+        "excerpt": "Sunday 23:38 (-03:00) · 9efee38 (\"style: agregar banners SVG adaptativos y acentos visuales al perfil\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 0,
+        "dayLabel": "Sunday",
+        "localTime": "23:38",
+        "isFridayDeploy": false
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On December 27, 2026, at 23:38 on Sunday, changes landed in DiegoCortes07 touching README.md while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit 9efee38 landed in DiegoCortes07/DiegoCortes07 on Sunday at 23:38. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          "README.md",
+          "assets/aether-card-dark.svg",
+          "assets/aether-card-light.svg",
+          "assets/banner-dark.svg",
+          "assets/banner-light.svg"
+        ],
+        "commands": [
+          "git show --stat 9efee38",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-6825f960",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering README.md, assets/aether-card-dark.svg.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/DiegoCortes07` (README.md, assets/aether-card-dark.svg, assets/aether-card-light.svg, assets/banner-dark.svg).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-portfolio--6ac8efc-sprint-8",
+      "catalogNumber": "CAT-20",
+      "wing": "reliquia-genesis",
+      "title": "8-commit marathon on 2026-10-18",
+      "subtitle": "High-velocity burst inside DiegoCortes07/portfolio",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "Pure workshop energy: on 2026-10-18, DiegoCortes07/portfolio absorbed 8 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/portfolio",
+        "sha": "6ac8efc147588fd107662c6d3b9e362a7575972e",
+        "shortSha": "6ac8efc",
+        "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/6ac8efc147588fd107662c6d3b9e362a7575972e",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T15:07:23-03:00",
+        "localTime": "15:07",
+        "subject": "feat: Tunesly con frontend y backend enlazados lado a lado",
+        "files": [
+          ".github/workflows/deploy.yml",
+          ".gitignore",
+          ".vscode/extensions.json",
+          ".vscode/launch.json",
+          "AGENTS.md",
+          "README.md"
+        ],
+        "excerpt": "Sprint on 2026-10-18: f8a1b0e \"feat: portafolio en Astro con proyectos publicos de GitHub\" → 057ae73 \"fix(ci): usar Node 24 en el deploy, requerido por Astro\" → 16dc046 \"fix(ci): build manual con Node 24 en el workflow de Pages\" → 2d4c7b8 \"feat: portafolio sincronizado con la API de GitHub y rebuild diario\" → 5b7dc00 \"docs: documentar la sincronizacion automatica con GitHub\".",
+        "relatedCommits": [
+          {
+            "sha": "f8a1b0e57d00bc68fd80608aa262385a56352c61",
+            "shortSha": "f8a1b0e",
+            "subject": "feat: portafolio en Astro con proyectos publicos de GitHub",
+            "date": "2026-10-18T13:48:18-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/f8a1b0e57d00bc68fd80608aa262385a56352c61"
+          },
+          {
+            "sha": "057ae73fb2b72e5c75843e77d0d9cf3c6e36db67",
+            "shortSha": "057ae73",
+            "subject": "fix(ci): usar Node 24 en el deploy, requerido por Astro",
+            "date": "2026-10-18T13:49:22-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/057ae73fb2b72e5c75843e77d0d9cf3c6e36db67"
+          },
+          {
+            "sha": "16dc046453bb1a0d8eae0d89c840ef944cded991",
+            "shortSha": "16dc046",
+            "subject": "fix(ci): build manual con Node 24 en el workflow de Pages",
+            "date": "2026-10-18T13:50:19-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/16dc046453bb1a0d8eae0d89c840ef944cded991"
+          },
+          {
+            "sha": "2d4c7b8477411af018e35a36b3cbe71979ecc63f",
+            "shortSha": "2d4c7b8",
+            "subject": "feat: portafolio sincronizado con la API de GitHub y rebuild diario",
+            "date": "2026-10-18T14:33:51-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/2d4c7b8477411af018e35a36b3cbe71979ecc63f"
+          },
+          {
+            "sha": "5b7dc00999374aad6e27921b91fb67d30864ca9c",
+            "shortSha": "5b7dc00",
+            "subject": "docs: documentar la sincronizacion automatica con GitHub",
+            "date": "2026-10-18T14:34:56-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/5b7dc00999374aad6e27921b91fb67d30864ca9c"
+          },
+          {
+            "sha": "bed23f712407fccd4302f6174baeb24b941eedbe",
+            "shortSha": "bed23f7",
+            "subject": "feat(ui): animaciones de entrada, fondo vivo, progreso de scroll y halo interactivo",
+            "date": "2026-10-18T14:47:13-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/bed23f712407fccd4302f6174baeb24b941eedbe"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 8,
+        "sprintDate": "2026-10-18"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On October 18, 2026, in portfolio, our curator uncovered a spirited burst of 8 commits in a single day touching deploy.yml. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 6ac8efc marks a 8-commit single-day sprint in DiegoCortes07/portfolio. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          ".github/workflows/deploy.yml",
+          ".gitignore",
+          ".vscode/extensions.json",
+          ".vscode/launch.json",
+          "AGENTS.md",
+          "README.md"
+        ],
+        "commands": [
+          "git show --stat 6ac8efc",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-1e636402",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering .github/workflows/deploy.yml, .gitignore.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/portfolio` (.github/workflows/deploy.yml, .gitignore, .vscode/extensions.json, .vscode/launch.json).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-hackadisc2026--706423e-sprint-16",
+      "catalogNumber": "CAT-21",
+      "wing": "reliquia-genesis",
+      "title": "16-commit marathon on 2026-08-04",
+      "subtitle": "High-velocity burst inside DiegoCortes07/Hackadisc2026",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "Pure workshop energy: on 2026-08-04, DiegoCortes07/Hackadisc2026 absorbed 16 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "706423e594a2883aafa65326096a536d7bd53605",
+        "shortSha": "706423e",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/706423e594a2883aafa65326096a536d7bd53605",
+        "author": "3l1asf5",
+        "date": "2026-08-04T22:57:47-04:00",
+        "localTime": "22:57",
+        "subject": "feat: INSECAP palette, team targets, and dashboard UX improvements",
+        "files": [
+          "Backend/app/forecasting.py",
+          "Backend/app/repository.py",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/dashboard/metric-card.tsx",
+          "Frontend/components/dashboard/seller-dashboard.tsx",
+          "Frontend/lib/types.ts"
+        ],
+        "excerpt": "Sprint on 2026-08-04: 2e37dc1 \"feat(kpis): muestra cotizaciones y tasa de conversion en el dashboard\" → 6d04dfb \"docs: agrega guia de puesta en marcha con SQLite\" → f970e73 \"feat: Se agregaron vistas detalladas de operaciones mensuales, cotizaciones y vendedores, junto con nuevos componentes de interfaz.\" → bbb59bb \"feat(api): agrega el detalle por vendedor que tenia el backend de Diego\" → 4a64bcb \"docs: agrega el diagrama de tablas del modelo\".",
+        "relatedCommits": [
+          {
+            "sha": "2e37dc1e95108d6d854c7a3cdcb9a7f671796c20",
+            "shortSha": "2e37dc1",
+            "subject": "feat(kpis): muestra cotizaciones y tasa de conversion en el dashboard",
+            "date": "2026-08-04T16:09:27-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/2e37dc1e95108d6d854c7a3cdcb9a7f671796c20"
+          },
+          {
+            "sha": "6d04dfbb146a765e39c21ca0713751fc6623296a",
+            "shortSha": "6d04dfb",
+            "subject": "docs: agrega guia de puesta en marcha con SQLite",
+            "date": "2026-08-04T16:28:47-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/6d04dfbb146a765e39c21ca0713751fc6623296a"
+          },
+          {
+            "sha": "f970e733b921cd4d1d1a20a524f0a37c55f40032",
+            "shortSha": "f970e73",
+            "subject": "feat: Se agregaron vistas detalladas de operaciones mensuales, cotizaciones y vendedores, junto con nuevos componentes de interfaz.",
+            "date": "2026-08-04T17:00:23-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/f970e733b921cd4d1d1a20a524f0a37c55f40032"
+          },
+          {
+            "sha": "bbb59bbfa64947138c2db604d3aa3f0730450ede",
+            "shortSha": "bbb59bb",
+            "subject": "feat(api): agrega el detalle por vendedor que tenia el backend de Diego",
+            "date": "2026-08-04T17:08:16-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/bbb59bbfa64947138c2db604d3aa3f0730450ede"
+          },
+          {
+            "sha": "4a64bcb7e1d6bf918476489ee93065d4c11f0777",
+            "shortSha": "4a64bcb",
+            "subject": "docs: agrega el diagrama de tablas del modelo",
+            "date": "2026-08-04T17:08:17-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/4a64bcb7e1d6bf918476489ee93065d4c11f0777"
+          },
+          {
+            "sha": "fd3c9883f46dc52eaa1c63ce1f7421f6e05ea2c2",
+            "shortSha": "fd3c988",
+            "subject": "fix(etl): deja de descartar las facturaciones de 2022",
+            "date": "2026-08-04T17:08:17-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/fd3c9883f46dc52eaa1c63ce1f7421f6e05ea2c2"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 16,
+        "sprintDate": "2026-08-04"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On August 4, 2026, in Hackadisc2026, our curator uncovered a spirited burst of 16 commits in a single day touching forecasting.py. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 706423e marks a 16-commit single-day sprint in DiegoCortes07/Hackadisc2026. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "Backend/app/forecasting.py",
+          "Backend/app/repository.py",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/dashboard/metric-card.tsx",
+          "Frontend/components/dashboard/seller-dashboard.tsx",
+          "Frontend/lib/types.ts"
+        ],
+        "commands": [
+          "git show --stat 706423e",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-c94cda7b",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering Backend/app/forecasting.py, Backend/app/repository.py.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Hackadisc2026` (Backend/app/forecasting.py, Backend/app/repository.py, Frontend/components/dashboard/management-dashboard.tsx, Frontend/components/dashboard/metric-card.tsx).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-backend-ayudantia-dsm--e6e988c-weekend",
+      "catalogNumber": "CAT-22",
+      "wing": "fin-de-semana",
+      "title": "Saturday code session at 16:14",
+      "subtitle": "\"feat: agregar modelo, migración y controlado\" on Saturday (-04:00)",
+      "severity": "media",
+      "shameScore": 73,
+      "curatorNote": "No rest for the elves: commit e6e988c arrived on Saturday at 16:14 (-04:00) touching Pruebas http/product.http. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+        "sha": "e6e988c412a6303376e71a81304657928a977a3e",
+        "shortSha": "e6e988c",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/e6e988c412a6303376e71a81304657928a977a3e",
+        "author": "DiegoCortes07",
+        "date": "2026-05-09T16:14:57-04:00",
+        "localTime": "16:14",
+        "subject": "feat: agregar modelo, migración y controladores para productos; implementar seeder para productos y roles",
+        "files": [
+          "Pruebas http/product.http",
+          "README.md",
+          "src/controllers/product.js",
+          "src/database/migrations/20260506110000-create-products.cjs",
+          "src/database/seedDatabase.js",
+          "src/database/seeders/products.js",
+          "src/database/seeders/roles.js",
+          "src/database/seeders/users.js",
+          "src/models/product.js",
+          "src/models/user.js",
+          "src/routes/api.js",
+          "src/routes/api/product.js"
+        ],
+        "excerpt": "Saturday 16:14 (-04:00) · e6e988c (\"feat: agregar modelo, migración y controladores para productos; implementar seeder para productos y roles\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 6,
+        "dayLabel": "Saturday",
+        "localTime": "16:14",
+        "isFridayDeploy": false
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On May 9, 2026, at 16:14 on Saturday, changes landed in Backend-Ayudantia-DSM touching product.http while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit e6e988c landed in DiegoCortes07/Backend-Ayudantia-DSM on Saturday at 16:14. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          "Pruebas http/product.http",
+          "README.md",
+          "src/controllers/product.js",
+          "src/database/migrations/20260506110000-create-products.cjs",
+          "src/database/seedDatabase.js",
+          "src/database/seeders/products.js"
+        ],
+        "commands": [
+          "git show --stat e6e988c",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-bdebc06a",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering Pruebas http/product.http, README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend-Ayudantia-DSM` (Pruebas http/product.http, README.md, src/controllers/product.js, src/database/migrations/20260506110000-create-products.cjs).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-hackadisc2026--998f487-friday-deploy",
+      "catalogNumber": "CAT-23",
+      "wing": "fin-de-semana",
+      "title": "Friday evening push at 20:22",
+      "subtitle": "\"feat: agregar funciones para bloquear y libe\" on Friday evening (-04:00)",
+      "severity": "media",
+      "shameScore": 72,
+      "curatorNote": "Bold holiday energy: commit 998f487 sailed into DiegoCortes07/Hackadisc2026 on Friday at 20:22 (-04:00) right when sensible engineers were closing their laptops. May your tests stay green and your weekend phone stay silent.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "998f48795d2f4cff8698824acfa5314d6eb926be",
+        "shortSha": "998f487",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/998f48795d2f4cff8698824acfa5314d6eb926be",
+        "author": "DiegoCortes07",
+        "date": "2026-08-07T20:22:05-04:00",
+        "localTime": "20:22",
+        "subject": "feat: agregar funciones para bloquear y liberar el scroll del body al abrir paneles, mejorando la experiencia de usuario",
+        "files": [
+          ".claude/settings.local.json",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/ui/sheet.tsx"
+        ],
+        "excerpt": "Friday evening 20:22 (-04:00) · 998f487 (\"feat: agregar funciones para bloquear y liberar el scroll del body al abrir paneles, mejorando la experiencia de usuario\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 5,
+        "dayLabel": "Friday evening",
+        "localTime": "20:22",
+        "isFridayDeploy": true
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On August 7, 2026, at 20:22 on Friday evening, changes landed in Hackadisc2026 touching settings.local.json while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit 998f487 landed in DiegoCortes07/Hackadisc2026 on Friday evening at 20:22. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          ".claude/settings.local.json",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/ui/sheet.tsx"
+        ],
+        "commands": [
+          "git show --stat 998f487",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-0d729d01",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering .claude/settings.local.json, Frontend/components/dashboard/management-dashboard.tsx.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Hackadisc2026` (.claude/settings.local.json, Frontend/components/dashboard/management-dashboard.tsx, Frontend/components/ui/sheet.tsx).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-backend-proyecto-solucione--99fa7b7-friday-deploy",
+      "catalogNumber": "CAT-24",
+      "wing": "fin-de-semana",
+      "title": "Friday evening push at 22:06",
+      "subtitle": "\"feat: Subir covers de playlists a cloud, atr\" on Friday evening (-03:00)",
+      "severity": "media",
+      "shameScore": 72,
+      "curatorNote": "Bold holiday energy: commit 99fa7b7 sailed into DiegoCortes07/Backend_Proyecto_Soluciones_Moviles on Friday at 22:06 (-03:00) right when sensible engineers were closing their laptops. May your tests stay green and your weekend phone stay silent.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "99fa7b77b2d3800591963cbd73e36a36e77f8828",
+        "shortSha": "99fa7b7",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/99fa7b77b2d3800591963cbd73e36a36e77f8828",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-12T22:06:15-03:00",
+        "localTime": "22:06",
+        "subject": "feat: Subir covers de playlists a cloud, atributo alias de usuario:",
+        "files": [
+          "src/config/cloudinary.js",
+          "src/controllers/playlistController.js",
+          "src/controllers/userController.js",
+          "src/database/migrations/20251101223422-create-user.js",
+          "src/models/user.js",
+          "src/routes/api/playlist.js"
+        ],
+        "excerpt": "Friday evening 22:06 (-03:00) · 99fa7b7 (\"feat: Subir covers de playlists a cloud, atributo alias de usuario:\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 5,
+        "dayLabel": "Friday evening",
+        "localTime": "22:06",
+        "isFridayDeploy": true
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On December 12, 2025, at 22:06 on Friday evening, changes landed in Backend_Proyecto_Soluciones_Moviles touching cloudinary.js while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit 99fa7b7 landed in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles on Friday evening at 22:06. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          "src/config/cloudinary.js",
+          "src/controllers/playlistController.js",
+          "src/controllers/userController.js",
+          "src/database/migrations/20251101223422-create-user.js",
+          "src/models/user.js",
+          "src/routes/api/playlist.js"
+        ],
+        "commands": [
+          "git show --stat 99fa7b7",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-fin-de-semana-7c299309",
+        "title": "chore(guardrail): add tailored PR checklist (fin-de-semana)",
+        "summary": "Adds .github/pull_request_template.md tailored to fin-de-semana covering src/config/cloudinary.js, src/controllers/playlistController.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles` (src/config/cloudinary.js, src/controllers/playlistController.js, src/controllers/userController.js, src/database/migrations/20251101223422-create-user.js).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--f69303a",
+      "catalogNumber": "CAT-25",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 03:30 (-03:00)",
+      "subtitle": "Pushed at 03:30 local time while the city slept",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "At 03:30 local time (-03:00), github-actions[bot] pushed \"chore: sincronizar README del perfil [skip ci]\" to DiegoCortes07/DiegoCortes07. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "f69303ace834a9ee441db6314bbc2f3c41a1ca75",
+        "shortSha": "f69303a",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/f69303ace834a9ee441db6314bbc2f3c41a1ca75",
+        "author": "github-actions[bot]",
+        "date": "2026-12-22T03:30:19-03:00",
+        "localTime": "03:30",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "Author local clock: 03:30 (-03:00) on 2026-12-22. Message: \"chore: sincronizar README del perfil [skip ci]\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 3,
+        "localMinute": 30,
+        "localTime": "03:30",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 22, 2026, at 03:30 local time, someone pushed changes to DiegoCortes07 touching README.md while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit f69303a was authored at 03:30 local time in DiegoCortes07/DiegoCortes07. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git show f69303a",
+          "git revert --no-edit f69303a",
+          "git log --since=\"1 day ago\" --stat -- README.md"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of f69303a."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-e0639729",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `README.md` in `DiegoCortes07/DiegoCortes07`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--f9c6b2b",
+      "catalogNumber": "CAT-26",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:59 (-03:00)",
+      "subtitle": "Pushed at 02:59 local time while the city slept",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "At 02:59 local time (-03:00), github-actions[bot] pushed \"chore: sincronizar README del perfil [skip ci]\" to DiegoCortes07/DiegoCortes07. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "f9c6b2bc21033206dd24180d45020cce84f8361d",
+        "shortSha": "f9c6b2b",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/f9c6b2bc21033206dd24180d45020cce84f8361d",
+        "author": "github-actions[bot]",
+        "date": "2026-12-07T02:59:13-03:00",
+        "localTime": "02:59",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "Author local clock: 02:59 (-03:00) on 2026-12-07. Message: \"chore: sincronizar README del perfil [skip ci]\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 59,
+        "localTime": "02:59",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 7, 2026, at 02:59 local time, someone pushed changes to DiegoCortes07 touching README.md while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit f9c6b2b was authored at 02:59 local time in DiegoCortes07/DiegoCortes07. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git show f9c6b2b",
+          "git revert --no-edit f9c6b2b",
+          "git log --since=\"1 day ago\" --stat -- README.md"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of f9c6b2b."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-e4892e7e",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `README.md` in `DiegoCortes07/DiegoCortes07`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--7fc9677",
+      "catalogNumber": "CAT-27",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:38 (-03:00)",
+      "subtitle": "Pushed at 02:38 local time while the city slept",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "At 02:38 local time (-03:00), github-actions[bot] pushed \"chore: sincronizar README del perfil [skip ci]\" to DiegoCortes07/DiegoCortes07. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "7fc96771ec76e92708c439454407fd4ddf751eae",
+        "shortSha": "7fc9677",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/7fc96771ec76e92708c439454407fd4ddf751eae",
+        "author": "github-actions[bot]",
+        "date": "2026-12-06T02:38:44-03:00",
+        "localTime": "02:38",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "Author local clock: 02:38 (-03:00) on 2026-12-06. Message: \"chore: sincronizar README del perfil [skip ci]\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 38,
+        "localTime": "02:38",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 6, 2026, at 02:38 local time, someone pushed changes to DiegoCortes07 touching README.md while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit 7fc9677 was authored at 02:38 local time in DiegoCortes07/DiegoCortes07. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git show 7fc9677",
+          "git revert --no-edit 7fc9677",
+          "git log --since=\"1 day ago\" --stat -- README.md"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of 7fc9677."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-c6a6975c",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `README.md` in `DiegoCortes07/DiegoCortes07`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--7f884d1",
+      "catalogNumber": "CAT-28",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:57 (-03:00)",
+      "subtitle": "Pushed at 02:57 local time while the city slept",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "At 02:57 local time (-03:00), github-actions[bot] pushed \"chore: sincronizar README del perfil [skip ci]\" to DiegoCortes07/DiegoCortes07. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "7f884d13ba1d96772e8c8f1631e2a3f61d7a68eb",
+        "shortSha": "7f884d1",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/7f884d13ba1d96772e8c8f1631e2a3f61d7a68eb",
+        "author": "github-actions[bot]",
+        "date": "2026-11-30T02:57:40-03:00",
+        "localTime": "02:57",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "Author local clock: 02:57 (-03:00) on 2026-11-30. Message: \"chore: sincronizar README del perfil [skip ci]\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 57,
+        "localTime": "02:57",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On November 30, 2026, at 02:57 local time, someone pushed changes to DiegoCortes07 touching README.md while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit 7f884d1 was authored at 02:57 local time in DiegoCortes07/DiegoCortes07. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git show 7f884d1",
+          "git revert --no-edit 7f884d1",
+          "git log --since=\"1 day ago\" --stat -- README.md"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of 7f884d1."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-495e3293",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `README.md` in `DiegoCortes07/DiegoCortes07`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--313c33c",
+      "catalogNumber": "CAT-29",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:33 (-03:00)",
+      "subtitle": "Pushed at 02:33 local time while the city slept",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "At 02:33 local time (-03:00), github-actions[bot] pushed \"chore: sincronizar README del perfil [skip ci]\" to DiegoCortes07/DiegoCortes07. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "313c33c5c723ab450a26b9bfb2f2ec91fe34693b",
+        "shortSha": "313c33c",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/313c33c5c723ab450a26b9bfb2f2ec91fe34693b",
+        "author": "github-actions[bot]",
+        "date": "2026-11-23T02:33:38-03:00",
+        "localTime": "02:33",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "Author local clock: 02:33 (-03:00) on 2026-11-23. Message: \"chore: sincronizar README del perfil [skip ci]\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 33,
+        "localTime": "02:33",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On November 23, 2026, at 02:33 local time, someone pushed changes to DiegoCortes07 touching README.md while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit 313c33c was authored at 02:33 local time in DiegoCortes07/DiegoCortes07. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git show 313c33c",
+          "git revert --no-edit 313c33c",
+          "git log --since=\"1 day ago\" --stat -- README.md"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of 313c33c."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-41846de2",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `README.md` in `DiegoCortes07/DiegoCortes07`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "borrar-y-pegar--diegocortes07-frontend-proyecto-solucion--682d648-resurrected",
+      "catalogNumber": "CAT-30",
+      "wing": "borrar-y-pegar",
+      "title": "Resurrected file: .env",
+      "subtitle": "Deleted in 66e7fa9 and restored in 682d648 (4389 min later)",
+      "severity": "media",
+      "shameScore": 70,
+      "curatorNote": "Its official farewell was pronounced in 66e7fa9, yet \".env\" came back from the dead in 682d648 after just 4389 minutes. Deleting without smoke tests usually ends in an emergency rescue mission.",
+      "evidence": {
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "682d6489b88cc4735b5bd37cc49bc27653dade55",
+        "shortSha": "682d648",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/682d6489b88cc4735b5bd37cc49bc27653dade55",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-15T22:51:34-03:00",
+        "localTime": "22:51",
+        "subject": "Merge branch 'dev' into CristianJimenez",
+        "files": [
+          ".env"
+        ],
+        "excerpt": "Deleted in 66e7fa9 (\"feat; cover de playlists y Alias:\") and re-added in 682d648 (\"Merge branch 'dev' into CristianJimenez\"): .env.",
+        "relatedCommits": [
+          {
+            "sha": "66e7fa9bc17ee22baba155e5cb6d851c770fcd81",
+            "shortSha": "66e7fa9",
+            "subject": "feat; cover de playlists y Alias:",
+            "date": "2025-12-12T21:42:11-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/66e7fa9bc17ee22baba155e5cb6d851c770fcd81"
+          },
+          {
+            "sha": "682d6489b88cc4735b5bd37cc49bc27653dade55",
+            "shortSha": "682d648",
+            "subject": "Merge branch 'dev' into CristianJimenez",
+            "date": "2025-12-15T22:51:34-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/682d6489b88cc4735b5bd37cc49bc27653dade55"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "pattern": "archivo-resucitado",
+        "elapsedMinutes": 4389,
+        "resurrectedFilesCount": 1,
+        "deletedLines": 132,
+        "readdedLines": 3757
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "This display case celebrates Delete, Regret, Paste. On December 15, 2025, in Frontend_Proyecto_Soluciones_Moviles, .env swung through a full pendulum of file deletion and resurrection in 73 hours. When we delete and resurrect code without a safety net, history loses clarity and old bugs sneak back in. Curator's lesson: test on short-lived branches and run smoke tests before reverting.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Use short-lived branches, feature flags, and smoke tests before chain-reverting",
+        "summary": "Detected a \"deleted-and-resurrected file\" cycle around 682d648 in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. Isolate risky experiments on short-lived branches and validate with smoke tests before deleting or restoring large blocks.",
+        "whyItMatters": "Reverts of reverts and resurrected files scramble git blame provenance, reintroduce fixed bugs, and trigger painful merge conflicts across parallel work.",
+        "targets": [
+          ".env"
+        ],
+        "commands": [
+          "git log --oneline --graph -n 10 -- .env",
+          "git diff 682d648~1 682d648 --stat",
+          "git switch -c feat/isolated-experiment"
+        ],
+        "checklist": [
+          {
+            "id": "byp-1",
+            "text": "Inspect the commit graph of .env to verify no intermediate fix was dropped during the pendulum swing."
+          },
+          {
+            "id": "byp-2",
+            "text": "Add a smoke or contract test that guards critical paths before merging large deletions."
+          },
+          {
+            "id": "byp-3",
+            "text": "Use feature flags or preview environments instead of reverting and re-applying commits on `main`."
+          },
+          {
+            "id": "byp-4",
+            "text": "Document in every revert message what broke and what verification is required before re-landing."
+          }
+        ],
+        "guardrail": "Enable preview environments and automated integration smoke tests on every PR so breakages surface before hitting `main`."
+      },
+      "tags": [
+        "borrar-y-pegar",
+        "resurrected-file",
+        "delete-regret-paste"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-borrar-y-pegar-76305a31",
+        "title": "chore(guardrail): add tailored PR checklist (borrar-y-pegar)",
+        "summary": "Adds .github/pull_request_template.md tailored to borrar-y-pegar covering .env.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Smoke Test \u0026 Pendulum Prevention Guardrail\n+\n+Triggered by delete/revert pendulum churn touching `.env` in `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Smoke tests ran on this branch before deleting or restoring critical modules.\n+- [ ] If reverting, the root cause and verification plan before re-landing are documented.\n+- [ ] Feature flag or preview branch considered for risky toggles.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-hackadisc2026--a5eb765",
+      "catalogNumber": "CAT-31",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:03 (-04:00)",
+      "subtitle": "Pushed at 02:03 local time while the city slept",
+      "severity": "media",
+      "shameScore": 66,
+      "curatorNote": "At 02:03 local time (-04:00), DiegoCortes07 pushed \"feat: Actualizar la lógica de meses en el dashboard y mejorar et\" to DiegoCortes07/Hackadisc2026. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "a5eb7654c0d4031fd7353167c378274becd3f9ee",
+        "shortSha": "a5eb765",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/a5eb7654c0d4031fd7353167c378274becd3f9ee",
+        "author": "DiegoCortes07",
+        "date": "2026-08-05T02:03:41-04:00",
+        "localTime": "02:03",
+        "subject": "feat: Actualizar la lógica de meses en el dashboard y mejorar etiquetas de riesgo",
+        "files": [
+          "Frontend/app/page.tsx",
+          "Frontend/components/dashboard/dashboard-view.tsx",
+          "Frontend/components/dashboard/forecast-panel.tsx",
+          "Frontend/components/dashboard/month-detail-sheet.tsx",
+          "Frontend/components/dashboard/month-operation-detail.tsx",
+          "Frontend/components/dashboard/opportunity-detail-sheet.tsx"
+        ],
+        "excerpt": "Author local clock: 02:03 (-04:00) on 2026-08-05. Message: \"feat: Actualizar la lógica de meses en el dashboard y mejorar etiquetas de riesgo\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 3,
+        "localTime": "02:03",
+        "timezoneOffset": "-04:00",
+        "panicKeywordCount": 0,
+        "totalLines": 137
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On August 5, 2026, at 02:03 local time, someone pushed changes to Hackadisc2026 touching page.tsx while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit a5eb765 was authored at 02:03 local time in DiegoCortes07/Hackadisc2026. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "Frontend/app/page.tsx",
+          "Frontend/components/dashboard/dashboard-view.tsx",
+          "Frontend/components/dashboard/forecast-panel.tsx",
+          "Frontend/components/dashboard/month-detail-sheet.tsx",
+          "Frontend/components/dashboard/month-operation-detail.tsx",
+          "Frontend/components/dashboard/opportunity-detail-sheet.tsx"
+        ],
+        "commands": [
+          "git show a5eb765",
+          "git revert --no-edit a5eb765",
+          "git log --since=\"1 day ago\" --stat -- Frontend/app/page.tsx"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of a5eb765."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-c1f5f8b2",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering Frontend/app/page.tsx, Frontend/components/dashboard/dashboard-view.tsx.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `Frontend/app/page.tsx, Frontend/components/dashboard/dashboard-view.tsx, Frontend/components/dashboard/forecast-panel.tsx, Frontend/components/dashboard/month-detail-sheet.tsx` in `DiegoCortes07/Hackadisc2026`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-hackadisc2026--d25f8e1",
+      "catalogNumber": "CAT-32",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 02:03 (-04:00)",
+      "subtitle": "Pushed at 02:03 local time while the city slept",
+      "severity": "media",
+      "shameScore": 66,
+      "curatorNote": "At 02:03 local time (-04:00), DiegoCortes07 pushed \"feat: Agregar referencias históricas y conteo de oportunidades a\" to DiegoCortes07/Hackadisc2026. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "d25f8e12e422b475ce5c504113dd64f143d4561c",
+        "shortSha": "d25f8e1",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/d25f8e12e422b475ce5c504113dd64f143d4561c",
+        "author": "DiegoCortes07",
+        "date": "2026-08-05T02:03:11-04:00",
+        "localTime": "02:03",
+        "subject": "feat: Agregar referencias históricas y conteo de oportunidades abiertas en la evaluación de cotizaciones",
+        "files": [
+          "Backend/app/api_dashboard.py",
+          "Backend/tests/test_dashboard_api.py",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/dashboard/opportunity-detail-sheet.tsx",
+          "Frontend/components/dashboard/seller-dashboard.tsx",
+          "Frontend/components/dashboard/seller-detail-sheet.tsx",
+          "Frontend/components/ui/sheet.tsx",
+          "Frontend/lib/types.ts"
+        ],
+        "excerpt": "Author local clock: 02:03 (-04:00) on 2026-08-05. Message: \"feat: Agregar referencias históricas y conteo de oportunidades abiertas en la evaluación de cotizaciones\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 2,
+        "localMinute": 3,
+        "localTime": "02:03",
+        "timezoneOffset": "-04:00",
+        "panicKeywordCount": 0,
+        "totalLines": 1549
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On August 5, 2026, at 02:03 local time, someone pushed changes to Hackadisc2026 touching api_dashboard.py while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit d25f8e1 was authored at 02:03 local time in DiegoCortes07/Hackadisc2026. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "Backend/app/api_dashboard.py",
+          "Backend/tests/test_dashboard_api.py",
+          "Frontend/components/dashboard/management-dashboard.tsx",
+          "Frontend/components/dashboard/opportunity-detail-sheet.tsx",
+          "Frontend/components/dashboard/seller-dashboard.tsx",
+          "Frontend/components/dashboard/seller-detail-sheet.tsx"
+        ],
+        "commands": [
+          "git show d25f8e1",
+          "git revert --no-edit d25f8e1",
+          "git log --since=\"1 day ago\" --stat -- Backend/app/api_dashboard.py"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of d25f8e1."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-46994de8",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering Backend/app/api_dashboard.py, Backend/tests/test_dashboard_api.py.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `Backend/app/api_dashboard.py, Backend/tests/test_dashboard_api.py, Frontend/components/dashboard/management-dashboard.tsx, Frontend/components/dashboard/opportunity-detail-sheet.tsx` in `DiegoCortes07/Hackadisc2026`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-backend-proyecto-solucione--ae4e86b",
+      "catalogNumber": "CAT-33",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 01:54 (-03:00)",
+      "subtitle": "Pushed at 01:54 local time while the city slept",
+      "severity": "media",
+      "shameScore": 66,
+      "curatorNote": "At 01:54 local time (-03:00), CrisPalaUnion pushed \"feat: Envio y recepcion de token de validacion de mail -\" to DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "ae4e86bc38382b631b39e2cc368c127940638999",
+        "shortSha": "ae4e86b",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/ae4e86bc38382b631b39e2cc368c127940638999",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-02T01:54:48-03:00",
+        "localTime": "01:54",
+        "subject": "feat: Envio y recepcion de token de validacion de mail -",
+        "files": [
+          "src/controllers/userController.js",
+          "src/database/migrations/20251101223422-create-user.js",
+          "src/database/migrations/20251103183601-create-song.js",
+          "src/database/seeders/20251116193312-artist.js",
+          "src/database/seeders/20251116194007-album.js",
+          "src/database/seeders/20251116194517-song.js",
+          "src/database/seeders/20251117161952-user.js",
+          "src/models/song.js",
+          "src/models/user.js",
+          "src/routes/api/user.js",
+          "src/server.js"
+        ],
+        "excerpt": "Author local clock: 01:54 (-03:00) on 2025-12-02. Message: \"feat: Envio y recepcion de token de validacion de mail -\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 1,
+        "localMinute": 54,
+        "localTime": "01:54",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 169
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 2, 2025, at 01:54 local time, someone pushed changes to Backend_Proyecto_Soluciones_Moviles touching userController.js while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit ae4e86b was authored at 01:54 local time in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "src/controllers/userController.js",
+          "src/database/migrations/20251101223422-create-user.js",
+          "src/database/migrations/20251103183601-create-song.js",
+          "src/database/seeders/20251116193312-artist.js",
+          "src/database/seeders/20251116194007-album.js",
+          "src/database/seeders/20251116194517-song.js"
+        ],
+        "commands": [
+          "git show ae4e86b",
+          "git revert --no-edit ae4e86b",
+          "git log --since=\"1 day ago\" --stat -- src/controllers/userController.js"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of ae4e86b."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-7817d5bf",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering src/controllers/userController.js, src/database/migrations/20251101223422-create-user.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `src/controllers/userController.js, src/database/migrations/20251101223422-create-user.js, src/database/migrations/20251103183601-create-song.js, src/database/seeders/20251116193312-artist.js` in `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-frontend-proyecto-solucion--4dc6092",
+      "catalogNumber": "CAT-34",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 01:51 (-03:00)",
+      "subtitle": "Pushed at 01:51 local time while the city slept",
+      "severity": "media",
+      "shameScore": 66,
+      "curatorNote": "At 01:51 local time (-03:00), CrisPalaUnion pushed \"feat: Pagina de validacion de mail -\" to DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "4dc60927185db6d19ec7e1d8b3b6ce6fbf46a77e",
+        "shortSha": "4dc6092",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/4dc60927185db6d19ec7e1d8b3b6ce6fbf46a77e",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-02T01:51:38-03:00",
+        "localTime": "01:51",
+        "subject": "feat: Pagina de validacion de mail -",
+        "files": [
+          "App.tsx",
+          "api/auth.js",
+          "api/axiosConfig.js",
+          "app.json",
+          "package-lock.json",
+          "package.json",
+          "src/app/navigation/RootNavigator.tsx",
+          "src/features/account/components/popup.tsx",
+          "src/features/account/screens/Auth/loginScreen.tsx",
+          "src/features/account/screens/Auth/registerEmailScreen.tsx",
+          "src/features/account/screens/Auth/registerScreen.tsx",
+          "src/features/account/screens/verifyMailScreen.tsx"
+        ],
+        "excerpt": "Author local clock: 01:51 (-03:00) on 2025-12-02. Message: \"feat: Pagina de validacion de mail -\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 1,
+        "localMinute": 51,
+        "localTime": "01:51",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 342
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 2, 2025, at 01:51 local time, someone pushed changes to Frontend_Proyecto_Soluciones_Moviles touching App.tsx while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit 4dc6092 was authored at 01:51 local time in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "App.tsx",
+          "api/auth.js",
+          "api/axiosConfig.js",
+          "app.json",
+          "package-lock.json",
+          "package.json"
+        ],
+        "commands": [
+          "git show 4dc6092",
+          "git revert --no-edit 4dc6092",
+          "git log --since=\"1 day ago\" --stat -- App.tsx"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of 4dc6092."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-ccce3333",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering App.tsx, api/auth.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `App.tsx, api/auth.js, api/axiosConfig.js, app.json` in `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "gran-purga--diegocortes07-aether--356075f-purge",
+      "catalogNumber": "CAT-35",
+      "wing": "gran-purga",
+      "title": "The Great Purge: -316 lines erased",
+      "subtitle": "Net 233 lines vaporized in one sweep",
+      "severity": "media",
+      "shameScore": 63,
+      "curatorNote": "Sweet catharsis in 356075f: \"refactor(tui): remove plan mode and keep automatic chat as the only mode\" wiped out 316 lines. Deleting dead code is one of engineering's purest joys — right until an undocumented script asks where that helper went.",
+      "evidence": {
+        "repo": "DiegoCortes07/aether",
+        "sha": "356075fe98079bb3f128d81a090d968faf6bc9fd",
+        "shortSha": "356075f",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/356075fe98079bb3f128d81a090d968faf6bc9fd",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T20:21:38-03:00",
+        "localTime": "20:21",
+        "subject": "refactor(tui): remove plan mode and keep automatic chat as the only mode",
+        "files": [
+          "docs/aether-tui-commands.md",
+          "docs/aether-tui.md",
+          "src-tauri/src/tui.rs",
+          "src-tauri/src/tui/chat/panel.rs",
+          "src-tauri/src/tui/chat/panel/computer_models.rs",
+          "src-tauri/src/tui/chat/panel/conversation.rs",
+          "src-tauri/src/tui/chat/panel/conversation/tests.rs",
+          "src-tauri/src/tui/chat/panel/prompt.rs",
+          "src-tauri/src/tui/chat/panel/tests.rs",
+          "src-tauri/src/tui/chat/welcome.rs",
+          "src-tauri/src/tui/choices_tests.rs",
+          "src-tauri/src/tui/commands.rs"
+        ],
+        "excerpt": "Commit 356075f (\"refactor(tui): remove plan mode and keep automatic chat as the only mode\"): +83/-316 lines across 23 file(s).",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "additions": 83,
+        "deletions": 316,
+        "netDeleted": 233,
+        "removedFilesCount": 0
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Behold The Great Purge. On December 30, 2026, in aether, a single bold sweep erased 316 lines around aether-tui-commands.md, trimming far more code than it added. Deleting dead code is healthy, yet sweeping purges without a safety net can silently break forgotten callers. Curator's lesson: run a clean reference audit and smoke test suite before celebrating a giant red diff.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Celebrate clean deletions — with reference checks and smoke tests",
+        "summary": "Commit 356075f removed 316 lines from DiegoCortes07/aether. Deleting dead code improves maintainability as long as callers, exports, and tests are verified first.",
+        "whyItMatters": "Large deletions feel cathartic, but missing a dynamic import, CLI flag, or config consumer can cause silent runtime failures.",
+        "targets": [
+          "docs/aether-tui-commands.md",
+          "docs/aether-tui.md",
+          "src-tauri/src/tui.rs",
+          "src-tauri/src/tui/chat/panel.rs",
+          "src-tauri/src/tui/chat/panel/computer_models.rs",
+          "src-tauri/src/tui/chat/panel/conversation.rs"
+        ],
+        "commands": [
+          "git show --stat 356075f",
+          "git diff 356075f~1 356075f --summary",
+          "git grep -n \"deprecated-symbol\" || true"
+        ],
+        "checklist": [
+          {
+            "id": "pur-1",
+            "text": "Search across the repo (and docs/CI scripts) for any remaining references to deleted files or exports."
+          },
+          {
+            "id": "pur-2",
+            "text": "Run the full test suite and build check immediately after large cleanups."
+          },
+          {
+            "id": "pur-3",
+            "text": "Note in the commit body why the removed code is safe to retire."
+          }
+        ],
+        "guardrail": "Keep dead-code purges in their own dedicated PR separate from feature edits so reviewers can verify nothing active was dropped."
+      },
+      "tags": [
+        "gran-purga",
+        "deletion",
+        "purge",
+        "cleanup"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-gran-purga-569fb6b4",
+        "title": "chore(guardrail): add tailored PR checklist (gran-purga)",
+        "summary": "Adds .github/pull_request_template.md tailored to gran-purga covering docs/aether-tui-commands.md, docs/aether-tui.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/aether` (docs/aether-tui-commands.md, docs/aether-tui.md, src-tauri/src/tui.rs, src-tauri/src/tui/chat/panel.rs).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-backend-proyecto-solucione--4c8fa8a",
+      "catalogNumber": "CAT-36",
+      "wing": "madrugada-panico",
+      "title": "Late-night commit at 01:56 (-03:00)",
+      "subtitle": "Pushed at 01:56 local time while the city slept",
+      "severity": "media",
+      "shameScore": 58,
+      "curatorNote": "At 01:56 local time (-03:00), CrisPalaUnion pushed \"Merge branch 'CristianJimenez' of https://github.com/DiegoCortes\" to DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. The timestamp tells the whole story: the coffee had been working overtime for hours. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "4c8fa8a4be0eb9fd7973425c0992446aed424591",
+        "shortSha": "4c8fa8a",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/4c8fa8a4be0eb9fd7973425c0992446aed424591",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-02T01:56:30-03:00",
+        "localTime": "01:56",
+        "subject": "Merge branch 'CristianJimenez' of https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles into CristianJimenez",
+        "files": [
+          "Archivos http/user.http",
+          "src/controllers/songController.js",
+          "src/controllers/userController.js",
+          "src/database/seeders/20251116193312-artist.js",
+          "src/server.js"
+        ],
+        "excerpt": "Author local clock: 01:56 (-03:00) on 2025-12-02. Message: \"Merge branch 'CristianJimenez' of https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles into CristianJimenez\".",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "localHour": 1,
+        "localMinute": 56,
+        "localTime": "01:56",
+        "timezoneOffset": "-03:00",
+        "panicKeywordCount": 0,
+        "totalLines": 55
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the 3 AM Panic wing. On December 2, 2025, at 01:56 local time, someone pushed changes to Backend_Proyecto_Soluciones_Moviles touching user.http while the rest of the city slept. Late-night fatigue rarely delivers architectural clarity and almost always invites surprise regressions. Curator's lesson: mitigate incidents with rollbacks or feature flags, and save refactors for daylight.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
+        "summary": "Commit 4c8fa8a was authored at 01:56 local time in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
+        "targets": [
+          "Archivos http/user.http",
+          "src/controllers/songController.js",
+          "src/controllers/userController.js",
+          "src/database/seeders/20251116193312-artist.js",
+          "src/server.js"
+        ],
+        "commands": [
+          "git show 4c8fa8a",
+          "git revert --no-edit 4c8fa8a",
+          "git log --since=\"1 day ago\" --stat -- 'Archivos http/user.http'"
+        ],
+        "checklist": [
+          {
+            "id": "mad-1",
+            "text": "Perform a fresh daylight code review over the complete diff of 4c8fa8a."
+          },
+          {
+            "id": "mad-2",
+            "text": "Add an automated regression test covering the exact failure mode that triggered the late-night fix."
+          },
+          {
+            "id": "mad-3",
+            "text": "Capture the incident trigger and one-step rollback procedure in a repeatable runbook."
+          },
+          {
+            "id": "mad-4",
+            "text": "Gate risky production changes behind feature flags or instant-rollback canary deploys."
+          }
+        ],
+        "guardrail": "Require peer review and green CI checks on `main`, paired with one-click rollbacks so incidents never demand live 3 AM surgery."
+      },
+      "tags": [
+        "madrugada-panico",
+        "late-night",
+        "3am"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-madrugada-panico-4b72de4f",
+        "title": "chore(guardrail): add tailored PR checklist (madrugada-panico)",
+        "summary": "Adds .github/pull_request_template.md tailored to madrugada-panico covering Archivos http/user.http, src/controllers/songController.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,11 @@\n+## Daylight Review \u0026 Rollback Guardrail\n+\n+Triggered by late-night commits (01:00–05:30 local time) touching `Archivos http/user.http, src/controllers/songController.js, src/controllers/userController.js, src/database/seeders/20251116193312-artist.js` in `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles`.\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Reviewed in daylight with fresh eyes before merging to `main`.\n+- [ ] Rollback command or feature flag kill-switch is documented below.\n+- [ ] Regression test covers the exact incident trigger.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "gran-purga--diegocortes07-backend-proyecto-solucione--7ca9509-purge",
+      "catalogNumber": "CAT-37",
+      "wing": "gran-purga",
+      "title": "The Great Purge: -72 lines erased",
+      "subtitle": "Net 61 lines vaporized in one sweep",
+      "severity": "media",
+      "shameScore": 55,
+      "curatorNote": "Sweet catharsis in 7ca9509: \"fix: imagenes\" wiped out 72 lines. Deleting dead code is one of engineering's purest joys — right until an undocumented script asks where that helper went.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+        "shortSha": "7ca9509",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-15T23:42:09-03:00",
+        "localTime": "23:42",
+        "subject": "fix: imagenes",
+        "files": [
+          "src/controllers/albumController.js",
+          "src/controllers/userController.js",
+          "src/routes/api/user.js",
+          "src/server.js"
+        ],
+        "excerpt": "Commit 7ca9509 (\"fix: imagenes\"): +11/-72 lines across 4 file(s).",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "additions": 11,
+        "deletions": 72,
+        "netDeleted": 61,
+        "removedFilesCount": 0
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 22,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Behold The Great Purge. On December 15, 2025, in Backend_Proyecto_Soluciones_Moviles, a single bold sweep erased 72 lines around albumController.js, trimming far more code than it added. Deleting dead code is healthy, yet sweeping purges without a safety net can silently break forgotten callers. Curator's lesson: run a clean reference audit and smoke test suite before celebrating a giant red diff.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Celebrate clean deletions — with reference checks and smoke tests",
+        "summary": "Commit 7ca9509 removed 72 lines from DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. Deleting dead code improves maintainability as long as callers, exports, and tests are verified first.",
+        "whyItMatters": "Large deletions feel cathartic, but missing a dynamic import, CLI flag, or config consumer can cause silent runtime failures.",
+        "targets": [
+          "src/controllers/albumController.js",
+          "src/controllers/userController.js",
+          "src/routes/api/user.js",
+          "src/server.js"
+        ],
+        "commands": [
+          "git show --stat 7ca9509",
+          "git diff 7ca9509~1 7ca9509 --summary",
+          "git grep -n \"deprecated-symbol\" || true"
+        ],
+        "checklist": [
+          {
+            "id": "pur-1",
+            "text": "Search across the repo (and docs/CI scripts) for any remaining references to deleted files or exports."
+          },
+          {
+            "id": "pur-2",
+            "text": "Run the full test suite and build check immediately after large cleanups."
+          },
+          {
+            "id": "pur-3",
+            "text": "Note in the commit body why the removed code is safe to retire."
+          }
+        ],
+        "guardrail": "Keep dead-code purges in their own dedicated PR separate from feature edits so reviewers can verify nothing active was dropped."
+      },
+      "tags": [
+        "gran-purga",
+        "deletion",
+        "purge",
+        "cleanup"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-gran-purga-2357ca97",
+        "title": "chore(guardrail): add tailored PR checklist (gran-purga)",
+        "summary": "Adds .github/pull_request_template.md tailored to gran-purga covering src/controllers/albumController.js, src/controllers/userController.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles` (src/controllers/albumController.js, src/controllers/userController.js, src/routes/api/user.js, src/server.js).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-backend-ayudantia-dsm--06fe045-sprint-7",
+      "catalogNumber": "CAT-38",
+      "wing": "reliquia-genesis",
+      "title": "7-commit marathon on 2026-07-17",
+      "subtitle": "High-velocity burst inside DiegoCortes07/Backend-Ayudantia-DSM",
+      "severity": "baja",
+      "shameScore": 73,
+      "curatorNote": "Pure workshop energy: on 2026-07-17, DiegoCortes07/Backend-Ayudantia-DSM absorbed 7 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+        "sha": "06fe0456e3573fff71d62cb484eb167ed4774622",
+        "shortSha": "06fe045",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/06fe0456e3573fff71d62cb484eb167ed4774622",
+        "author": "DiegoCortes07",
+        "date": "2026-07-17T12:14:43-04:00",
+        "localTime": "12:14",
+        "subject": "docs: explicar la simulación de delivery en tiempo real",
+        "files": [
+          "src/controllers/user.js",
+          "src/database/seeders/users.js",
+          "src/middlewares/auth.js",
+          "src/routes/api/user.js",
+          "Pruebas http/local.http",
+          "src/controllers/local.js"
+        ],
+        "excerpt": "Sprint on 2026-07-17: 7dcb196 \"feat: agregar preferencias de usuario autenticadas\" → 231a43a \"feat: incorporar gestión y datos iniciales de locales\" → 905dd16 \"feat: definir el modelo y relaciones de pedidos\" → f433a5c \"feat: implementar creación y avance de pedidos\" → 630afca \"feat: registrar rutas de locales y pedidos\".",
+        "relatedCommits": [
+          {
+            "sha": "7dcb196bcead7286636d080b03c04c0fa1c8f801",
+            "shortSha": "7dcb196",
+            "subject": "feat: agregar preferencias de usuario autenticadas",
+            "date": "2026-07-17T12:13:50-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/7dcb196bcead7286636d080b03c04c0fa1c8f801"
+          },
+          {
+            "sha": "231a43a9763f1ecae20a67682c224ed464c6596d",
+            "shortSha": "231a43a",
+            "subject": "feat: incorporar gestión y datos iniciales de locales",
+            "date": "2026-07-17T12:13:58-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/231a43a9763f1ecae20a67682c224ed464c6596d"
+          },
+          {
+            "sha": "905dd165612a34389552960e9e6861dfa0e87318",
+            "shortSha": "905dd16",
+            "subject": "feat: definir el modelo y relaciones de pedidos",
+            "date": "2026-07-17T12:14:09-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/905dd165612a34389552960e9e6861dfa0e87318"
+          },
+          {
+            "sha": "f433a5cd91359ff5a5b59628ca048bac41ddfc5a",
+            "shortSha": "f433a5c",
+            "subject": "feat: implementar creación y avance de pedidos",
+            "date": "2026-07-17T12:14:14-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/f433a5cd91359ff5a5b59628ca048bac41ddfc5a"
+          },
+          {
+            "sha": "630afcaa05cfd9ca5620e0daf6a0ed5d215ec76e",
+            "shortSha": "630afca",
+            "subject": "feat: registrar rutas de locales y pedidos",
+            "date": "2026-07-17T12:14:23-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/630afcaa05cfd9ca5620e0daf6a0ed5d215ec76e"
+          },
+          {
+            "sha": "e7a0d6ab082dcfa829ec7f5d0cbc6e32d52ad835",
+            "shortSha": "e7a0d6a",
+            "subject": "feat: transmitir ubicación del delivery con Socket.IO",
+            "date": "2026-07-17T12:14:33-04:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/e7a0d6ab082dcfa829ec7f5d0cbc6e32d52ad835"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 7,
+        "sprintDate": "2026-07-17"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On July 17, 2026, in Backend-Ayudantia-DSM, our curator uncovered a spirited burst of 7 commits in a single day touching user.js. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 06fe045 marks a 7-commit single-day sprint in DiegoCortes07/Backend-Ayudantia-DSM. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "src/controllers/user.js",
+          "src/database/seeders/users.js",
+          "src/middlewares/auth.js",
+          "src/routes/api/user.js",
+          "Pruebas http/local.http",
+          "src/controllers/local.js"
+        ],
+        "commands": [
+          "git show --stat 06fe045",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-0138a7b5",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering src/controllers/user.js, src/database/seeders/users.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend-Ayudantia-DSM` (src/controllers/user.js, src/database/seeders/users.js, src/middlewares/auth.js, src/routes/api/user.js).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-backend-proyecto-solucione--7ca9509-sprint-4",
+      "catalogNumber": "CAT-39",
+      "wing": "reliquia-genesis",
+      "title": "4-commit marathon on 2025-12-15",
+      "subtitle": "High-velocity burst inside DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "severity": "baja",
+      "shameScore": 61,
+      "curatorNote": "Pure workshop energy: on 2025-12-15, DiegoCortes07/Backend_Proyecto_Soluciones_Moviles absorbed 4 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+        "shortSha": "7ca9509",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-15T23:42:09-03:00",
+        "localTime": "23:42",
+        "subject": "fix: imagenes",
+        "files": [
+          "src/controllers/userController.js",
+          "src/routes/api/user.js",
+          "Archivos http/podcast.http",
+          "src/controllers/albumController.js",
+          "src/controllers/playlistController.js",
+          "src/controllers/podcastController.js"
+        ],
+        "excerpt": "Sprint on 2025-12-15: 7fa19f9 \"feat: Actualizar contraseña\" → f81c902 \"feat: agregar funcionalidad para obtener podcasts y episodios por ID\" → e4380ef \"feat: actualizar dependencias, mejorar gestión de álbumes y usuarios, y agregar nuevas rutas para cambios de configuración\" → 7ca9509 \"fix: imagenes\".",
+        "relatedCommits": [
+          {
+            "sha": "7fa19f98f416071b2937515a6cd095300e122b7d",
+            "shortSha": "7fa19f9",
+            "subject": "feat: Actualizar contraseña",
+            "date": "2025-12-15T13:29:47-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/7fa19f98f416071b2937515a6cd095300e122b7d"
+          },
+          {
+            "sha": "f81c902e84a7fd5e6ab8ba3d7b0a4bbf5556756b",
+            "shortSha": "f81c902",
+            "subject": "feat: agregar funcionalidad para obtener podcasts y episodios por ID",
+            "date": "2025-12-15T18:26:15-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/f81c902e84a7fd5e6ab8ba3d7b0a4bbf5556756b"
+          },
+          {
+            "sha": "e4380efa92e2c63e043a9ff57f1856c1629eed31",
+            "shortSha": "e4380ef",
+            "subject": "feat: actualizar dependencias, mejorar gestión de álbumes y usuarios, y agregar nuevas rutas para cambios de configuración",
+            "date": "2025-12-15T21:40:00-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/e4380efa92e2c63e043a9ff57f1856c1629eed31"
+          },
+          {
+            "sha": "7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+            "shortSha": "7ca9509",
+            "subject": "fix: imagenes",
+            "date": "2025-12-15T23:42:09-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/7ca9509c1a6c95fa6f3ce485d8934b8a2a063711"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 4,
+        "sprintDate": "2025-12-15"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On December 15, 2025, in Backend_Proyecto_Soluciones_Moviles, our curator uncovered a spirited burst of 4 commits in a single day touching userController.js. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 7ca9509 marks a 4-commit single-day sprint in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "src/controllers/userController.js",
+          "src/routes/api/user.js",
+          "Archivos http/podcast.http",
+          "src/controllers/albumController.js",
+          "src/controllers/playlistController.js",
+          "src/controllers/podcastController.js"
+        ],
+        "commands": [
+          "git show --stat 7ca9509",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-4464b11e",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering src/controllers/userController.js, src/routes/api/user.js.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles` (src/controllers/userController.js, src/routes/api/user.js, Archivos http/podcast.http, src/controllers/albumController.js).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-frontend-proyecto-solucion--cc65d25-sprint-4",
+      "catalogNumber": "CAT-40",
+      "wing": "reliquia-genesis",
+      "title": "4-commit marathon on 2025-12-15",
+      "subtitle": "High-velocity burst inside DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "severity": "baja",
+      "shameScore": 61,
+      "curatorNote": "Pure workshop energy: on 2025-12-15, DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles absorbed 4 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "cc65d25ee164f26cbb72c2ca63c57d12b57108d0",
+        "shortSha": "cc65d25",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/cc65d25ee164f26cbb72c2ca63c57d12b57108d0",
+        "author": "CrisPalaUnion",
+        "date": "2025-12-15T23:41:42-03:00",
+        "localTime": "23:41",
+        "subject": "fix: enviar imagen",
+        "files": [
+          "api/auth.js",
+          "src/app/navigation/RootNavigator.tsx",
+          "src/components/layout/AppLayout.tsx",
+          "src/features/account/screens/Auth/changePassScreen.tsx",
+          ".env",
+          "App.tsx"
+        ],
+        "excerpt": "Sprint on 2025-12-15: cc061f9 \"feat:  Cambiar contraseña:\" → 39d44dd \"feat: Add user configuration change API and implement theme context\" → e960b40 \"feat: Implement genre filtering and plan management features\" → cc65d25 \"fix: enviar imagen\".",
+        "relatedCommits": [
+          {
+            "sha": "cc061f97015fb66e7a1945bb1c2a7612be984c27",
+            "shortSha": "cc061f9",
+            "subject": "feat:  Cambiar contraseña:",
+            "date": "2025-12-15T13:35:29-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/cc061f97015fb66e7a1945bb1c2a7612be984c27"
+          },
+          {
+            "sha": "39d44dd840f1250e3b7253d2932b8abff6cccecd",
+            "shortSha": "39d44dd",
+            "subject": "feat: Add user configuration change API and implement theme context",
+            "date": "2025-12-15T18:08:54-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/39d44dd840f1250e3b7253d2932b8abff6cccecd"
+          },
+          {
+            "sha": "e960b400f6bf9adbdbc8728c1e4066aa348a09ce",
+            "shortSha": "e960b40",
+            "subject": "feat: Implement genre filtering and plan management features",
+            "date": "2025-12-15T21:39:39-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/e960b400f6bf9adbdbc8728c1e4066aa348a09ce"
+          },
+          {
+            "sha": "cc65d25ee164f26cbb72c2ca63c57d12b57108d0",
+            "shortSha": "cc65d25",
+            "subject": "fix: enviar imagen",
+            "date": "2025-12-15T23:41:42-03:00",
+            "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/cc65d25ee164f26cbb72c2ca63c57d12b57108d0"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 4,
+        "sprintDate": "2025-12-15"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On December 15, 2025, in Frontend_Proyecto_Soluciones_Moviles, our curator uncovered a spirited burst of 4 commits in a single day touching auth.js. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit cc65d25 marks a 4-commit single-day sprint in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "api/auth.js",
+          "src/app/navigation/RootNavigator.tsx",
+          "src/components/layout/AppLayout.tsx",
+          "src/features/account/screens/Auth/changePassScreen.tsx",
+          ".env",
+          "App.tsx"
+        ],
+        "commands": [
+          "git show --stat cc65d25",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-2671843a",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering api/auth.js, src/app/navigation/RootNavigator.tsx.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles` (api/auth.js, src/app/navigation/RootNavigator.tsx, src/components/layout/AppLayout.tsx, src/features/account/screens/Auth/changePassScreen.tsx).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-aether--e84bd4d-docs-1",
+      "catalogNumber": "CAT-41",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs(chat): distinguish interact\"",
+      "subtitle": "Touching docs/aether-autonomy.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/aether: commit e84bd4d (\"docs(chat): distinguish interactive defaults from the strict automation profile\") stopped everything just to polish docs/aether-autonomy.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/aether",
+        "sha": "e84bd4d995103aee34d6da20040bc8238da979bd",
+        "shortSha": "e84bd4d",
+        "commitUrl": "https://github.com/DiegoCortes07/aether/commit/e84bd4d995103aee34d6da20040bc8238da979bd",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T23:26:17-03:00",
+        "localTime": "23:26",
+        "subject": "docs(chat): distinguish interactive defaults from the strict automation profile",
+        "files": [
+          "docs/aether-autonomy.md"
+        ],
+        "excerpt": "e84bd4d \"docs(chat): distinguish interactive defaults from the strict automation profile\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 1
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On December 30, 2026, in aether, a dedicated documentation polish centered on aether-autonomy.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit e84bd4d in DiegoCortes07/aether polished documentation around docs/aether-autonomy.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "docs/aether-autonomy.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- docs/aether-autonomy.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-d2d8d08d",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering docs/aether-autonomy.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/aether` (docs/aether-autonomy.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-coal-and-commits--d461238-docs-1",
+      "catalogNumber": "CAT-42",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: add README, Fly.io Sprite \"",
+      "subtitle": "Touching README.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/coal-and-commits: commit d461238 (\"docs: add README, Fly.io Sprite runbook, connector contract, curatorship, and Hack-mas guide\") stopped everything just to polish README.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/coal-and-commits",
+        "sha": "d4612386106a3704469057653fb298d2689c432c",
+        "shortSha": "d461238",
+        "commitUrl": "https://github.com/DiegoCortes07/coal-and-commits/commit/d4612386106a3704469057653fb298d2689c432c",
+        "author": "DiegoCortes07",
+        "date": "2026-12-30T18:23:45-03:00",
+        "localTime": "18:23",
+        "subject": "docs: add README, Fly.io Sprite runbook, connector contract, curatorship, and Hack-mas guide",
+        "files": [
+          "README.md",
+          "docs/connectors.md",
+          "docs/curatorship.md",
+          "docs/sprite.md",
+          "docs/submission.md"
+        ],
+        "excerpt": "d461238 \"docs: add README, Fly.io Sprite runbook, connector contract, curatorship, and Hack-mas guide\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 5
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On December 30, 2026, in coal-and-commits, a dedicated documentation polish centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit d461238 in DiegoCortes07/coal-and-commits polished documentation around README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "README.md",
+          "docs/connectors.md",
+          "docs/curatorship.md",
+          "docs/sprite.md",
+          "docs/submission.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-94aa427f",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering README.md, docs/connectors.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/coal-and-commits` (README.md, docs/connectors.md, docs/curatorship.md, docs/sprite.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-portfolio--5b7dc00-docs-1",
+      "catalogNumber": "CAT-43",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: documentar la sincronizaci\"",
+      "subtitle": "Touching README.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/portfolio: commit 5b7dc00 (\"docs: documentar la sincronizacion automatica con GitHub\") stopped everything just to polish README.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/portfolio",
+        "sha": "5b7dc00999374aad6e27921b91fb67d30864ca9c",
+        "shortSha": "5b7dc00",
+        "commitUrl": "https://github.com/DiegoCortes07/portfolio/commit/5b7dc00999374aad6e27921b91fb67d30864ca9c",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T14:34:56-03:00",
+        "localTime": "14:34",
+        "subject": "docs: documentar la sincronizacion automatica con GitHub",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "5b7dc00 \"docs: documentar la sincronizacion automatica con GitHub\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 1
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On October 18, 2026, in portfolio, a dedicated documentation polish centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit 5b7dc00 in DiegoCortes07/portfolio polished documentation around README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-daa0efe4",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/portfolio` (README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-backend-proyecto-solucione--9165938-docs-1",
+      "catalogNumber": "CAT-44",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: add backend README\"",
+      "subtitle": "Touching README.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles: commit 9165938 (\"docs: add backend README\") stopped everything just to polish README.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+        "sha": "91659380a06961b47039750b7a47f535b5ffa362",
+        "shortSha": "9165938",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend_Proyecto_Soluciones_Moviles/commit/91659380a06961b47039750b7a47f535b5ffa362",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T14:26:06-03:00",
+        "localTime": "14:26",
+        "subject": "docs: add backend README",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "9165938 \"docs: add backend README\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 1
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On October 18, 2026, in Backend_Proyecto_Soluciones_Moviles, a dedicated documentation polish centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit 9165938 in DiegoCortes07/Backend_Proyecto_Soluciones_Moviles polished documentation around README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-d1cc5ea0",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend_Proyecto_Soluciones_Moviles` (README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-frontend-proyecto-solucion--90c7335-docs-1",
+      "catalogNumber": "CAT-45",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: add project README and pro\"",
+      "subtitle": "Touching PROYECTO.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles: commit 90c7335 (\"docs: add project README and project overview\") stopped everything just to polish PROYECTO.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+        "sha": "90c7335dd8fe4cb28ab3d6abbb2687743999f6f8",
+        "shortSha": "90c7335",
+        "commitUrl": "https://github.com/DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles/commit/90c7335dd8fe4cb28ab3d6abbb2687743999f6f8",
+        "author": "DiegoCortes07",
+        "date": "2026-10-18T14:20:26-03:00",
+        "localTime": "14:20",
+        "subject": "docs: add project README and project overview",
+        "files": [
+          "PROYECTO.md",
+          "README.md"
+        ],
+        "excerpt": "90c7335 \"docs: add project README and project overview\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On October 18, 2026, in Frontend_Proyecto_Soluciones_Moviles, a dedicated documentation polish centered on PROYECTO.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit 90c7335 in DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles polished documentation around PROYECTO.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "PROYECTO.md",
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- PROYECTO.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-ab0a0210",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering PROYECTO.md, README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles` (PROYECTO.md, README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-hackadisc2026--c93a6c7-docs-1",
+      "catalogNumber": "CAT-46",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: documenta el arranque con \"",
+      "subtitle": "Touching Backend/README.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/Hackadisc2026: commit c93a6c7 (\"docs: documenta el arranque con .bat, las cuentas demo y el modelo\") stopped everything just to polish Backend/README.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/Hackadisc2026",
+        "sha": "c93a6c733c5b57a15b9e78002af635ba30acf632",
+        "shortSha": "c93a6c7",
+        "commitUrl": "https://github.com/DiegoCortes07/Hackadisc2026/commit/c93a6c733c5b57a15b9e78002af635ba30acf632",
+        "author": "SinLeeke",
+        "date": "2026-08-04T18:24:27-04:00",
+        "localTime": "18:24",
+        "subject": "docs: documenta el arranque con .bat, las cuentas demo y el modelo",
+        "files": [
+          "Backend/README.md",
+          "Backend/db/MODELO.md",
+          "Backend/db/README.md",
+          "CLAUDE.md",
+          "README.md"
+        ],
+        "excerpt": "c93a6c7 \"docs: documenta el arranque con .bat, las cuentas demo y el modelo\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 5
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On August 4, 2026, in Hackadisc2026, a dedicated documentation polish centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit c93a6c7 in DiegoCortes07/Hackadisc2026 polished documentation around Backend/README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "Backend/README.md",
+          "Backend/db/MODELO.md",
+          "Backend/db/README.md",
+          "CLAUDE.md",
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- Backend/README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-6c8d0dd9",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering Backend/README.md, Backend/db/MODELO.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Hackadisc2026` (Backend/README.md, Backend/db/MODELO.md, Backend/db/README.md, CLAUDE.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-backend-ayudantia-dsm--06fe045-docs-1",
+      "catalogNumber": "CAT-47",
+      "wing": "espejismo-docs",
+      "title": "README polish: \"docs: explicar la simulación de \"",
+      "subtitle": "Touching README.md",
+      "severity": "baja",
+      "shameScore": 54,
+      "curatorNote": "A tranquil moment in DiegoCortes07/Backend-Ayudantia-DSM: commit 06fe045 (\"docs: explicar la simulación de delivery en tiempo real\") stopped everything just to polish README.md. Clean docs are a gift to visitors — previewing Markdown locally makes them shine in one shot.",
+      "evidence": {
+        "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+        "sha": "06fe0456e3573fff71d62cb484eb167ed4774622",
+        "shortSha": "06fe045",
+        "commitUrl": "https://github.com/DiegoCortes07/Backend-Ayudantia-DSM/commit/06fe0456e3573fff71d62cb484eb167ed4774622",
+        "author": "DiegoCortes07",
+        "date": "2026-07-17T12:14:43-04:00",
+        "localTime": "12:14",
+        "subject": "docs: explicar la simulación de delivery en tiempo real",
+        "files": [
+          "README.md"
+        ],
+        "excerpt": "06fe045 \"docs: explicar la simulación de delivery en tiempo real\"",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "docsStreak": 1,
+        "filesChanged": 1
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Pause at The README Mirage. On July 17, 2026, in Backend-Ayudantia-DSM, a dedicated documentation polish centered on README.md, proving that formatting badges and typos can be strangely addictive. Clear docs are golden, though rapid micro-edits clutter commit logs unnecessarily. Curator's lesson: preview Markdown locally, lint prose automatically, and bundle minor doc tweaks into one tidy commit.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Preview Markdown locally and batch micro-documentation edits",
+        "summary": "Commit 06fe045 in DiegoCortes07/Backend-Ayudantia-DSM polished documentation around README.md. Previewing README renders and linting links locally keeps git history crisp.",
+        "whyItMatters": "Rapid chains of tiny typo and badge commits clutter release changelogs while still missing broken links or outdated examples.",
+        "targets": [
+          "README.md"
+        ],
+        "commands": [
+          "git log -n 5 --oneline -- README.md",
+          "git commit --amend --no-edit",
+          "npx markdownlint-cli2 \"**/*.md\""
+        ],
+        "checklist": [
+          {
+            "id": "doc-1",
+            "text": "Preview README formatting and image/badge links locally before pushing."
+          },
+          {
+            "id": "doc-2",
+            "text": "Squash consecutive typo fixes on feature branches before merging."
+          },
+          {
+            "id": "doc-3",
+            "text": "Keep code snippets in docs synchronized with actual CLI commands and tests."
+          }
+        ],
+        "guardrail": "Add a lightweight Markdown lint or broken-link check to CI so docs stay clean in a single commit."
+      },
+      "tags": [
+        "espejismo-docs",
+        "readme",
+        "docs",
+        "markdown"
+      ],
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-espejismo-docs-ac2d9dc5",
+        "title": "chore(guardrail): add tailored PR checklist (espejismo-docs)",
+        "summary": "Adds .github/pull_request_template.md tailored to espejismo-docs covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/Backend-Ayudantia-DSM` (README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-diegocortes07--cf9a5d0-genesis",
+      "catalogNumber": "CAT-48",
+      "wing": "reliquia-genesis",
+      "title": "Archive relic: \"chore: sincronizar README del perf\"",
+      "subtitle": "Earliest inspected commit in DiegoCortes07/DiegoCortes07 (2026-11-19)",
       "severity": "baja",
       "shameScore": 42,
-      "curatorNote": "Every codebase has a snow-globe origin story. Commit fbf76c4 (\"feat(landing): initial holiday campaign page\") is the earliest artifact our Sprite uncovered in northpole-dev/holiday-landing. Clean enough for Santa's Nice List — and a worthy keepsake under the tree.",
+      "curatorNote": "Every codebase has a snow-globe origin story. Commit cf9a5d0 (\"chore: sincronizar README del perfil [skip ci]\") is the earliest artifact our Sprite uncovered in DiegoCortes07/DiegoCortes07. Clean enough for Santa's Nice List — and a worthy keepsake under the tree.",
       "evidence": {
-        "repo": "northpole-dev/holiday-landing",
-        "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
-        "shortSha": "fbf76c4",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
-        "author": "northpole-dev",
-        "date": "2026-12-01T11:30:00-03:00",
-        "localTime": "11:30",
-        "subject": "feat(landing): initial holiday campaign page",
+        "repo": "DiegoCortes07/DiegoCortes07",
+        "sha": "cf9a5d071860028ea998a0b84ee6088926c8536c",
+        "shortSha": "cf9a5d0",
+        "commitUrl": "https://github.com/DiegoCortes07/DiegoCortes07/commit/cf9a5d071860028ea998a0b84ee6088926c8536c",
+        "author": "github-actions[bot]",
+        "date": "2026-11-19T21:15:08-03:00",
+        "localTime": "21:15",
+        "subject": "chore: sincronizar README del perfil [skip ci]",
         "files": [
-          "index.html",
-          "styles/hero.css"
+          "README.md"
         ],
-        "excerpt": "Genesis artifact fbf76c4 (\"feat(landing): initial holiday campaign page\") on 2026-12-01.",
+        "excerpt": "Genesis artifact cf9a5d0 (\"chore: sincronizar README del perfil [skip ci]\") on 2026-11-19.",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
       },
       "metrics": {
         "sameDayCommits": 1,
-        "filesChanged": 2
+        "filesChanged": 1
       },
       "audioguide": {
         "language": "en",
         "estimatedSeconds": 19,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Welcome to The Genesis Relic. On December 1, 2026, in holiday-landing, our curator uncovered an archaeological milestone commit preserved in the archive touching index.html. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "script": "Welcome to The Genesis Relic. On November 19, 2026, in DiegoCortes07, our curator uncovered an archaeological milestone commit preserved in the archive touching README.md. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Bookmark project milestones and pace intense commit marathons",
-        "summary": "Commit fbf76c4 marks an archival milestone in northpole-dev/holiday-landing. Tag key releases and record architecture context while decisions are fresh.",
+        "summary": "Commit cf9a5d0 marks an archival milestone in DiegoCortes07/DiegoCortes07. Tag key releases and record architecture context while decisions are fresh.",
         "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
         "targets": [
-          "index.html",
-          "styles/hero.css"
+          "README.md"
         ],
         "commands": [
-          "git show --stat fbf76c4",
+          "git show --stat cf9a5d0",
           "git tag -a v0.1.0 -m \"First milestone\"",
           "git log --reverse --oneline -n 5"
         ],
@@ -1545,8 +5770,21 @@ window.__MUSEO_DATA__ = {
         "relic",
         "milestone"
       ],
-      "firstCataloguedRound": 2,
-      "isNewThisRound": true
+      "firstCataloguedRound": 3,
+      "isNewThisRound": true,
+      "fixProposal": {
+        "status": "plan-ready",
+        "isDemoPreview": false,
+        "branch": "coal-commits/guardrail-reliquia-genesis-aae9ac41",
+        "title": "chore(guardrail): add tailored PR checklist (reliquia-genesis)",
+        "summary": "Adds .github/pull_request_template.md tailored to reliquia-genesis covering README.md.",
+        "filesChanged": [
+          ".github/pull_request_template.md"
+        ],
+        "diffPreview": "diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md\nnew file mode 100644\n--- /dev/null\n+++ b/.github/pull_request_template.md\n@@ -0,0 +1,10 @@\n+## Coal \u0026 Commits Engineering Guardrail\n+\n+Tailored review checklist for `DiegoCortes07/DiegoCortes07` (README.md).\n+\n+### Summary\n+- What changed and why:\n+\n+### Pre-Merge Checklist\n+- [ ] Changes are scoped, tested locally, and ready for review.\n+- [ ] No temporary copies, secrets, or untested hotfixes included.",
+        "prNumber": null,
+        "prUrl": null
+      }
     }
   ]
 };

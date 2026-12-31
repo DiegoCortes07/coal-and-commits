@@ -1,189 +1,563 @@
 {
   "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-31T14:30:14.249Z",
-  "source": "demo",
-  "owner": "northpole-dev",
-  "receiptSha256": "2906aab1c5283028e270c170e0b539e49eab0e894605f98a5ea878756ccff835",
+  "generatedAt": "2026-12-31T14:51:07.579Z",
+  "source": "github",
+  "owner": "DiegoCortes07",
+  "receiptSha256": "19e47034414601998ceebbddbb3aecb158e46897a5a6b1de978d2dfe6d96b405",
   "boxArchive": {
-    "archived": false,
-    "filename": "museo-dossier-2026-12-31-66f79328.json",
-    "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c",
-    "archivedAt": "2026-12-31T14:30:17.704Z"
+    "archived": true,
+    "filename": "coal-commits-round-003.json",
+    "sha256": "f80b3c19e2d590bb548f05eab18cf5af1a8117a2689fb65674ea4e8380f26566",
+    "archivedAt": "2026-12-31T14:51:58.092Z"
   },
   "rounds": [
     {
+      "alreadyCatalogued": 0,
+      "boxArchive": {
+        "archived": true,
+        "fileId": null,
+        "filename": "coal-commits-round-001.json",
+        "sha256": "3df4105e2872869bdbb5fadc442d1f4ef3a953f5cf0dfb938000069c34eca227"
+      },
+      "commitsAudited": 232,
+      "connectorsUsed": [
+        "github",
+        "box"
+      ],
+      "newExhibits": 48,
+      "note": "Round #1: 48 new exhibit(s) added to the Coal & Commits catalog (0 already catalogued).",
+      "reposInspected": 8,
       "roundId": "round-001",
       "roundNumber": 1,
-      "timestamp": "2026-12-29T03:15:00.000Z",
-      "source": "demo",
-      "reposInspected": 1,
-      "commitsAudited": 9,
-      "newExhibits": 7,
-      "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 7,
-      "connectorsUsed": [
-        "local-git-replay"
-      ],
-      "boxArchive": {
-        "archived": false,
-        "fileId": null,
-        "filename": "museo-dossier-2026-12-31-4ce41c16.json",
-        "sha256": "4ce41c169ec9977599bd141a90234fd562cef9d51f2b9abac9921320c7cf91e0"
-      },
-      "note": "Round #1 (reproducible demo): forensic audit of northpole-dev/checkout-legacy with secrets redacted at ingestion."
+      "source": "github",
+      "timestamp": "2026-12-31T13:47:11.151Z",
+      "totalExhibitsAfter": 48
     },
     {
+      "alreadyCatalogued": 48,
+      "boxArchive": {
+        "archived": true,
+        "fileId": null,
+        "filename": "coal-commits-round-002.json",
+        "sha256": "e2de8d373c46b96c65499cb4b9710f10d1ee10ff1f405ab42b1c3d40aa58b524"
+      },
+      "commitsAudited": 232,
+      "connectorsUsed": [
+        "github",
+        "box"
+      ],
+      "newExhibits": 0,
+      "note": "Round #2: no new exhibits (48 already catalogued exhibit(s) verified).",
+      "reposInspected": 8,
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-31T14:30:14.249Z",
-      "source": "demo",
-      "reposInspected": 1,
-      "commitsAudited": 6,
-      "newExhibits": 6,
+      "source": "github",
+      "timestamp": "2026-12-31T13:50:19.601Z",
+      "totalExhibitsAfter": 48
+    },
+    {
+      "roundId": "round-003",
+      "roundNumber": 3,
+      "timestamp": "2026-12-31T14:51:07.579Z",
+      "source": "github",
+      "reposInspected": 8,
+      "commitsAudited": 234,
+      "newExhibits": 48,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 13,
+      "totalExhibitsAfter": 48,
       "connectorsUsed": [
-        "local-git-replay"
+        "github",
+        "box"
       ],
       "boxArchive": {
-        "archived": false,
+        "archived": true,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-66f79328.json",
-        "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c"
+        "filename": "coal-commits-round-003.json",
+        "sha256": "f80b3c19e2d590bb548f05eab18cf5af1a8117a2689fb65674ea4e8380f26566"
       },
-      "note": "Round #2 (reproducible demo): added northpole-dev/holiday-landing, completing the Coal & Commits gallery."
+      "note": "Round #3: 48 new exhibit(s) added to the Coal & Commits catalog (0 already catalogued)."
     }
   ],
   "catalog": [
     {
-      "id": "boveda-censurada--sealed--vault-s-8998429a",
+      "id": "boveda-censurada--sealed--vault-s-460d16f4",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "severity": "critica",
       "repo": "Sealed",
-      "sha": "VAULT-SEAL-8998429A",
+      "sha": "VAULT-SEAL-460D16F4",
       "date": null,
       "redacted": true
     },
     {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-hero-final-v2-css",
+      "id": "gran-purga--diegocortes07-frontend-proyecto-solucion--21da0d1-purge",
       "catalogNumber": "CAT-02",
-      "wing": "archivo-inmortal",
+      "wing": "gran-purga",
       "severity": "alta",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-      "date": "2026-12-09T18:45:00-03:00",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "21da0d1483bd4cf4f399ebc0c930abcaf3aee599",
+      "date": "2025-12-03T23:22:43-03:00",
       "redacted": false
     },
     {
-      "id": "gran-commit-unico--northpole-dev-checkout-legacy--107c152",
+      "id": "fix-eterno--diegocortes07-aether--2e794f1-streak-6",
       "catalogNumber": "CAT-03",
-      "wing": "gran-commit-unico",
+      "wing": "fix-eterno",
       "severity": "alta",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-      "date": "2026-10-14T19:22:00-03:00",
+      "repo": "DiegoCortes07/aether",
+      "sha": "2e794f1df48078caa932dfc1520459bbbff12cda",
+      "date": "2026-12-30T23:12:28-03:00",
       "redacted": false
     },
     {
-      "id": "fix-eterno--northpole-dev-checkout-legacy--3f9d1a4-streak-6",
+      "id": "fix-eterno--diegocortes07-aether--dce9828-streak-5",
       "catalogNumber": "CAT-04",
       "wing": "fix-eterno",
       "severity": "alta",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-      "date": "2026-11-06T03:42:18-03:00",
+      "repo": "DiegoCortes07/aether",
+      "sha": "dce9828a8afd4904776e71ec4695865d8098397d",
+      "date": "2026-12-30T18:37:06-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--northpole-dev-checkout-legacy--3f9d1a4",
+      "id": "borrar-y-pegar--diegocortes07-aether--7ba2d6a-mass-churn",
       "catalogNumber": "CAT-05",
-      "wing": "madrugada-panico",
-      "severity": "alta",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
-      "date": "2026-11-06T03:42:18-03:00",
-      "redacted": false
-    },
-    {
-      "id": "borrar-y-pegar--northpole-dev-holiday-landing--8f48be8-double-revert",
-      "catalogNumber": "CAT-06",
       "wing": "borrar-y-pegar",
       "severity": "alta",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
-      "date": "2026-12-14T15:05:00-03:00",
+      "repo": "DiegoCortes07/aether",
+      "sha": "7ba2d6af7f581eeec2bacc8c2febef000981c09c",
+      "date": "2026-12-30T20:54:51-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--northpole-dev-holiday-landing--af97397",
+      "id": "gran-purga--diegocortes07-hackadisc2026--875f79a-purge",
+      "catalogNumber": "CAT-06",
+      "wing": "gran-purga",
+      "severity": "alta",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "875f79aad08ef2ee3f67c611bfb474d130e19925",
+      "date": "2026-08-04T18:24:26-04:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-frontend-proyecto-solucion--66e7fa9-friday-deploy",
       "catalogNumber": "CAT-07",
+      "wing": "fin-de-semana",
+      "severity": "alta",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "66e7fa9bc17ee22baba155e5cb6d851c770fcd81",
+      "date": "2025-12-12T21:42:11-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-frontend-proyecto-solucion--bfd3739",
+      "catalogNumber": "CAT-08",
       "wing": "madrugada-panico",
       "severity": "alta",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-      "date": "2026-12-19T02:18:40-03:00",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "bfd37397520b9b4bcbe0f26ac976ad3abf94cce2",
+      "date": "2025-11-23T04:40:25-03:00",
       "redacted": false
     },
     {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--107c152-cryptic",
-      "catalogNumber": "CAT-08",
-      "wing": "mensaje-criptico",
-      "severity": "alta",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
-      "date": "2026-10-14T19:22:00-03:00",
-      "redacted": false
-    },
-    {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--8e2d2db-cryptic",
+      "id": "espejismo-docs--diegocortes07-diegocortes07--120bbca-docs-39",
       "catalogNumber": "CAT-09",
-      "wing": "mensaje-criptico",
-      "severity": "alta",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
-      "date": "2026-10-21T16:04:00-03:00",
-      "redacted": false
-    },
-    {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-proposal-final-final-v2-",
-      "catalogNumber": "CAT-10",
-      "wing": "archivo-inmortal",
+      "wing": "espejismo-docs",
       "severity": "media",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
-      "date": "2026-12-09T18:45:00-03:00",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "120bbcae463f559cc2333154386a531cebd1903c",
+      "date": "2026-12-27T23:23:38-03:00",
       "redacted": false
     },
     {
-      "id": "fin-de-semana--northpole-dev-holiday-landing--af97397-weekend",
+      "id": "avalancha-deps--diegocortes07-portfolio--f8a1b0e-deps",
+      "catalogNumber": "CAT-10",
+      "wing": "avalancha-deps",
+      "severity": "media",
+      "repo": "DiegoCortes07/portfolio",
+      "sha": "f8a1b0e57d00bc68fd80608aa262385a56352c61",
+      "date": "2026-10-18T13:48:18-03:00",
+      "redacted": false
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-hackadisc2026--5420af0-deps",
       "catalogNumber": "CAT-11",
+      "wing": "avalancha-deps",
+      "severity": "media",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "5420af098150236a5c05d3b2065b4761cf1001cd",
+      "date": "2026-08-06T16:54:41-04:00",
+      "redacted": false
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-backend-ayudantia-dsm--e9ec6a1-deps",
+      "catalogNumber": "CAT-12",
+      "wing": "avalancha-deps",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+      "sha": "e9ec6a197508274b7464f80325b306adc776a6a1",
+      "date": "2026-04-01T14:36:18-03:00",
+      "redacted": false
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-frontend-proyecto-solucion--39d44dd-deps",
+      "catalogNumber": "CAT-13",
+      "wing": "avalancha-deps",
+      "severity": "media",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "39d44dd840f1250e3b7253d2932b8abff6cccecd",
+      "date": "2025-12-15T18:08:54-03:00",
+      "redacted": false
+    },
+    {
+      "id": "avalancha-deps--diegocortes07-backend-proyecto-solucione--de9887e-deps",
+      "catalogNumber": "CAT-14",
+      "wing": "avalancha-deps",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "de9887ef50ca8b043627325dd44cf9b986c0181e",
+      "date": "2025-11-04T15:32:43-03:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-portfolio--f8a1b0e-weekend",
+      "catalogNumber": "CAT-15",
       "wing": "fin-de-semana",
       "severity": "media",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
-      "date": "2026-12-19T02:18:40-03:00",
+      "repo": "DiegoCortes07/portfolio",
+      "sha": "f8a1b0e57d00bc68fd80608aa262385a56352c61",
+      "date": "2026-10-18T13:48:18-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--northpole-dev-checkout-legacy--2d720e9-sprint-5",
-      "catalogNumber": "CAT-12",
-      "wing": "reliquia-genesis",
-      "severity": "baja",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
-      "date": "2026-10-21T16:25:00-03:00",
+      "id": "fix-eterno--diegocortes07-aether--19069ae-streak-3",
+      "catalogNumber": "CAT-16",
+      "wing": "fix-eterno",
+      "severity": "media",
+      "repo": "DiegoCortes07/aether",
+      "sha": "19069aeb0675ddf848afba5df033c6722b818ffe",
+      "date": "2026-12-30T20:20:23-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--northpole-dev-holiday-landing--fbf76c4-genesis",
-      "catalogNumber": "CAT-13",
+      "id": "reliquia-genesis--diegocortes07-aether--e84bd4d-sprint-34",
+      "catalogNumber": "CAT-17",
+      "wing": "reliquia-genesis",
+      "severity": "media",
+      "repo": "DiegoCortes07/aether",
+      "sha": "e84bd4d995103aee34d6da20040bc8238da979bd",
+      "date": "2026-12-30T23:26:17-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-coal-and-commits--3c73f35-sprint-31",
+      "catalogNumber": "CAT-18",
+      "wing": "reliquia-genesis",
+      "severity": "media",
+      "repo": "DiegoCortes07/coal-and-commits",
+      "sha": "3c73f35f3547d683e547f6aa3940df01ac6e87b1",
+      "date": "2026-12-30T21:47:24-03:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-diegocortes07--9efee38-weekend",
+      "catalogNumber": "CAT-19",
+      "wing": "fin-de-semana",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "9efee3872a3d4cc923d7eeee58b99c51b0aab9b3",
+      "date": "2026-12-27T23:38:54-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-portfolio--6ac8efc-sprint-8",
+      "catalogNumber": "CAT-20",
+      "wing": "reliquia-genesis",
+      "severity": "media",
+      "repo": "DiegoCortes07/portfolio",
+      "sha": "6ac8efc147588fd107662c6d3b9e362a7575972e",
+      "date": "2026-10-18T15:07:23-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-hackadisc2026--706423e-sprint-16",
+      "catalogNumber": "CAT-21",
+      "wing": "reliquia-genesis",
+      "severity": "media",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "706423e594a2883aafa65326096a536d7bd53605",
+      "date": "2026-08-04T22:57:47-04:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-backend-ayudantia-dsm--e6e988c-weekend",
+      "catalogNumber": "CAT-22",
+      "wing": "fin-de-semana",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+      "sha": "e6e988c412a6303376e71a81304657928a977a3e",
+      "date": "2026-05-09T16:14:57-04:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-hackadisc2026--998f487-friday-deploy",
+      "catalogNumber": "CAT-23",
+      "wing": "fin-de-semana",
+      "severity": "media",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "998f48795d2f4cff8698824acfa5314d6eb926be",
+      "date": "2026-08-07T20:22:05-04:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diegocortes07-backend-proyecto-solucione--99fa7b7-friday-deploy",
+      "catalogNumber": "CAT-24",
+      "wing": "fin-de-semana",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "99fa7b77b2d3800591963cbd73e36a36e77f8828",
+      "date": "2025-12-12T22:06:15-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--f69303a",
+      "catalogNumber": "CAT-25",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "f69303ace834a9ee441db6314bbc2f3c41a1ca75",
+      "date": "2026-12-22T03:30:19-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--f9c6b2b",
+      "catalogNumber": "CAT-26",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "f9c6b2bc21033206dd24180d45020cce84f8361d",
+      "date": "2026-12-07T02:59:13-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--7fc9677",
+      "catalogNumber": "CAT-27",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "7fc96771ec76e92708c439454407fd4ddf751eae",
+      "date": "2026-12-06T02:38:44-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--7f884d1",
+      "catalogNumber": "CAT-28",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "7f884d13ba1d96772e8c8f1631e2a3f61d7a68eb",
+      "date": "2026-11-30T02:57:40-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-diegocortes07--313c33c",
+      "catalogNumber": "CAT-29",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "313c33c5c723ab450a26b9bfb2f2ec91fe34693b",
+      "date": "2026-11-23T02:33:38-03:00",
+      "redacted": false
+    },
+    {
+      "id": "borrar-y-pegar--diegocortes07-frontend-proyecto-solucion--682d648-resurrected",
+      "catalogNumber": "CAT-30",
+      "wing": "borrar-y-pegar",
+      "severity": "media",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "682d6489b88cc4735b5bd37cc49bc27653dade55",
+      "date": "2025-12-15T22:51:34-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-hackadisc2026--a5eb765",
+      "catalogNumber": "CAT-31",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "a5eb7654c0d4031fd7353167c378274becd3f9ee",
+      "date": "2026-08-05T02:03:41-04:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-hackadisc2026--d25f8e1",
+      "catalogNumber": "CAT-32",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "d25f8e12e422b475ce5c504113dd64f143d4561c",
+      "date": "2026-08-05T02:03:11-04:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-backend-proyecto-solucione--ae4e86b",
+      "catalogNumber": "CAT-33",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "ae4e86bc38382b631b39e2cc368c127940638999",
+      "date": "2025-12-02T01:54:48-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-frontend-proyecto-solucion--4dc6092",
+      "catalogNumber": "CAT-34",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "4dc60927185db6d19ec7e1d8b3b6ce6fbf46a77e",
+      "date": "2025-12-02T01:51:38-03:00",
+      "redacted": false
+    },
+    {
+      "id": "gran-purga--diegocortes07-aether--356075f-purge",
+      "catalogNumber": "CAT-35",
+      "wing": "gran-purga",
+      "severity": "media",
+      "repo": "DiegoCortes07/aether",
+      "sha": "356075fe98079bb3f128d81a090d968faf6bc9fd",
+      "date": "2026-12-30T20:21:38-03:00",
+      "redacted": false
+    },
+    {
+      "id": "madrugada-panico--diegocortes07-backend-proyecto-solucione--4c8fa8a",
+      "catalogNumber": "CAT-36",
+      "wing": "madrugada-panico",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "4c8fa8a4be0eb9fd7973425c0992446aed424591",
+      "date": "2025-12-02T01:56:30-03:00",
+      "redacted": false
+    },
+    {
+      "id": "gran-purga--diegocortes07-backend-proyecto-solucione--7ca9509-purge",
+      "catalogNumber": "CAT-37",
+      "wing": "gran-purga",
+      "severity": "media",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+      "date": "2025-12-15T23:42:09-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-backend-ayudantia-dsm--06fe045-sprint-7",
+      "catalogNumber": "CAT-38",
       "wing": "reliquia-genesis",
       "severity": "baja",
-      "repo": "northpole-dev/holiday-landing",
-      "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
-      "date": "2026-12-01T11:30:00-03:00",
+      "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+      "sha": "06fe0456e3573fff71d62cb484eb167ed4774622",
+      "date": "2026-07-17T12:14:43-04:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-backend-proyecto-solucione--7ca9509-sprint-4",
+      "catalogNumber": "CAT-39",
+      "wing": "reliquia-genesis",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "7ca9509c1a6c95fa6f3ce485d8934b8a2a063711",
+      "date": "2025-12-15T23:42:09-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-frontend-proyecto-solucion--cc65d25-sprint-4",
+      "catalogNumber": "CAT-40",
+      "wing": "reliquia-genesis",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "cc65d25ee164f26cbb72c2ca63c57d12b57108d0",
+      "date": "2025-12-15T23:41:42-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-aether--e84bd4d-docs-1",
+      "catalogNumber": "CAT-41",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/aether",
+      "sha": "e84bd4d995103aee34d6da20040bc8238da979bd",
+      "date": "2026-12-30T23:26:17-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-coal-and-commits--d461238-docs-1",
+      "catalogNumber": "CAT-42",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/coal-and-commits",
+      "sha": "d4612386106a3704469057653fb298d2689c432c",
+      "date": "2026-12-30T18:23:45-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-portfolio--5b7dc00-docs-1",
+      "catalogNumber": "CAT-43",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/portfolio",
+      "sha": "5b7dc00999374aad6e27921b91fb67d30864ca9c",
+      "date": "2026-10-18T14:34:56-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-backend-proyecto-solucione--9165938-docs-1",
+      "catalogNumber": "CAT-44",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Backend_Proyecto_Soluciones_Moviles",
+      "sha": "91659380a06961b47039750b7a47f535b5ffa362",
+      "date": "2026-10-18T14:26:06-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-frontend-proyecto-solucion--90c7335-docs-1",
+      "catalogNumber": "CAT-45",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Frontend_Proyecto_Soluciones_Moviles",
+      "sha": "90c7335dd8fe4cb28ab3d6abbb2687743999f6f8",
+      "date": "2026-10-18T14:20:26-03:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-hackadisc2026--c93a6c7-docs-1",
+      "catalogNumber": "CAT-46",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Hackadisc2026",
+      "sha": "c93a6c733c5b57a15b9e78002af635ba30acf632",
+      "date": "2026-08-04T18:24:27-04:00",
+      "redacted": false
+    },
+    {
+      "id": "espejismo-docs--diegocortes07-backend-ayudantia-dsm--06fe045-docs-1",
+      "catalogNumber": "CAT-47",
+      "wing": "espejismo-docs",
+      "severity": "baja",
+      "repo": "DiegoCortes07/Backend-Ayudantia-DSM",
+      "sha": "06fe0456e3573fff71d62cb484eb167ed4774622",
+      "date": "2026-07-17T12:14:43-04:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diegocortes07-diegocortes07--cf9a5d0-genesis",
+      "catalogNumber": "CAT-48",
+      "wing": "reliquia-genesis",
+      "severity": "baja",
+      "repo": "DiegoCortes07/DiegoCortes07",
+      "sha": "cf9a5d071860028ea998a0b84ee6088926c8536c",
+      "date": "2026-11-19T21:15:08-03:00",
       "redacted": false
     }
   ]
