@@ -6,13 +6,14 @@ import { parseArgs } from 'node:util';
 import { curateMuseum, probeSpriteEnvironment } from './lib/curator.mjs';
 import { writeMuseumBundle } from './lib/bundle.mjs';
 import { startMuseumServer } from './lib/server.mjs';
+import { normalizeTimeZone } from './lib/schema.mjs';
 
 export const HELP_TEXT = `Coal & Commits · Santa's Archive of Questionable Git History (Fly.io Hack-mas)
 
 Usage:
   node curator.mjs demo [--out DIR] [--state DIR]
       Replays 2 reproducible local Git repositories across 2 curatorial rounds and builds
-      the complete gallery with all 6 wings, real Git evidence, and secrets redacted at ingestion.
+      the complete gallery with every wing, real Git evidence, and secrets redacted at ingestion.
 
   node curator.mjs local <repo> [repo ...] [--out DIR] [--state DIR] [--max-commits N]
       Audits committed history of one or more local Git repositories (strictly read-only).
@@ -42,6 +43,7 @@ Options:
   --box-folder ID         Target Box folder ID (default 0).
   --allow-pr-repo O/R     Authorize OWNER/REPO for autonomous Draft PRs (repeatable or comma-separated).
   --propose-pr            Open max 1 safe Draft PR on coal-commits/* for an allowlisted repo (default false).
+  --timezone ZONE         IANA zone for commit hours in scan (e.g. America/Santiago; default: system zone).
   --mode MODE             Mode for round: scan (default), local, or demo.
   --dir DIR           Directory to serve with serve (default current working directory).
   --port PORT         HTTP port for serve (default 8080, use 0 for an ephemeral port).
@@ -80,6 +82,7 @@ export function parseCliArgs(argv) {
         'box-folder': { type: 'string' },
         'allow-pr-repo': { type: 'string', multiple: true },
         'propose-pr': { type: 'boolean', default: false },
+        timezone: { type: 'string' },
         mode: { type: 'string' },
         dir: { type: 'string' },
         port: { type: 'string' },
@@ -115,6 +118,14 @@ export function parseCliArgs(argv) {
     ),
   ];
   const proposePr = Boolean(values['propose-pr']);
+
+  const timeZone =
+    values.timezone !== undefined
+      ? normalizeTimeZone(values.timezone)
+      : Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (!timeZone) {
+    throw new Error(`Unknown time zone "${values.timezone}". Use an IANA name such as America/Santiago.`);
+  }
 
   const [command, ...rest] = positionals;
   if (!['demo', 'local', 'scan', 'round', 'probe', 'serve'].includes(command)) {
@@ -159,6 +170,7 @@ export function parseCliArgs(argv) {
       boxFolderId: values['box-folder'] || '0',
       allowPrRepos,
       proposePr,
+      timeZone,
     };
   }
 
@@ -176,6 +188,7 @@ export function parseCliArgs(argv) {
     boxFolderId: values['box-folder'] || '0',
     allowPrRepos,
     proposePr,
+    timeZone,
     dir: values.dir || process.cwd(),
     port,
     host: values.host || '127.0.0.1',
@@ -237,6 +250,7 @@ export async function runCli(argv, transport = {}) {
       boxFolderId: cfg.boxFolderId,
       allowPrRepos: cfg.allowPrRepos,
       proposePr: cfg.proposePr,
+      timeZone: cfg.timeZone,
       usePartnerConnectors: effectiveMode === 'scan',
     },
     transport,
@@ -267,6 +281,10 @@ function formatProbeSummary(probe) {
   return lines.join('\n');
 }
 
+function isUtcScan({ report }) {
+  return report.source === 'github' && /^(?:Etc\/)?UTC$/.test(report.provenance.commitHoursTimeZone || 'UTC');
+}
+
 function formatCurateSummary(result) {
   const { report, directory } = result;
   const lines = [
@@ -276,6 +294,12 @@ function formatCurateSummary(result) {
     `  Search / Audio      : ${report.provenance.searchMode} · ${report.provenance.audioMode} · Archive: ${report.provenance.archiveMode}`,
   ];
   const sevLabels = { critica: 'CRITICAL', alta: 'HIGH', media: 'MEDIUM', baja: 'LOW' };
+  const perWing = new Map();
+  for (const ex of report.exhibits) perWing.set(ex.wing, (perWing.get(ex.wing) || 0) + 1);
+  lines.push(`  By wing             : ${[...perWing].map(([w, n]) => `${w} ${n}`).join(', ')}`);
+  if (isUtcScan(result)) {
+    lines.push('  Note: commit hours are shown in UTC. Pass --timezone America/Santiago (or yours) to fix them.');
+  }
   for (const ex of report.exhibits.slice(0, 8)) {
     const sev = (sevLabels[ex.severity] || String(ex.severity || '').toUpperCase()).padEnd(8);
     lines.push(

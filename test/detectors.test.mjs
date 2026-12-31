@@ -63,7 +63,16 @@ function assertValidExhibitContract(exhibit) {
   assert.equal(typeof exhibit.evidence.sha, 'string');
   assert.equal(typeof exhibit.evidence.shortSha, 'string');
   assert.equal(typeof exhibit.evidence.author, 'string');
-  assert.equal(typeof exhibit.evidence.date, 'string');
+  if (exhibit.wing === 'boveda-censurada') {
+    // Nothing on a Vault label may lead to the commit
+    assert.equal(exhibit.evidence.repo, 'Sealed');
+    assert.equal(exhibit.evidence.author, 'Sealed');
+    assert.equal(exhibit.evidence.date, null);
+    assert.equal(exhibit.evidence.localTime, null);
+    assert.deepEqual(exhibit.evidence.files, []);
+  } else {
+    assert.equal(typeof exhibit.evidence.date, 'string');
+  }
   assert.equal(typeof exhibit.evidence.subject, 'string');
   assert.ok(Array.isArray(exhibit.evidence.files));
   assert.equal(typeof exhibit.evidence.excerpt, 'string');

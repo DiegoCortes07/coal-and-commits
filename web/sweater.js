@@ -1635,7 +1635,7 @@
       coalWord +
       ' & ' +
       stats.rounds +
-      ' Sprite ' +
+      (report && report.source === 'github' ? ' Sprite ' : ' ') +
       nightWord +
       vaultNote +
       '. Knit yours with Coal & Commits @flydotio #FlyHackmas'

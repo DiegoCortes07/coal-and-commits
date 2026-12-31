@@ -301,7 +301,12 @@ test('curateMuseum scan integrates mocked Sprite connectors (GitHub + Deepgram +
     assert.equal(report.provenance.searchMode, 'pinecone-hybrid');
     assert.equal(report.provenance.pineconeSync.synced, report.exhibits.length);
     assert.equal(report.provenance.archiveMode, 'box');
-    assert.equal(report.provenance.boxArchive.fileId, 'box-file-777');
+    assert.equal(report.provenance.boxArchive.archived, true);
+    // Private identifiers stay out of the public report
+    const publicReport = JSON.stringify(report);
+    assert.equal(publicReport.includes('box-file-777'), false);
+    assert.equal(publicReport.includes('conn-1'), false);
+    assert.equal(report.connectors.box.account, null);
     assert.equal(report.stats.audioGeneratedCount, report.exhibits.length);
     assert.ok(report.exhibits.every((e) => e.audioguide.mode === 'deepgram' && e.audioguide.file.startsWith('audio/')));
     assert.ok(existsSync(join(scratch, report.exhibits[0].audioguide.file)));
@@ -508,11 +513,11 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
         boxCalls.push({ method, target });
         return makeJson(boxStoredMemory);
       }
-      if (method === 'POST' && target.endsWith('/2.0/files/mem-file-888/content')) {
+      if (method === 'POST' && target.endsWith('/upload/files/mem-file-888/content')) {
         boxCalls.push({ method, target });
         return makeJson({ entries: [{ id: 'mem-file-888', name: 'coal-commits-memory.json' }] }, { status: 201 });
       }
-      if (method === 'POST' && target.endsWith('/2.0/files/content')) {
+      if (method === 'POST' && target.endsWith('/upload/files/content')) {
         boxCalls.push({ method, target });
         return makeJson({ entries: [{ id: 'dossier-file-999', name: 'coal-commits-round-002.json' }] }, { status: 201 });
       }
@@ -539,9 +544,9 @@ test('curateMuseum scan hydrates fresh Sprite state from Box memory, saves versi
     assert.ok(report.exhibits.some((e) => e.id === priorExhibit.id), 'Prior exhibit from Box memory must be preserved');
     assert.ok(report.exhibits.some((e) => e.wing === 'archivo-inmortal' && e.isNewThisRound === true));
 
-    // Versioned memory save call hit POST /2.0/files/mem-file-888/content
+    // Versioned memory save call hit POST /upload/files/mem-file-888/content
     assert.ok(
-      boxCalls.some((c) => c.method === 'POST' && c.target.endsWith('/2.0/files/mem-file-888/content')),
+      boxCalls.some((c) => c.method === 'POST' && c.target.endsWith('/upload/files/mem-file-888/content')),
       'Expected versioned Box memory upload to /2.0/files/mem-file-888/content',
     );
 
