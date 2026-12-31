@@ -93,11 +93,9 @@
 
       <!-- Clean Minimal Top Skyline -->
       <header class="skyline" role="banner">
-        <span class="skyline-left"><b aria-hidden="true">✦</b> FLY.IO HACK-MAS <span class="skyline-sep">·</span> <span id="source-label">LOADING</span> <button id="btn-back-to-demo" type="button" class="back-demo-pill" hidden>← Back to Demo</button></span>
+        <span class="skyline-left"><b aria-hidden="true">✦</b> <span id="source-label">DEMO</span> <button id="btn-back-to-demo" type="button" class="back-demo-pill" hidden>← Demo</button></span>
         <span class="opened-note" aria-live="polite">
-          <span id="opened-counter">0/6 GIFTS OPENED</span>
-          <span class="skyline-sep">·</span>
-          <span id="absolved-counter">0 ABSOLVED</span>
+          <span id="opened-counter">0/6 OPENED</span>
         </span>
       </header>
 
@@ -110,8 +108,8 @@
       <section id="hero-github-bar" class="hero-github-bar" aria-label="Audit your public GitHub">
         <div id="hero-github-expanded" class="hero-expanded">
           <div class="hero-top-row">
-            <span class="hero-eyebrow"><b aria-hidden="true">★</b> PASTE YOUR PUBLIC GITHUB TO WRAP YOUR OWN HOLIDAY GIFTS</span>
-            <button id="btn-hero-collapse" type="button" class="hero-mini-toggle" title="Minimize scanner bar" aria-label="Minimize GitHub scanner">−</button>
+            <span class="hero-eyebrow"><b aria-hidden="true">★</b> PASTE ANY PUBLIC GITHUB</span>
+            <button id="btn-hero-collapse" type="button" class="hero-mini-toggle" title="Minimize" aria-label="Minimize GitHub scanner">−</button>
           </div>
           <form id="hero-github-form" class="hero-form" novalidate>
             <div class="hero-input-wrap">
@@ -120,14 +118,14 @@
                 id="hero-github-input"
                 type="text"
                 class="hero-field"
-                placeholder="https://github.com/username · owner/repo · @user"
+                placeholder="github.com/username or owner/repo"
                 autocomplete="off"
                 spellcheck="false"
                 aria-label="Public GitHub URL or username"
                 required
               />
               <button id="hero-github-submit" type="submit" class="hero-submit-btn">
-                ✦ WRAP MY GIFTS
+                ✦ UNWRAP
               </button>
             </div>
             <div class="hero-sub-row">
@@ -137,7 +135,6 @@
                 <button type="button" class="hero-chip" data-hero-sample="torvalds">torvalds</button>
                 <button type="button" class="hero-chip" data-hero-sample="github/gitignore">github/gitignore</button>
               </span>
-              <span class="hero-trust">Read-only · Zero login · Vault link-sealed</span>
             </div>
           </form>
 
@@ -194,31 +191,25 @@
 
       <!-- Single Crisp Interactive Whisper Hint -->
       <p class="game-hint" aria-live="polite">
-        <b aria-hidden="true">▶</b> <span id="hint">UNWRAP EVERY GIFT TO UNLOCK YOUR UGLY GIT SWEATER</span>
+        <b aria-hidden="true">▶</b> <span id="hint">UNWRAP ALL GIFTS FOR YOUR SWEATER</span>
       </p>
 
       <!-- Clean Minimal Footer Bar -->
       <footer class="demo-note" role="toolbar" aria-label="Museum controls">
         <button id="btn-try-github" type="button" class="btn-try-accent" title="Paste any public GitHub user or repository">
-          ★ PASTE GITHUB
+          ★ GITHUB
         </button>
-        <button id="btn-open-sweater" type="button" aria-haspopup="dialog" title="Unwrap all gifts to auto-unlock your Ugly Git Sweater (or preview anytime)">
-          ✦ <span id="sweater-btn-label">UGLY SWEATER</span>
+        <button id="btn-open-sweater" type="button" aria-haspopup="dialog" title="Unwrap all gifts to unlock your Ugly Git Sweater">
+          ✦ <span id="sweater-btn-label">SWEATER</span>
         </button>
         <button id="btn-tour-toggle" type="button" aria-pressed="false">
-          <b aria-hidden="true">▶</b> <span id="tour-btn-label">GUIDED TOUR</span>
-        </button>
-        <button id="btn-random-gift" type="button" title="Unwrap a surprise gift">
-          ✦ SURPRISE ME
+          <b aria-hidden="true">▶</b> <span id="tour-btn-label">TOUR</span>
         </button>
         <button id="btn-open-search" type="button" aria-haspopup="dialog" title="Search exhibits (shortcut /)">
-          SEARCH (/)
+          SEARCH
         </button>
-        <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Fly.io Sprite Zero-Trust provenance and night rounds">
-          SPRITE &amp; ROUNDS <b aria-hidden="true">ⓘ</b>
-        </button>
-        <button id="btn-export-plan" type="button" title="Download remediation-plan.md">
-          PLAN .MD ↓
+        <button id="btn-open-provenance" type="button" aria-haspopup="dialog" title="Fly.io Sprite provenance &amp; overnight rounds">
+          SPRITE <b aria-hidden="true">ⓘ</b>
         </button>
       </footer>
     </main>

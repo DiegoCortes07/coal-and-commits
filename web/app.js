@@ -583,10 +583,10 @@
     state.activeGiftSlots = computeDynamicGiftSlots(r);
 
     var sourceNames = {
-      demo: 'REPRODUCIBLE DEMO',
-      local: 'LOCAL REPOS',
-      github: 'FLY.IO SPRITE · GITHUB',
-      'public-github': 'LIVE GITHUB · @' + String(r.owner || 'visitor').toUpperCase(),
+      demo: 'DEMO',
+      local: 'LOCAL',
+      github: 'SPRITE',
+      'public-github': '@' + String(r.owner || 'visitor').toUpperCase(),
     };
     var srcEl = document.getElementById('source-label');
     if (srcEl) srcEl.textContent = sourceNames[r.source] || String(r.source || '').toUpperCase();
@@ -627,39 +627,27 @@
             ? lastRound.newExhibits
             : exhibits.length;
 
+    // Hide overnight ribbon while hero form is expanded so the sky stays uncluttered
+    if (!state.heroCompact) {
+      el.hidden = true;
+      return;
+    }
+
     var isLivePreview = r.source === 'public-github' || (od && od.memorySource === 'live-preview');
     var parts = [];
 
     if (isLivePreview) {
-      parts.push('LIVE AUDIT');
       parts.push('@' + (r.owner || 'visitor'));
-      parts.push('Audited ' + reposCount + ' ' + (reposCount === 1 ? 'repo' : 'repos'));
-      parts.push(exhibits.length + ' ' + (exhibits.length === 1 ? 'gift' : 'gifts') + ' wrapped');
-      parts.push('Sweater ready');
+      parts.push(reposCount + (reposCount === 1 ? ' repo' : ' repos'));
+      parts.push(exhibits.length + ' exhibits');
     } else {
-      var wokeIso = (od && od.wokeAt) || (lastRound && lastRound.timestamp) || r.generatedAt;
-      var timeLabel = formatClockAmPm(wokeIso);
-      var memSrc = String((od && od.memorySource) || '').toLowerCase();
-      var boxConnected = Boolean(r.connectors && r.connectors.box && r.connectors.box.status === 'connected');
-      var memoryLabel =
-        memSrc.indexOf('box') !== -1 || boxConnected || r.source === 'demo'
-          ? 'Sprite woke up via Box memory'
-          : 'Sprite woke up via local state';
-
-      parts.push(timeLabel);
-      parts.push(memoryLabel);
-      parts.push('Audited ' + reposCount + ' ' + (reposCount === 1 ? 'repo' : 'repos'));
-
+      parts.push('Overnight Sprite');
+      parts.push(reposCount + ' repos');
       if (draftPrObj) {
         var prNum = draftPrObj.prNumber || draftPrObj.number;
-        parts.push(prNum ? 'Draft PR #' + prNum + ' ready' : 'Draft PR ready');
+        parts.push(prNum ? 'Draft PR #' + prNum : 'Draft PR ready');
       }
-
-      if (newGiftsCount > 0) {
-        parts.push(newGiftsCount + ' NEW ' + (newGiftsCount === 1 ? 'gift' : 'gifts') + ' under the tree');
-      } else {
-        parts.push(exhibits.length + ' exhibits catalogued');
-      }
+      if (newGiftsCount > 0) parts.push(newGiftsCount + ' new');
     }
 
     el.innerHTML =
@@ -679,9 +667,7 @@
     var absCount = countAbsolvedExhibits();
 
     var oEl = document.getElementById('opened-counter');
-    if (oEl) oEl.textContent = openedCount + '/' + totalSlots + ' GIFTS OPENED';
-    var aEl = document.getElementById('absolved-counter');
-    if (aEl) aEl.textContent = absCount + '/' + totalEx + ' ABSOLVED';
+    if (oEl) oEl.textContent = openedCount + '/' + totalSlots + ' OPENED';
 
     var sweaterBtn = document.getElementById('btn-open-sweater');
     var sweaterLbl = document.getElementById('sweater-btn-label');
@@ -691,11 +677,11 @@
     }
     if (sweaterLbl) {
       if (unlocked) {
-        sweaterLbl.textContent = 'SWEATER UNLOCKED!';
+        sweaterLbl.textContent = 'SWEATER READY!';
       } else if (totalSlots > 0) {
-        sweaterLbl.textContent = 'UGLY SWEATER (' + openedCount + '/' + totalSlots + ')';
+        sweaterLbl.textContent = 'SWEATER (' + openedCount + '/' + totalSlots + ')';
       } else {
-        sweaterLbl.textContent = 'UGLY SWEATER';
+        sweaterLbl.textContent = 'SWEATER';
       }
     }
 
@@ -868,7 +854,7 @@
     var total = slots.length;
     var opened = slots.filter(isSlotOpened).length;
     if (total > 0 && opened >= total) {
-      el.textContent = 'ALL ' + total + ' GIFTS UNWRAPPED! CLICK ★ SWEATER UNLOCKED OR PASTE ANOTHER GITHUB';
+      el.textContent = 'ALL GIFTS OPENED — YOUR UGLY SWEATER IS READY!';
     } else if (total > 0) {
       var left = total - opened;
       el.textContent =
@@ -876,11 +862,9 @@
         left +
         ' MORE ' +
         (left === 1 ? 'GIFT' : 'GIFTS') +
-        ' (KEYS 1–' +
-        total +
-        ') TO UNLOCK YOUR UGLY GIT SWEATER';
+        ' TO UNLOCK YOUR SWEATER';
     } else {
-      el.textContent = 'PASTE ANY PUBLIC GITHUB ABOVE TO WRAP YOUR HOLIDAY GIFTS';
+      el.textContent = 'PASTE ANY PUBLIC GITHUB ABOVE';
     }
   }
 
@@ -1204,38 +1188,41 @@
     if (!body) return;
 
     var filesCount = ((ex.evidence && ex.evidence.files) || []).length;
+    // Keep curator postcard crisp (max 2 punchy sentences) to avoid walls of text
+    var shortNote = String(ex.curatorNote || '')
+      .split(/(?<=[.!?])\s+/)
+      .slice(0, 2)
+      .join(' ');
     var commitSpotlightHtml =
       '<div class="commit-spotlight">' +
       '<div class="commit-spotlight-head">' +
       '<span>' +
-      escapeHtml(isVault ? 'SEALED COMMIT MESSAGE' : 'ACTUAL COMMIT MESSAGE') +
+      escapeHtml(isVault ? 'SEALED COMMIT' : 'COMMIT MESSAGE') +
       '</span>' +
       '<span>' +
-      escapeHtml(ex.evidence.localTime || String(ex.evidence.date || '').slice(0, 10)) +
+      escapeHtml(String(ex.evidence.date || '').slice(0, 10)) +
+      (ex.evidence.localTime ? ' · ' + escapeHtml(ex.evidence.localTime) : '') +
       '</span>' +
       '</div>' +
       '<div class="commit-spotlight-msg">“' +
       formatRedactedExcerpt(ex.evidence.subject || '(no subject)') +
       '”</div>' +
       '<div class="commit-spotlight-meta">' +
-      '<span>Author: ' +
+      '<span>' +
       escapeHtml(ex.evidence.author || 'unknown') +
-      '</span>' +
-      '<span>Date: ' +
-      escapeHtml(String(ex.evidence.date || '').slice(0, 10)) +
       '</span>' +
       (filesCount ? '<span>' + escapeHtml(filesCount) + (filesCount === 1 ? ' file' : ' files') + '</span>' : '') +
       '</div>' +
       '</div>';
 
     body.innerHTML =
-      // LEFT COLUMN: Clear Repo Header, Real Commit Spotlight, Cream Holiday Postcard & Origin
+      // LEFT COLUMN: Clean & Scannable — Repo, Title, Actual Commit, Brief Postcard, Link
       '<section class="letter">' +
       '<div class="letter-top-meta">' +
       '<div class="repo-label">' +
       escapeHtml(ex.evidence.repo) +
       '</div>' +
-      '<span class="shame-pill">NAUGHTY SCORE ' +
+      '<span class="shame-pill">' +
       escapeHtml(ex.shameScore || 0) +
       '/100</span>' +
       '</div>' +
@@ -1248,46 +1235,41 @@
       (isVault ? ' is-vault' : '') +
       '">' +
       '<div class="postmark"><span>' +
-      escapeHtml(isVault ? 'SEALED VAULT NOTE' : 'SANTA\'S CURATOR NOTE') +
-      '</span><time>WING ' +
-      escapeHtml(wing.roman) +
-      ' · ' +
       escapeHtml(wing.title) +
+      '</span><time>' +
+      escapeHtml(ex.catalogNumber) +
       '</time></div>' +
       '<blockquote>' +
-      escapeHtml(ex.curatorNote) +
+      escapeHtml(shortNote) +
       '</blockquote>' +
-      '<div class="signature"><span>— Coal &amp; Commits Curator</span><code>' +
-      escapeHtml(ex.catalogNumber) +
-      '</code></div>' +
       '</div>' +
       originLineHtml +
       (absolved
-        ? '<span class="stamp-badge">✓ EXHIBIT ABSOLVED</span>'
+        ? '<span class="stamp-badge">✓ ABSOLVED</span>'
         : isVault
-          ? '<span class="stamp-badge is-critica">REDACTED AT INGESTION · 0 SECRETS EXPOSED</span>'
+          ? '<span class="stamp-badge is-critica">REDACTED · 0 SECRETS EXPOSED</span>'
           : '') +
       '</section>' +
-      // RIGHT COLUMN: 3-Step Animated Diorama & Interactive Stage
+      // RIGHT COLUMN: Clean 3-Step Stage (Diorama + Audio, Evidence, Lesson)
       '<section class="arcade-panel" aria-label="Exhibit inspection">' +
       '<nav class="timeline" aria-label="Inspection steps">' +
       '<button type="button" data-step="audio" aria-pressed="' +
       (state.activeStep === 'audio' ? 'true' : 'false') +
-      '">01 <span>Audioguide</span></button>' +
+      '">01 <span>Audio</span></button>' +
       '<button type="button" data-step="evidence" aria-pressed="' +
       (state.activeStep === 'evidence' ? 'true' : 'false') +
       '">02 <span>Evidence</span></button>' +
       '<button type="button" data-step="lesson" aria-pressed="' +
       (state.activeStep === 'lesson' ? 'true' : 'false') +
-      '">03 <span>Lesson</span></button>' +
+      '">03 <span>Fix</span></button>' +
       '</nav>' +
-      // Step 1: Animated Pixel Diorama + Audioguide
+      // Step 1: Animated Pixel Diorama + Clean Audioguide Deck
       '<div class="step-panel" data-panel="audio"' +
       (state.activeStep !== 'audio' ? ' hidden' : '') +
       '>' +
-      '<div class="diorama-frame" id="diorama-frame" title="Click to shake the diorama">' +
+      '<div class="diorama-frame" id="diorama-frame" title="Click to shake">' +
       '<canvas id="exhibit-canvas" width="240" height="140" aria-hidden="true"></canvas>' +
-      '<span class="diorama-shake-hint">CLICK TO SHAKE</span>' +
+      '<span class="diorama-shake-hint">SHAKE</span>' +
       '</div>' +
       '<div class="audio-box">' +
       '<div class="audio-row">' +
@@ -1296,64 +1278,43 @@
       '<span id="stage-audio-time" class="muted-mono">00:00 / ' +
       escapeHtml(durStr) +
       '</span>' +
-      '<span class="audio-tag">' +
-      escapeHtml(audioLabel) +
-      '</span>' +
       '</div>' +
       '<div class="audio-track"><div id="stage-audio-fill" class="audio-fill"></div></div>' +
+      '<details class="share-details"><summary>Transcript &amp; voice</summary><div class="share-body">' +
       (!ag.file
         ? '<div class="voice-picker-row"><label for="stage-audio-voice" class="muted-mono">VOICE:</label>' +
           '<select id="stage-audio-voice" class="voice-select">' +
           voiceOptionsHtml +
-          '</select></div>' +
-          '<p class="voice-hint">Offline demo uses your browser voice (pick a ★ Natural/Google voice or Subtitles only). Inside a Fly.io Sprite it generates Deepgram Aura-2 MP3 audio.</p>'
+          '</select></div>'
         : '') +
       '<p id="stage-audio-script" class="audio-script">' +
       escapeHtml(ag.script || '') +
       '</p>' +
+      '</div></details>' +
       '</div>' +
       '</div>' +
-      // Step 2: Verifiable Evidence
+      // Step 2: Verifiable Evidence (no duplicate commit subject!)
       '<div class="step-panel" data-panel="evidence"' +
       (state.activeStep !== 'evidence' ? ' hidden' : '') +
       '>' +
-      '<div class="kv-grid">' +
-      '<div class="kv-cell"><span>Commit message</span><strong>' +
-      formatRedactedExcerpt(ex.evidence.subject) +
-      '</strong></div>' +
-      '<div class="kv-cell"><span>Author local clock / Score</span><strong>' +
-      escapeHtml(ex.evidence.localTime || ex.evidence.date) +
-      ' · ' +
-      escapeHtml(ex.shameScore) +
-      '/100</strong></div>' +
-      '</div>' +
       (filesHtml ? '<div class="files-wrap">' + filesHtml + '</div>' : '') +
       '<pre class="code-receipt">' +
       formatRedactedExcerpt(ex.evidence.excerpt) +
       '</pre>' +
       relatedHtml +
       '</div>' +
-      // Step 3: Draft PR Proposal + Interactive Dilemma + Lesson + Absolution + @flydotio Postcard
+      // Step 3: Draft PR + Crisp Lesson + Collapsible Extras
       '<div class="step-panel" data-panel="lesson"' +
       (state.activeStep !== 'lesson' ? ' hidden' : '') +
       '>' +
       fixProposalHtml +
-      dilemmaHtml +
       '<h3 class="lesson-h3">' +
       escapeHtml(lesson.title || 'Engineering lesson') +
       '</h3>' +
       '<p class="dialog-copy">' +
       escapeHtml(lesson.summary || '') +
-      ' ' +
-      escapeHtml(lesson.whyItMatters || '') +
       '</p>' +
-      (lesson.guardrail
-        ? '<div class="guardrail-note"><strong>Guardrail:</strong> ' +
-          escapeHtml(lesson.guardrail) +
-          '</div>'
-        : '') +
-      cmdsHtml +
-      '<div class="abs-meter-row"><span>ABSOLUTION PROGRESS</span><div class="abs-meter-bar"><div class="abs-meter-fill" style="width:' +
+      '<div class="abs-meter-row"><span>CHECKLIST</span><div class="abs-meter-bar"><div class="abs-meter-fill" style="width:' +
       pctDone +
       '%"></div></div><span>' +
       doneCount +
@@ -1363,15 +1324,25 @@
       '<div class="check-list">' +
       checksHtml +
       '</div>' +
-      '<details class="share-details"><summary>Shareable @flydotio postcard (SVG + copy)</summary>' +
+      (dilemmaHtml
+        ? '<details class="share-details"><summary>Quick Challenge</summary><div class="share-body">' +
+          dilemmaHtml +
+          '</div></details>'
+        : '') +
+      (cmdsHtml
+        ? '<details class="share-details"><summary>Git commands</summary><div class="share-body">' +
+          cmdsHtml +
+          '</div></details>'
+        : '') +
+      '<details class="share-details"><summary>Share postcard (@flydotio)</summary>' +
       '<div class="share-body">' +
       postcardSvg +
       '<textarea readonly>' +
       escapeHtml(shareSnippet) +
       '</textarea>' +
       '<div class="audio-row">' +
-      '<button type="button" id="btn-copy-share" class="flat-btn">COPY @FLYDOTIO POST</button>' +
-      '<button type="button" id="btn-download-svg" class="flat-btn">DOWNLOAD CARD .SVG</button>' +
+      '<button type="button" id="btn-copy-share" class="flat-btn">COPY POST</button>' +
+      '<button type="button" id="btn-download-svg" class="flat-btn">DOWNLOAD .SVG</button>' +
       '</div></div></details>' +
       '</div>' +
       (function () {
@@ -2949,6 +2920,7 @@
     closeAllDialogs();
     state.heroCompact = false;
     renderHeroBar();
+    renderOvernightDispatch();
     var inp = document.getElementById('hero-github-input');
     if (inp) {
       inp.focus();
@@ -3159,7 +3131,7 @@
         renderHeroBar();
         if (heroSubmitBtn) {
           heroSubmitBtn.disabled = false;
-          heroSubmitBtn.textContent = '✦ WRAP MY GIFTS';
+          heroSubmitBtn.textContent = '✦ UNWRAP';
         }
         if (dlgSubmitBtn) {
           dlgSubmitBtn.disabled = false;
@@ -3399,6 +3371,7 @@
       heroCollapse.addEventListener('click', function () {
         state.heroCompact = true;
         renderHeroBar();
+        renderOvernightDispatch();
       });
     }
 

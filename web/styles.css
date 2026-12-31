@@ -1773,16 +1773,17 @@ dialog[open] {
 }
 
 .share-details summary {
-  padding: 9px 12px;
-  font: bold 12px var(--mono);
+  padding: 11px 14px;
+  font: bold 13.5px var(--mono);
   color: var(--gold);
+  cursor: pointer;
 }
 
 .share-body {
-  padding: 0 12px 12px;
+  padding: 0 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .share-body svg {
