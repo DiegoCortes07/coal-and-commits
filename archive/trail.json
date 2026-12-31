@@ -1,16 +1,15 @@
 {
   "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-31T00:19:12.394Z",
+  "generatedAt": "2026-12-31T14:30:14.249Z",
   "source": "demo",
   "owner": "northpole-dev",
-  "receiptSha256": "33a92aba8e76dbef948a003e49ce55aeca8441b5eae63864d0b2d4752bc9f84b",
+  "receiptSha256": "2906aab1c5283028e270c170e0b539e49eab0e894605f98a5ea878756ccff835",
   "boxArchive": {
     "archived": false,
-    "fileId": null,
-    "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
-    "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1",
-    "archivedAt": "2026-12-31T00:19:20.792Z"
+    "filename": "museo-dossier-2026-12-31-66f79328.json",
+    "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c",
+    "archivedAt": "2026-12-31T14:30:17.704Z"
   },
   "rounds": [
     {
@@ -29,15 +28,15 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-e5da0090.json",
-        "sha256": "e5da00908c7180ce4b6a409ac10e6c729b60605525dc19a737c4a538e2439830"
+        "filename": "museo-dossier-2026-12-31-4ce41c16.json",
+        "sha256": "4ce41c169ec9977599bd141a90234fd562cef9d51f2b9abac9921320c7cf91e0"
       },
       "note": "Round #1 (reproducible demo): forensic audit of northpole-dev/checkout-legacy with secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-31T00:19:12.394Z",
+      "timestamp": "2026-12-31T14:30:14.249Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -50,140 +49,140 @@
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
-        "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1"
+        "filename": "museo-dossier-2026-12-31-66f79328.json",
+        "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c"
       },
       "note": "Round #2 (reproducible demo): added northpole-dev/holiday-landing, completing the Coal & Commits gallery."
     }
   ],
   "catalog": [
     {
-      "id": "boveda-censurada--northpole-dev-checkout-legacy--vault-s-b29a602c",
+      "id": "boveda-censurada--sealed--vault-s-8998429a",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
       "severity": "critica",
-      "repo": "northpole-dev/checkout-legacy",
-      "sha": "VAULT-SEAL-B29A602C",
-      "date": "2026-11-12T22:15:00-03:00",
+      "repo": "Sealed",
+      "sha": "VAULT-SEAL-8998429A",
+      "date": null,
       "redacted": true
     },
     {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-hero-final-v2-css",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-hero-final-v2-css",
       "catalogNumber": "CAT-02",
       "wing": "archivo-inmortal",
       "severity": "alta",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
+      "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     },
     {
-      "id": "gran-commit-unico--northpole-dev-checkout-legacy--62bb60e",
+      "id": "gran-commit-unico--northpole-dev-checkout-legacy--107c152",
       "catalogNumber": "CAT-03",
       "wing": "gran-commit-unico",
       "severity": "alta",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
+      "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
       "date": "2026-10-14T19:22:00-03:00",
       "redacted": false
     },
     {
-      "id": "fix-eterno--northpole-dev-checkout-legacy--cda540c-streak-6",
+      "id": "fix-eterno--northpole-dev-checkout-legacy--3f9d1a4-streak-6",
       "catalogNumber": "CAT-04",
       "wing": "fix-eterno",
       "severity": "alta",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
+      "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
       "date": "2026-11-06T03:42:18-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--northpole-dev-checkout-legacy--cda540c",
+      "id": "madrugada-panico--northpole-dev-checkout-legacy--3f9d1a4",
       "catalogNumber": "CAT-05",
       "wing": "madrugada-panico",
       "severity": "alta",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
+      "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
       "date": "2026-11-06T03:42:18-03:00",
       "redacted": false
     },
     {
-      "id": "borrar-y-pegar--northpole-dev-holiday-landing--0ac1a99-double-revert",
+      "id": "borrar-y-pegar--northpole-dev-holiday-landing--8f48be8-double-revert",
       "catalogNumber": "CAT-06",
       "wing": "borrar-y-pegar",
       "severity": "alta",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "0ac1a9970f002f0674ae2a9520e35a6854dca962",
+      "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
       "date": "2026-12-14T15:05:00-03:00",
       "redacted": false
     },
     {
-      "id": "madrugada-panico--northpole-dev-holiday-landing--d55467f",
+      "id": "madrugada-panico--northpole-dev-holiday-landing--af97397",
       "catalogNumber": "CAT-07",
       "wing": "madrugada-panico",
       "severity": "alta",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
+      "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
       "date": "2026-12-19T02:18:40-03:00",
       "redacted": false
     },
     {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--62bb60e-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--107c152-cryptic",
       "catalogNumber": "CAT-08",
       "wing": "mensaje-criptico",
       "severity": "alta",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
+      "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
       "date": "2026-10-14T19:22:00-03:00",
       "redacted": false
     },
     {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--33cc9c0-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--8e2d2db-cryptic",
       "catalogNumber": "CAT-09",
       "wing": "mensaje-criptico",
       "severity": "alta",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
+      "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
       "date": "2026-10-21T16:04:00-03:00",
       "redacted": false
     },
     {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-proposal-final-final-v2-",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-proposal-final-final-v2-",
       "catalogNumber": "CAT-10",
       "wing": "archivo-inmortal",
       "severity": "media",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
+      "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
       "date": "2026-12-09T18:45:00-03:00",
       "redacted": false
     },
     {
-      "id": "fin-de-semana--northpole-dev-holiday-landing--d55467f-weekend",
+      "id": "fin-de-semana--northpole-dev-holiday-landing--af97397-weekend",
       "catalogNumber": "CAT-11",
       "wing": "fin-de-semana",
       "severity": "media",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
+      "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
       "date": "2026-12-19T02:18:40-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--northpole-dev-checkout-legacy--4e2b0b7-sprint-5",
+      "id": "reliquia-genesis--northpole-dev-checkout-legacy--2d720e9-sprint-5",
       "catalogNumber": "CAT-12",
       "wing": "reliquia-genesis",
       "severity": "baja",
       "repo": "northpole-dev/checkout-legacy",
-      "sha": "4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
+      "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
       "date": "2026-10-21T16:25:00-03:00",
       "redacted": false
     },
     {
-      "id": "reliquia-genesis--northpole-dev-holiday-landing--3b69b12-genesis",
+      "id": "reliquia-genesis--northpole-dev-holiday-landing--fbf76c4-genesis",
       "catalogNumber": "CAT-13",
       "wing": "reliquia-genesis",
       "severity": "baja",
       "repo": "northpole-dev/holiday-landing",
-      "sha": "3b69b12f4e2319826a7e957895cdf8a54dd4cda1",
+      "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
       "date": "2026-12-01T11:30:00-03:00",
       "redacted": false
     }

@@ -2,6 +2,8 @@
 
 **Santa's Archive of Questionable Git History — built for Fly.io Hack-mas.**
 
+**Museum on its Sprite:** https://coal-and-commits-camlp.sprites.app/ | **Web copy:** https://coal-and-commits.fly.dev/ | **Video:** https://x.com/Diego12175983/status/2138471293448335589
+
 What if a personal holiday curator lived inside a **Fly.io Sprite**, quietly audited your public GitHub repositories through Sprites 2 connectors (with **zero tokens on disk**), and wrapped your naughtiest commits into interactive holiday gifts under a pixel-art Christmas tree — each with verifiable Git evidence, a ~20-second voice audioguide, hybrid search, and an actionable engineering lesson?
 
 > **Zero external runtime dependencies. Zero build step.** Runs directly on Node.js 22+, deploys to a Fly.io Sprite with a single `git archive`, and opens immediately in any browser (`index.html` offline or live via `node curator.mjs serve`).
@@ -19,7 +21,7 @@ What you can try right away:
 1. **Paste Any Public GitHub Link**: use the **North Pole Git Scanner** right above the Christmas tree to audit any public GitHub profile or `owner/repo` live — watch Santa's sleigh fly across the twilight sky as personalized gifts drop under the tree.
 2. **Unwrap Dynamic Holiday Gifts** across **12 curated Git categories** (keys `1`–`6`, or click **Surprise Me**). Every gift is 100% openable and includes verifiable Git evidence, a live animated 240×140 pixel diorama, ~20 s audioguide, engineering dilemma, and Draft PR preview.
 3. **Unlock Your Ugly Christmas Git Sweater**: unwrap every gift under the tree to automatically unlock and download a procedurally knitted pixel-art **Ugly Christmas Git Sweater (`.png`)** woven from your real Git history, ready to share with `@flydotio`.
-4. **Inspect Zero-Link Vault Sealing**: any detected secret or `.env` finding is scrubbed at ingestion, receives an opaque `VAULT-SEAL-*` ID, and has its GitHub commit link permanently stripped (`commitUrl: null`) so visitors can never follow a link to an exposed credential.
+4. **Inspect Zero-Link Vault Sealing**: any detected secret or `.env` finding is scrubbed at ingestion, receives an opaque `VAULT-SEAL-*` ID made with a private key, and shows no repository, author, date, message, or path. No other gift mentions that commit, so visitors have nothing to follow to an exposed credential.
 5. **Explore & Remediate**: start the **Guided Tour**, search exhibits with `/`, check off remediation steps to make the Christmas star shine brighter, download `remediation-plan.md`, or inspect **Sprite & Rounds** for Zero-Trust provenance and Box memory logs.
 
 ---
@@ -61,10 +63,10 @@ node curator.mjs serve --port 8080
 node curator.mjs probe
 
 # 5. Inside a Fly.io Sprite: scan your own public GitHub repos through the gateway
-node curator.mjs scan --max-repos 8 --max-commits 40
+node curator.mjs scan --max-repos 8 --max-commits 40 --timezone America/Santiago
 
 # 6. Run an incremental Nightly Round (deduplicates exhibits, preserves audio, logs trail)
-node curator.mjs round --mode scan --state .museo/state --out .museo/live
+node curator.mjs round --mode scan --timezone America/Santiago --state .museo/state --out .museo/live
 ```
 
 ---
@@ -78,7 +80,9 @@ Designed from day one for **Fly.io Sprites 2** with **zero credentials inside th
 - **Pinecone (optional — semantic piece search)**: when connected, indexes secret-free exhibit metadata and fuses vector hits via **Reciprocal Rank Fusion (RRF)** with the built-in BM25 + synonym engine (`lib/search.mjs`).
 - **Box (optional — curatorial trail archive)**: when connected, uploads the canonical secret-free round dossier (with SHA-256 integrity hash) to Box; degrades cleanly offline to `archive/trail.json`.
 
-> **Verification transparency:** All detectors, zero-leak redaction invariants, real disposable Git repo scans, nightly rounds, CLI commands, HTTP server defenses, and mocked Sprites 2 gateway flows are verified locally via `node --test`. Live Fly.io connector verification (`github`, `deepgram`, `pinecone`, `box`) runs inside the owner's Sprite per [docs/sprite.md](docs/sprite.md).
+**Verified on a real Sprite (December 31, 2026):** GitHub and Box were connected through the gateway. Two real rounds audited 8 repositories and 232 commits and archived their dossiers in Box. The second one started from an empty state folder and recovered the museum's memory from Box. Deepgram and Pinecone are optional: they were not connected in those rounds and are covered by mocked tests.
+
+**What runs where:** the agent runs in the Sprite. The fly.dev page is a web copy of the museum on a regular Fly Machine. The "Paste any public GitHub" scanner uses GitHub's public API without credentials, from the server or from the visitor's browser when the server has used its hourly quota.
 
 ---
 
@@ -88,4 +92,8 @@ Designed from day one for **Fly.io Sprites 2** with **zero credentials inside th
 node --test
 ```
 
-Covers all 6 detectors, zero-leak secret redaction (including unquoted `.env`, JSON keys, `AWS_SECRET_ACCESS_KEY`, `gh[pousr]_`, Google/JWT/Bearer, and post-PEM line mapping), Sprites 2 gateway URL/header/stream guards, mocked GitHub/Deepgram/Pinecone/Box flows, real local Git checkouts, incremental nightly rounds, CLI subprocesses, and live HTTP server security.
+Covers the 12 detectors, Vault rules (false alarms, real keys, no trace to the commit), state upgrades, time zones, zero-leak secret redaction (including unquoted `.env`, JSON keys, `AWS_SECRET_ACCESS_KEY`, `gh[pousr]_`, Google/JWT/Bearer, and post-PEM line mapping), Sprites 2 gateway URL/header/stream guards, mocked GitHub/Deepgram/Pinecone/Box flows, real local Git checkouts, incremental nightly rounds, CLI subprocesses, and live HTTP server security.
+
+## License
+
+[MIT](LICENSE)

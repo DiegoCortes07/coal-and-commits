@@ -662,7 +662,7 @@ test('archiveDossierToBox computes reproducible SHA-256, uploads multipart/form-
       connector: { gateway_base_url: 'http://sprite.internal/v1/gateway/box/bx_1' },
     }),
     request: async (url, init) => {
-      assert.equal(String(url), 'http://sprite.internal/v1/gateway/box/bx_1/2.0/files/content');
+      assert.equal(String(url), 'http://sprite.internal/v1/gateway/box/bx_1/upload/files/content');
       assert.equal(init.method, 'POST');
       capturedContentType = init.headers['content-type'];
       capturedBody = Buffer.from(init.body).toString('utf8');
@@ -920,7 +920,7 @@ test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline
       assert.equal(init.method, 'GET');
       assert.equal(
         String(url),
-        'http://sprite.internal/v1/gateway/box/bx_mem/2.0/folders/0/items?fields=id%2Cname%2Ctype%2Cmodified_at&limit=100',
+        'http://sprite.internal/v1/gateway/box/bx_mem/2.0/folders/0/items?fields=id%2Cname%2Ctype%2Cmodified_at&limit=1000',
       );
       return jsonResponse({ entries: [{ id: '101', name: 'other.json', type: 'file' }] });
     },
@@ -952,7 +952,7 @@ test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline
   assert.equal(loadedOnline.fileId, '555444');
   assert.deepEqual(loadedOnline.memory, storedMemory);
 
-  // 4. saveMemoryToBox without existingFileId -> POST /2.0/files/content
+  // 4. saveMemoryToBox without existingFileId -> POST /upload/files/content
   let newUploadUrl = '';
   let newUploadBody = '';
   const savedNew = await saveMemoryToBox(
@@ -971,10 +971,10 @@ test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline
   assert.equal(savedNew.mode, 'box');
   assert.equal(savedNew.versioned, false);
   assert.equal(savedNew.fileId, '555444');
-  assert.equal(newUploadUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/2.0/files/content');
+  assert.equal(newUploadUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/upload/files/content');
   assert.equal(newUploadBody.includes('SHOULD_BE_STRIPPED'), false);
 
-  // 5. saveMemoryToBox WITH existingFileId -> POST /2.0/files/{existingFileId}/content (versioned!)
+  // 5. saveMemoryToBox WITH existingFileId -> POST /upload/files/{existingFileId}/content (versioned!)
   let versionedUrl = '';
   const savedVersion = await saveMemoryToBox(storedMemory, {
     folderId: '12',
@@ -990,6 +990,70 @@ test('Box cross-night memory: loadMemoryFromBox & saveMemoryToBox handle offline
   assert.equal(savedVersion.mode, 'box');
   assert.equal(savedVersion.versioned, true);
   assert.equal(savedVersion.fileId, '555444');
-  assert.equal(versionedUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/2.0/files/555444/content');
+  assert.equal(versionedUrl, 'http://sprite.internal/v1/gateway/box/bx_mem/upload/files/555444/content');
   assert.equal(typeof proposeDraftPrViaSprite, 'function');
+});
+
+test('Box uploads: a 409 name conflict becomes a new version of the existing file', async () => {
+  const discover = () => ({
+    match: 'connected',
+    connector: { gateway_base_url: 'http://sprite.internal/v1/gateway/box/bx_409' },
+  });
+  const base = 'http://sprite.internal/v1/gateway/box/bx_409';
+
+  // 1. Box names the conflicting file in the error body
+  const calls = [];
+  const reported = await archiveDossierToBox({ roundNumber: 1 }, {
+    filename: 'coal-commits-round-001.json',
+    discover,
+    request: async (url, init) => {
+      calls.push(`${init.method} ${String(url).slice(base.length)}`);
+      if (String(url).endsWith('/upload/files/content')) {
+        return jsonResponse(
+          { status: 409, code: 'item_name_in_use', context_info: { conflicts: { type: 'file', id: '9001' } } },
+          { status: 409 },
+        );
+      }
+      return jsonResponse({ entries: [{ id: '9001' }] }, { status: 201 });
+    },
+  });
+  assert.deepEqual(calls, ['POST /upload/files/content', 'POST /upload/files/9001/content']);
+  assert.equal(reported.archived, true);
+  assert.equal(reported.mode, 'box');
+  assert.equal(reported.fileId, '9001');
+  assert.equal(reported.versioned, true);
+
+  // 2. The body says nothing useful: find the file by name instead
+  const lookups = [];
+  const found = await saveMemoryToBox({ version: 1 }, {
+    discover,
+    request: async (url, init) => {
+      lookups.push(`${init.method} ${String(url).slice(base.length).split('?')[0]}`);
+      if (String(url).endsWith('/upload/files/content')) return jsonResponse({}, { status: 409 });
+      if (init.method === 'GET') {
+        return jsonResponse({ entries: [{ id: '77', type: 'file', name: 'coal-commits-memory.json' }] });
+      }
+      return jsonResponse({ entries: [{ id: '77' }] }, { status: 201 });
+    },
+  });
+  assert.deepEqual(lookups, [
+    'POST /upload/files/content',
+    'GET /2.0/folders/0/items',
+    'POST /upload/files/77/content',
+  ]);
+  assert.equal(found.archived, true);
+  assert.equal(found.fileId, '77');
+
+  // 3. Any other failure keeps the local trail and does not retry
+  let attempts = 0;
+  const denied = await archiveDossierToBox({ roundNumber: 1 }, {
+    discover,
+    request: async () => {
+      attempts += 1;
+      return jsonResponse({}, { status: 403 });
+    },
+  });
+  assert.equal(attempts, 1);
+  assert.equal(denied.archived, false);
+  assert.equal(denied.mode, 'local-trail');
 });

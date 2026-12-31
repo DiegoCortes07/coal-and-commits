@@ -241,6 +241,10 @@ button {
   text-shadow: none;
 }
 
+a.back-demo-pill {
+  text-decoration: none;
+}
+
 .back-demo-pill:hover {
   background: #ffda7a;
   color: #1f102b;

@@ -76,12 +76,13 @@ Start with one small owned public repository, then run a broader scan:
 
 ```sh
 node curator.mjs scan --repo OWNER/REPO --out .museo/first-scan
-node curator.mjs scan --max-repos 8 --max-commits 40 --out .museo/github-gallery
+node curator.mjs scan --max-repos 8 --max-commits 40 --timezone America/Santiago --out .museo/github-gallery
 ```
 
 Inspect `.museo/github-gallery/receipt.json` privately:
 - Verify `source: "github"`, `provenance.zeroTokensOnDisk: true`, and compare a reported commit SHA against GitHub.
-- If **The Redacted Vault** flags any commit, confirm the value is replaced with `[REDACTED · ...]` and rotate that credential immediately.
+- GitHub's API reports commit dates in UTC, and a Sprite's clock is in UTC too. Pass `--timezone` with your own zone or the late-night and weekend wings will read the wrong hours.
+- If **The Redacted Vault** flags any commit, confirm the value is replaced with `[REDACTED · ...]` and rotate that credential immediately. The museum hides where it came from; the real commit is in `vault-private.json` inside your state folder.
 
 ---
 
@@ -90,21 +91,27 @@ Inspect `.museo/github-gallery/receipt.json` privately:
 Run incremental rounds that keep existing exhibits, preserve generated Deepgram MP3s, append `state/rounds.jsonl`, and archive the SHA-256 trail:
 
 ```sh
-node curator.mjs round --mode scan --state /home/sprite/museo-state --out /home/sprite/museo-live
+node curator.mjs round --mode scan --timezone America/Santiago --state /home/sprite/museo-state --out /home/sprite/museo-live
 ```
 
-Example `crontab -e` entry inside the Sprite (3:33 AM nightly patrol):
+Sprites sleep when idle, so a `crontab` inside one may not fire. From your own computer, create an automation that wakes it at 3:33 AM:
 
-```cron
-33 3 * * * cd /home/sprite/coal-and-commits && node curator.mjs round --mode scan --state /home/sprite/museo-state --out /home/sprite/museo-live >> /home/sprite/museo-rounds.log 2>&1
+```sh
+fly sprites automations create -o YOUR-ORG coal-and-commits nightly-round --cron '33 3 * * *' --timezone America/Santiago --exec --after sleep_if_woken --timeout 10m -- /bin/sh -c 'cd /home/sprite/coal-and-commits && node curator.mjs round --mode scan --timezone America/Santiago --state /home/sprite/museo-state --out /home/sprite/museo-live'
+fly sprites automations run -o YOUR-ORG coal-and-commits nightly-round
 ```
+
+The state folder also holds `vault-key`, the private key behind the Vault seals. Keep the folder between upgrades and never publish it.
 
 ---
 
 ## 6. Serve the Live Museum (or Copy Static Bundle)
 
+From your own computer, register the server on port 8080 and open the Sprite's URL to the public:
+
 ```sh
-node curator.mjs serve --dir /home/sprite/museo-live --host 0.0.0.0 --port 8080
+fly sprites services register -o YOUR-ORG -s coal-and-commits http --port 8080 -- node /home/sprite/coal-and-commits/curator.mjs serve --dir /home/sprite/museo-live --host 0.0.0.0 --port 8080
+fly sprites config update -o YOUR-ORG coal-and-commits --url-auth public
 ```
 
 Or copy a generated exhibition locally to open offline via `index.html`:

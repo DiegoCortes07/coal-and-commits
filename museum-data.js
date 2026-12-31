@@ -4,9 +4,9 @@ window.__MUSEO_DATA__ = {
   "title": "Coal \u0026 Commits",
   "subtitle": "Santa's Archive of Questionable Git History",
   "source": "demo",
-  "generatedAt": "2026-12-31T00:19:12.394Z",
+  "generatedAt": "2026-12-31T14:30:14.249Z",
   "owner": "northpole-dev",
-  "receiptSha256": "33a92aba8e76dbef948a003e49ce55aeca8441b5eae63864d0b2d4752bc9f84b",
+  "receiptSha256": "2906aab1c5283028e270c170e0b539e49eab0e894605f98a5ea878756ccff835",
   "wings": [
     {
       "id": "gran-commit-unico",
@@ -179,7 +179,7 @@ window.__MUSEO_DATA__ = {
       2,
       0,
       0,
-      1,
+      0,
       0
     ],
     "hourlyAllCommits": [
@@ -245,6 +245,7 @@ window.__MUSEO_DATA__ = {
   },
   "provenance": {
     "zeroTokensOnDisk": true,
+    "commitHoursTimeZone": null,
     "gatewayHost": "http://sprite.internal/v1/gateway/*",
     "readOnlyGitHub": true,
     "secretsRedactedBeforePersist": 2,
@@ -253,16 +254,15 @@ window.__MUSEO_DATA__ = {
     "archiveMode": "local-trail",
     "boxArchive": {
       "archived": false,
-      "fileId": null,
-      "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
-      "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1",
-      "archivedAt": "2026-12-31T00:19:20.792Z"
+      "filename": "museo-dossier-2026-12-31-66f79328.json",
+      "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c",
+      "archivedAt": "2026-12-31T14:30:17.704Z"
     },
     "boxMemory": null,
     "pineconeSync": null
   },
   "overnightDispatch": {
-    "wokeAt": "2026-12-31T00:19:12.394Z",
+    "wokeAt": "2026-12-31T14:30:14.249Z",
     "memorySource": "fresh",
     "reposAudited": 1,
     "newGiftsCount": 6,
@@ -288,14 +288,14 @@ window.__MUSEO_DATA__ = {
       "defaultBranch": "main",
       "commitsInspected": 9,
       "lastAuditedAt": "2026-12-29T03:15:00.000Z",
-      "exhibitsFound": 7
+      "exhibitsFound": 6
     },
     {
       "repo": "northpole-dev/holiday-landing",
       "url": "https://github.com/northpole-dev/holiday-landing",
       "defaultBranch": "main",
       "commitsInspected": 6,
-      "lastAuditedAt": "2026-12-31T00:19:12.394Z",
+      "lastAuditedAt": "2026-12-31T14:30:14.249Z",
       "exhibitsFound": 6
     }
   ],
@@ -316,15 +316,15 @@ window.__MUSEO_DATA__ = {
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-e5da0090.json",
-        "sha256": "e5da00908c7180ce4b6a409ac10e6c729b60605525dc19a737c4a538e2439830"
+        "filename": "museo-dossier-2026-12-31-4ce41c16.json",
+        "sha256": "4ce41c169ec9977599bd141a90234fd562cef9d51f2b9abac9921320c7cf91e0"
       },
       "note": "Round #1 (reproducible demo): forensic audit of northpole-dev/checkout-legacy with secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-31T00:19:12.394Z",
+      "timestamp": "2026-12-31T14:30:14.249Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
@@ -337,8 +337,8 @@ window.__MUSEO_DATA__ = {
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-31-9ed0f4ef.json",
-        "sha256": "9ed0f4ef5c76a72572f396e48cab373a03b0cc85a7538e27d14c095d6d17aac1"
+        "filename": "museo-dossier-2026-12-31-66f79328.json",
+        "sha256": "66f7932882fa643ade0332b939950fe26233ed581473f234d6d0ab818bd3321c"
       },
       "note": "Round #2 (reproducible demo): added northpole-dev/holiday-landing, completing the Coal \u0026 Commits gallery."
     }
@@ -346,30 +346,28 @@ window.__MUSEO_DATA__ = {
   "warnings": [],
   "exhibits": [
     {
-      "id": "boveda-censurada--northpole-dev-checkout-legacy--vault-s-b29a602c",
+      "id": "boveda-censurada--sealed--vault-s-8998429a",
       "catalogNumber": "CAT-01",
       "wing": "boveda-censurada",
-      "title": "Vault sealed: .env.production",
-      "subtitle": "Redacted at ingestion · 2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production)",
+      "title": "Vault sealed: AWS Access Key",
+      "subtitle": "Redacted at ingestion · 3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File)",
       "severity": "critica",
       "shameScore": 99,
-      "curatorNote": "This artifact rests behind armored glass and classified tape. Sealed record SEAL-B29A triggered 2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production). Coal \u0026 Commits never stores, links, renders, or speaks raw values or exposed commit SHAs: every secret was scrubbed and sealed before touching the catalog. Rotate exposed credentials today and scrub the Git history.",
+      "curatorNote": "This artifact rests behind armored glass and classified tape: 3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File). The label shows no repository, date, message or path, because any of them could lead a visitor to the key. The owner finds the real commit in the private vault file. Rotate the credential first, then clean the history.",
       "evidence": {
-        "repo": "northpole-dev/checkout-legacy",
-        "sha": "VAULT-SEAL-B29A602C",
-        "shortSha": "SEAL-B29A",
+        "repo": "Sealed",
+        "sha": "VAULT-SEAL-8998429A",
+        "shortSha": "SEAL-8998",
         "commitUrl": null,
-        "author": "northpole-dev",
-        "date": "2026-11-12T22:15:00-03:00",
-        "localTime": "22:15",
-        "subject": "chore: add production env config",
-        "files": [
-          ".env.production"
-        ],
-        "excerpt": "[SENSITIVE FILE] .env.production — Environment File (.env)\n[.env.production:3] +AWS_ACCESS_KEY_ID=[REDACTED · aws-access-key · 20 chars]\n[.env.production:4] +STRIPE_SECRET=[REDACTED · stripe-key · 34 chars]",
+        "author": "Sealed",
+        "date": null,
+        "localTime": null,
+        "subject": "Commit details sealed",
+        "files": [],
+        "excerpt": "Sensitive file: Environment File\nAWS Access Key: [REDACTED · aws-access-key]\nStripe Secret Key: [REDACTED · stripe-key]",
         "relatedCommits": [],
         "redacted": true,
-        "redactionSummary": "2 secret(s) redacted (AWS Access Key, Stripe Secret Key) and 1 sensitive file(s) (.env.production)",
+        "redactionSummary": "3 sensitive finding(s) sealed (AWS Access Key, Stripe Secret Key, Environment File)",
         "vaultSealed": true
       },
       "metrics": {
@@ -379,22 +377,22 @@ window.__MUSEO_DATA__ = {
       },
       "audioguide": {
         "language": "en",
-        "estimatedSeconds": 20,
+        "estimatedSeconds": 21,
         "voiceHint": "aura-2-thalia-en",
-        "script": "Restricted access: you are standing before The Redacted Vault. On November 12, 2026, in checkout-legacy, our curator flagged 3 sensitive findings around .env.production. Under strict zero-leak policy, no raw value was ever stored or spoken in this recording. Curator's lesson: rotate exposed credentials immediately, scrub your Git history, and enable secret scanning before every push.",
+        "script": "Restricted access: you are standing before The Redacted Vault. Our curator flagged 3 sensitive findings and sealed the rest: the repository, the date, and the file stay off this label. No raw value was ever stored or spoken in this recording. Curator's lesson: rotate exposed credentials immediately, scrub your Git history, and enable secret scanning before every push.",
         "file": null,
         "mode": "transcript-webspeech"
       },
       "lesson": {
         "title": "Rotate first, scrub Git history, and block leaks at pre-commit",
-        "summary": "The Redacted Vault caught 2 credential or sensitive-file finding(s) in HEAD (redacted at ingestion). Any secret that touched Git must be treated as compromised even if deleted later.",
+        "summary": "The Redacted Vault caught 3 credential or sensitive-file finding(s), redacted at ingestion. Any secret that touched Git must be treated as compromised even if deleted later.",
         "whyItMatters": "Automated scanners scrape public repositories within seconds of a push; leaking credentials or `.env` files exposes cloud accounts, databases, and billing.",
         "targets": [
-          ".env.production"
+          "Sealed in the private vault file"
         ],
         "commands": [
           "gitleaks detect --source . --redact",
-          "git filter-repo --invert-paths --path .env.production",
+          "git filter-repo --invert-paths --path \u003cleaked-file\u003e",
           "git check-ignore -v .env .env.local"
         ],
         "checklist": [
@@ -404,7 +402,7 @@ window.__MUSEO_DATA__ = {
           },
           {
             "id": "bov-2",
-            "text": "Purge sensitive files (.env.production) from the entire Git history using `git filter-repo` or BFG Repo-Cleaner."
+            "text": "Open `vault-private.json` in the private state folder to find the real commit and files, then purge them from the entire Git history with `git filter-repo` or BFG Repo-Cleaner."
           },
           {
             "id": "bov-3",
@@ -435,7 +433,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-hero-final-v2-css",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-hero-final-v2-css",
       "catalogNumber": "CAT-02",
       "wing": "archivo-inmortal",
       "title": "Ghost copy \"hero_final_v2.css\"",
@@ -445,9 +443,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "Git was invented in 2005 to version files without renaming them, yet \"hero_final_v2.css\" decided not to take chances. In the same directory, 3 sibling variants coexist (hero.css, hero_final_v2.css, hero_old.css), multiplying the odds of editing the wrong file. A clean git rm sweep will restore peace to the folder.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
-        "shortSha": "eaed882",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/eaed882e81b6f108076a2bd0a1405d24194e0ea2",
+        "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
+        "shortSha": "1f63f30",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
         "author": "northpole-dev",
         "date": "2026-12-09T18:45:00-03:00",
         "localTime": "18:45",
@@ -459,18 +457,18 @@ window.__MUSEO_DATA__ = {
         "excerpt": "Ghost files: styles/hero_final_v2.css, styles/hero_old.css. Detected cluster (3): styles/hero.css, styles/hero_final_v2.css, styles/hero_old.css.",
         "relatedCommits": [
           {
-            "sha": "3b69b12f4e2319826a7e957895cdf8a54dd4cda1",
-            "shortSha": "3b69b12",
+            "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
+            "shortSha": "fbf76c4",
             "subject": "feat(landing): initial holiday campaign page",
             "date": "2026-12-01T11:30:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/3b69b12f4e2319826a7e957895cdf8a54dd4cda1"
+            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e"
           },
           {
-            "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
-            "shortSha": "eaed882",
+            "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
+            "shortSha": "1f63f30",
             "subject": "chore(assets): keep backup versions of hero and proposal",
             "date": "2026-12-09T18:45:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/eaed882e81b6f108076a2bd0a1405d24194e0ea2"
+            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2"
           }
         ],
         "redacted": false,
@@ -548,19 +546,19 @@ window.__MUSEO_DATA__ = {
       }
     },
     {
-      "id": "gran-commit-unico--northpole-dev-checkout-legacy--62bb60e",
+      "id": "gran-commit-unico--northpole-dev-checkout-legacy--107c152",
       "catalogNumber": "CAT-03",
       "wing": "gran-commit-unico",
       "title": "Monolith \"update\" across 10 files",
       "subtitle": "470 lines changed (+470/-0) with zero context",
       "severity": "alta",
       "shameScore": 91,
-      "curatorNote": "A true work of brutalist engineering: 10 files and 470 lines packed behind the cryptic inscription \"update\". Anyone running git bisect through 62bb60e will discover the entire season finale shipped in one episode. We admire the nerve, though Santa prefers atomic commits next holiday.",
+      "curatorNote": "A true work of brutalist engineering: 10 files and 470 lines packed behind the cryptic inscription \"update\". Anyone running git bisect through 107c152 will discover the entire season finale shipped in one episode. We admire the nerve, though Santa prefers atomic commits next holiday.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
-        "shortSha": "62bb60e",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/62bb60ec60db975e8d3e543155837944d5e12aa5",
+        "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
+        "shortSha": "107c152",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
         "author": "northpole-dev",
         "date": "2026-10-14T19:22:00-03:00",
         "localTime": "19:22",
@@ -577,7 +575,7 @@ window.__MUSEO_DATA__ = {
           "src/legacy/module_8.js",
           "src/legacy/module_9.js"
         ],
-        "excerpt": "Commit 62bb60e (\"update\"): 10 files, +470/-0. Sample: src/legacy/module_1.js (+47/-0), src/legacy/module_10.js (+47/-0), src/legacy/module_2.js (+47/-0), src/legacy/module_3.js (+47/-0), src/legacy/module_4.js (+47/-0).",
+        "excerpt": "Commit 107c152 (\"update\"): 10 files, +470/-0. Sample: src/legacy/module_1.js (+47/-0), src/legacy/module_10.js (+47/-0), src/legacy/module_2.js (+47/-0), src/legacy/module_3.js (+47/-0), src/legacy/module_4.js (+47/-0).",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
@@ -599,7 +597,7 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Atomic commits and intentional messages (Conventional Commits)",
-        "summary": "Commit 62bb60e packed 10 file(s) and 470 lines behind a cryptic subject. Split independent changes with interactive staging and document the why before pushing.",
+        "summary": "Commit 107c152 packed 10 file(s) and 470 lines behind a cryptic subject. Split independent changes with interactive staging and document the why before pushing.",
         "whyItMatters": "Monolithic commits without context break git bisect, stall code reviews, and turn a simple revert into high-risk surgery.",
         "targets": [
           "src/legacy/module_1.js",
@@ -610,14 +608,14 @@ window.__MUSEO_DATA__ = {
           "src/legacy/module_5.js"
         ],
         "commands": [
-          "git show --stat 62bb60e",
+          "git show --stat 107c152",
           "git add -p",
           "git log -n 5 --oneline -- src/legacy/module_1.js"
         ],
         "checklist": [
           {
             "id": "gcu-1",
-            "text": "Audit the blast radius of 62bb60e and separate refactors, styling, and business logic in future PRs."
+            "text": "Audit the blast radius of 107c152 and separate refactors, styling, and business logic in future PRs."
           },
           {
             "id": "gcu-2",
@@ -644,7 +642,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "fix-eterno--northpole-dev-checkout-legacy--cda540c-streak-6",
+      "id": "fix-eterno--northpole-dev-checkout-legacy--3f9d1a4-streak-6",
       "catalogNumber": "CAT-04",
       "wing": "fix-eterno",
       "title": "Streak of 6 consecutive fixes",
@@ -654,9 +652,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "A choreography of optimism and grit: 6 back-to-back commits trying to tame the exact same issue in just 22298 minutes. Each subject reads a little more desperate than the last while src/cart.js absorbed patch after patch. Running tests locally and squashing the branch would have spared the log a few gray hairs.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
-        "shortSha": "cda540c",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/cda540cdd802522556b8614d1d3befcf3642095c",
+        "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
+        "shortSha": "3f9d1a4",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
         "author": "northpole-dev",
         "date": "2026-11-06T03:42:18-03:00",
         "localTime": "03:42",
@@ -664,49 +662,49 @@ window.__MUSEO_DATA__ = {
         "files": [
           "src/cart.js"
         ],
-        "excerpt": "Full sequence (6 commits): 33cc9c0 \"fix\" → e66da16 \"fix2\" → 43c764b \"again\" → 63fe92a \"pls work\" → 4e2b0b7 \"typo\" → cda540c \"urgent prod crash help pls work\".",
+        "excerpt": "Full sequence (6 commits): 8e2d2db \"fix\" → 446ad4e \"fix2\" → 4fdfa58 \"again\" → 7d002fb \"pls work\" → 2d720e9 \"typo\" → 3f9d1a4 \"urgent prod crash help pls work\".",
         "relatedCommits": [
           {
-            "sha": "33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
-            "shortSha": "33cc9c0",
+            "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
+            "shortSha": "8e2d2db",
             "subject": "fix",
             "date": "2026-10-21T16:04:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138"
           },
           {
-            "sha": "e66da16220a0f6c7080c8c17680b5826bbdfb508",
-            "shortSha": "e66da16",
+            "sha": "446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14",
+            "shortSha": "446ad4e",
             "subject": "fix2",
             "date": "2026-10-21T16:09:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/e66da16220a0f6c7080c8c17680b5826bbdfb508"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14"
           },
           {
-            "sha": "43c764b89a1a3c0deeed824c792b51e962f6e068",
-            "shortSha": "43c764b",
+            "sha": "4fdfa5836d717e4d01caaf9c8c4d005f979d55dd",
+            "shortSha": "4fdfa58",
             "subject": "again",
             "date": "2026-10-21T16:14:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/43c764b89a1a3c0deeed824c792b51e962f6e068"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4fdfa5836d717e4d01caaf9c8c4d005f979d55dd"
           },
           {
-            "sha": "63fe92a3b5f9b630b245f18bdf85a9812a0cc505",
-            "shortSha": "63fe92a",
+            "sha": "7d002fb6a04e09064d8f16b8611c48809cfda933",
+            "shortSha": "7d002fb",
             "subject": "pls work",
             "date": "2026-10-21T16:19:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/63fe92a3b5f9b630b245f18bdf85a9812a0cc505"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/7d002fb6a04e09064d8f16b8611c48809cfda933"
           },
           {
-            "sha": "4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
-            "shortSha": "4e2b0b7",
+            "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
+            "shortSha": "2d720e9",
             "subject": "typo",
             "date": "2026-10-21T16:25:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4e2b0b7cc1e287da53d32d4aecac5fefcab3566e"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2"
           },
           {
-            "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
-            "shortSha": "cda540c",
+            "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
+            "shortSha": "3f9d1a4",
             "subject": "urgent prod crash help pls work",
             "date": "2026-11-06T03:42:18-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/cda540cdd802522556b8614d1d3befcf3642095c"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb"
           }
         ],
         "redacted": false,
@@ -734,9 +732,9 @@ window.__MUSEO_DATA__ = {
           "src/cart.js"
         ],
         "commands": [
-          "git log -n 6 --oneline cda540c",
-          "git rebase -i --autosquash cda540c~6",
-          "git commit --fixup=cda540c"
+          "git log -n 6 --oneline 3f9d1a4",
+          "git rebase -i --autosquash 3f9d1a4~6",
+          "git commit --fixup=3f9d1a4"
         ],
         "checklist": [
           {
@@ -768,7 +766,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "madrugada-panico--northpole-dev-checkout-legacy--cda540c",
+      "id": "madrugada-panico--northpole-dev-checkout-legacy--3f9d1a4",
       "catalogNumber": "CAT-05",
       "wing": "madrugada-panico",
       "title": "Late-night commit at 03:42 (-03:00)",
@@ -778,9 +776,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "At 03:42 local time (-03:00), northpole-dev pushed \"urgent prod crash help pls work\" to northpole-dev/checkout-legacy. Urgency signals (urgent, prod, help) confirm the elevated heart rate of the moment. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "cda540cdd802522556b8614d1d3befcf3642095c",
-        "shortSha": "cda540c",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/cda540cdd802522556b8614d1d3befcf3642095c",
+        "sha": "3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
+        "shortSha": "3f9d1a4",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/3f9d1a44aea185f393f9b29a151a55ace4f8d3fb",
         "author": "northpole-dev",
         "date": "2026-11-06T03:42:18-03:00",
         "localTime": "03:42",
@@ -811,20 +809,20 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
-        "summary": "Commit cda540c was authored at 03:42 local time in northpole-dev/checkout-legacy. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "summary": "Commit 3f9d1a4 was authored at 03:42 local time in northpole-dev/checkout-legacy. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
         "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
         "targets": [
           "src/deploy/hotfix-gateway.js"
         ],
         "commands": [
-          "git show cda540c",
-          "git revert --no-edit cda540c",
+          "git show 3f9d1a4",
+          "git revert --no-edit 3f9d1a4",
           "git log --since=\"1 day ago\" --stat -- src/deploy/hotfix-gateway.js"
         ],
         "checklist": [
           {
             "id": "mad-1",
-            "text": "Perform a fresh daylight code review over the complete diff of cda540c."
+            "text": "Perform a fresh daylight code review over the complete diff of 3f9d1a4."
           },
           {
             "id": "mad-2",
@@ -851,19 +849,19 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "borrar-y-pegar--northpole-dev-holiday-landing--0ac1a99-double-revert",
+      "id": "borrar-y-pegar--northpole-dev-holiday-landing--8f48be8-double-revert",
       "catalogNumber": "CAT-06",
       "wing": "borrar-y-pegar",
       "title": "Double backflip: Revert of a Revert",
       "subtitle": "Round-trip on \"feat(snow): add holiday snow engine\" in 33 min",
       "severity": "alta",
       "shameScore": 86,
-      "curatorNote": "The classic production pendulum: first \"feat(snow): add holiday snow engine\" was reverted in 64b7316, and 33 minutes later the revert itself was reverted in 0ac1a99. Trapeze choreography that a preview branch would have prevented altogether.",
+      "curatorNote": "The classic production pendulum: first \"feat(snow): add holiday snow engine\" was reverted in 6a41995, and 33 minutes later the revert itself was reverted in 8f48be8. Trapeze choreography that a preview branch would have prevented altogether.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "0ac1a9970f002f0674ae2a9520e35a6854dca962",
-        "shortSha": "0ac1a99",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/0ac1a9970f002f0674ae2a9520e35a6854dca962",
+        "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
+        "shortSha": "8f48be8",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/8f48be8b17aeb47365eb20f721e48a973528c695",
         "author": "northpole-dev",
         "date": "2026-12-14T15:05:00-03:00",
         "localTime": "15:05",
@@ -871,21 +869,21 @@ window.__MUSEO_DATA__ = {
         "files": [
           "src/snow-engine.js"
         ],
-        "excerpt": "Detected pair: 64b7316 (\"Revert \"feat(snow): add holiday snow engine\"\") → 0ac1a99 (\"Revert \"Revert \"feat(snow): add holiday snow engine\"\"\").",
+        "excerpt": "Detected pair: 6a41995 (\"Revert \"feat(snow): add holiday snow engine\"\") → 8f48be8 (\"Revert \"Revert \"feat(snow): add holiday snow engine\"\"\").",
         "relatedCommits": [
           {
-            "sha": "64b7316bbf8e2a12b90b870d9750061a932244fd",
-            "shortSha": "64b7316",
+            "sha": "6a419953a3f702a108da4c4a57546ee01527ab26",
+            "shortSha": "6a41995",
             "subject": "Revert \"feat(snow): add holiday snow engine\"",
             "date": "2026-12-14T14:32:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/64b7316bbf8e2a12b90b870d9750061a932244fd"
+            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/6a419953a3f702a108da4c4a57546ee01527ab26"
           },
           {
-            "sha": "0ac1a9970f002f0674ae2a9520e35a6854dca962",
-            "shortSha": "0ac1a99",
+            "sha": "8f48be8b17aeb47365eb20f721e48a973528c695",
+            "shortSha": "8f48be8",
             "subject": "Revert \"Revert \"feat(snow): add holiday snow engine\"\"",
             "date": "2026-12-14T15:05:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/0ac1a9970f002f0674ae2a9520e35a6854dca962"
+            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/8f48be8b17aeb47365eb20f721e48a973528c695"
           }
         ],
         "redacted": false,
@@ -908,14 +906,14 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Use short-lived branches, feature flags, and smoke tests before chain-reverting",
-        "summary": "Detected a \"revert-of-revert\" cycle around 0ac1a99 in northpole-dev/holiday-landing. Isolate risky experiments on short-lived branches and validate with smoke tests before deleting or restoring large blocks.",
+        "summary": "Detected a \"revert-of-revert\" cycle around 8f48be8 in northpole-dev/holiday-landing. Isolate risky experiments on short-lived branches and validate with smoke tests before deleting or restoring large blocks.",
         "whyItMatters": "Reverts of reverts and resurrected files scramble git blame provenance, reintroduce fixed bugs, and trigger painful merge conflicts across parallel work.",
         "targets": [
           "src/snow-engine.js"
         ],
         "commands": [
           "git log --oneline --graph -n 10 -- src/snow-engine.js",
-          "git diff 0ac1a99~1 0ac1a99 --stat",
+          "git diff 8f48be8~1 8f48be8 --stat",
           "git switch -c feat/isolated-experiment"
         ],
         "checklist": [
@@ -948,7 +946,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": true
     },
     {
-      "id": "madrugada-panico--northpole-dev-holiday-landing--d55467f",
+      "id": "madrugada-panico--northpole-dev-holiday-landing--af97397",
       "catalogNumber": "CAT-07",
       "wing": "madrugada-panico",
       "title": "Late-night commit at 02:18 (-03:00)",
@@ -958,9 +956,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "At 02:18 local time (-03:00), northpole-dev pushed \"hotfix deploy countdown broken on safari\" to northpole-dev/holiday-landing. Urgency signals (deploy, hotfix, broken) confirm the elevated heart rate of the moment. No legendary refactor ever began between 01:00 and 05:30 in the morning.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
-        "shortSha": "d55467f",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/d55467f8743d1e7b7216a6dc78adfd5ec6744204",
+        "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
+        "shortSha": "af97397",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/af97397d2fea0fe9503f3c9f64c6e69a0c645401",
         "author": "northpole-dev",
         "date": "2026-12-19T02:18:40-03:00",
         "localTime": "02:18",
@@ -991,20 +989,20 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Freeze 3 AM heroics: runbooks, feature flags, and daylight review",
-        "summary": "Commit d55467f was authored at 02:18 local time in northpole-dev/holiday-landing. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
+        "summary": "Commit af97397 was authored at 02:18 local time in northpole-dev/holiday-landing. During late-night incidents, prefer reversible mitigation (rollback or feature flag) and leave refactors for daylight.",
         "whyItMatters": "Fatigue between 01:00 and 05:30 sharply increases omission bugs, untested deploys, and secondary regressions that compound an active outage.",
         "targets": [
           "src/countdown.js"
         ],
         "commands": [
-          "git show d55467f",
-          "git revert --no-edit d55467f",
+          "git show af97397",
+          "git revert --no-edit af97397",
           "git log --since=\"1 day ago\" --stat -- src/countdown.js"
         ],
         "checklist": [
           {
             "id": "mad-1",
-            "text": "Perform a fresh daylight code review over the complete diff of d55467f."
+            "text": "Perform a fresh daylight code review over the complete diff of af97397."
           },
           {
             "id": "mad-2",
@@ -1031,19 +1029,19 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": true
     },
     {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--62bb60e-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--107c152-cryptic",
       "catalogNumber": "CAT-08",
       "wing": "mensaje-criptico",
       "title": "Cryptic message \"update\"",
       "subtitle": "one-word mystery subject (10 file(s), 470 lines changed)",
       "severity": "alta",
       "shameScore": 78,
-      "curatorNote": "Minimalism taken to extremes: commit 62bb60e whispers only \"update\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
+      "curatorNote": "Minimalism taken to extremes: commit 107c152 whispers only \"update\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "62bb60ec60db975e8d3e543155837944d5e12aa5",
-        "shortSha": "62bb60e",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/62bb60ec60db975e8d3e543155837944d5e12aa5",
+        "sha": "107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
+        "shortSha": "107c152",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/107c152adb12dd5bc2f731a602f0b7fd0bda20b0",
         "author": "northpole-dev",
         "date": "2026-10-14T19:22:00-03:00",
         "localTime": "19:22",
@@ -1060,7 +1058,7 @@ window.__MUSEO_DATA__ = {
           "src/legacy/module_8.js",
           "src/legacy/module_9.js"
         ],
-        "excerpt": "Commit 62bb60e (\"update\") — one-word mystery subject, +470/-0.",
+        "excerpt": "Commit 107c152 (\"update\") — one-word mystery subject, +470/-0.",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
@@ -1080,7 +1078,7 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Write commit messages that explain intent, not mystery",
-        "summary": "Commit 62bb60e in northpole-dev/checkout-legacy used the cryptic subject \"update\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
+        "summary": "Commit 107c152 in northpole-dev/checkout-legacy used the cryptic subject \"update\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
         "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
         "targets": [
           "src/legacy/module_1.js",
@@ -1091,7 +1089,7 @@ window.__MUSEO_DATA__ = {
           "src/legacy/module_5.js"
         ],
         "commands": [
-          "git show --stat 62bb60e",
+          "git show --stat 107c152",
           "git config commit.template .gitmessage",
           "git log -n 8 --oneline -- src/legacy/module_1.js"
         ],
@@ -1121,19 +1119,19 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "mensaje-criptico--northpole-dev-checkout-legacy--33cc9c0-cryptic",
+      "id": "mensaje-criptico--northpole-dev-checkout-legacy--8e2d2db-cryptic",
       "catalogNumber": "CAT-09",
       "wing": "mensaje-criptico",
       "title": "Cryptic message \"fix\"",
       "subtitle": "ultra-short cipher (1 file(s), 2 lines changed)",
       "severity": "alta",
       "shameScore": 74,
-      "curatorNote": "Minimalism taken to extremes: commit 33cc9c0 whispers only \"fix\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
+      "curatorNote": "Minimalism taken to extremes: commit 8e2d2db whispers only \"fix\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
-        "shortSha": "33cc9c0",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
+        "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
+        "shortSha": "8e2d2db",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138",
         "author": "northpole-dev",
         "date": "2026-10-21T16:04:00-03:00",
         "localTime": "16:04",
@@ -1141,7 +1139,7 @@ window.__MUSEO_DATA__ = {
         "files": [
           "src/cart.js"
         ],
-        "excerpt": "Commit 33cc9c0 (\"fix\") — ultra-short cipher, +1/-1.",
+        "excerpt": "Commit 8e2d2db (\"fix\") — ultra-short cipher, +1/-1.",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
@@ -1161,13 +1159,13 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Write commit messages that explain intent, not mystery",
-        "summary": "Commit 33cc9c0 in northpole-dev/checkout-legacy used the cryptic subject \"fix\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
+        "summary": "Commit 8e2d2db in northpole-dev/checkout-legacy used the cryptic subject \"fix\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
         "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
         "targets": [
           "src/cart.js"
         ],
         "commands": [
-          "git show --stat 33cc9c0",
+          "git show --stat 8e2d2db",
           "git config commit.template .gitmessage",
           "git log -n 8 --oneline -- src/cart.js"
         ],
@@ -1197,7 +1195,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "archivo-inmortal--northpole-dev-holiday-landing--eaed882-proposal-final-final-v2-",
+      "id": "archivo-inmortal--northpole-dev-holiday-landing--1f63f30-proposal-final-final-v2-",
       "catalogNumber": "CAT-10",
       "wing": "archivo-inmortal",
       "title": "Ghost copy \"proposal_final_final_v2.md\"",
@@ -1207,9 +1205,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "Git was invented in 2005 to version files without renaming them, yet \"proposal_final_final_v2.md\" decided not to take chances. Its suffix betrays the universal developer fear of deleting old code. A clean git rm sweep will restore peace to the folder.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
-        "shortSha": "eaed882",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/eaed882e81b6f108076a2bd0a1405d24194e0ea2",
+        "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
+        "shortSha": "1f63f30",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
         "author": "northpole-dev",
         "date": "2026-12-09T18:45:00-03:00",
         "localTime": "18:45",
@@ -1220,11 +1218,11 @@ window.__MUSEO_DATA__ = {
         "excerpt": "Ghost files: docs/proposal_final_final_v2.md. Detected cluster (1): docs/proposal_final_final_v2.md.",
         "relatedCommits": [
           {
-            "sha": "eaed882e81b6f108076a2bd0a1405d24194e0ea2",
-            "shortSha": "eaed882",
+            "sha": "1f63f3047bb5c99731ab358c3b80f7ee89a95bc2",
+            "shortSha": "1f63f30",
             "subject": "chore(assets): keep backup versions of hero and proposal",
             "date": "2026-12-09T18:45:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/eaed882e81b6f108076a2bd0a1405d24194e0ea2"
+            "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/1f63f3047bb5c99731ab358c3b80f7ee89a95bc2"
           }
         ],
         "redacted": false,
@@ -1286,19 +1284,19 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": true
     },
     {
-      "id": "fin-de-semana--northpole-dev-holiday-landing--d55467f-weekend",
+      "id": "fin-de-semana--northpole-dev-holiday-landing--af97397-weekend",
       "catalogNumber": "CAT-11",
       "wing": "fin-de-semana",
       "title": "Saturday code session at 02:18",
       "subtitle": "\"hotfix deploy countdown broken on safari\" on Saturday (-03:00)",
       "severity": "media",
       "shameScore": 46,
-      "curatorNote": "No rest for the elves: commit d55467f arrived on Saturday at 02:18 (-03:00) touching src/countdown.js. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "curatorNote": "No rest for the elves: commit af97397 arrived on Saturday at 02:18 (-03:00) touching src/countdown.js. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "d55467f8743d1e7b7216a6dc78adfd5ec6744204",
-        "shortSha": "d55467f",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/d55467f8743d1e7b7216a6dc78adfd5ec6744204",
+        "sha": "af97397d2fea0fe9503f3c9f64c6e69a0c645401",
+        "shortSha": "af97397",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/af97397d2fea0fe9503f3c9f64c6e69a0c645401",
         "author": "northpole-dev",
         "date": "2026-12-19T02:18:40-03:00",
         "localTime": "02:18",
@@ -1306,7 +1304,7 @@ window.__MUSEO_DATA__ = {
         "files": [
           "src/countdown.js"
         ],
-        "excerpt": "Saturday 02:18 (-03:00) · d55467f (\"hotfix deploy countdown broken on safari\").",
+        "excerpt": "Saturday 02:18 (-03:00) · af97397 (\"hotfix deploy countdown broken on safari\").",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
@@ -1327,13 +1325,13 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Protect Fridays and weekends with preview deploys and feature flags",
-        "summary": "Commit d55467f landed in northpole-dev/holiday-landing on Saturday at 02:18. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "summary": "Commit af97397 landed in northpole-dev/holiday-landing on Saturday at 02:18. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
         "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
         "targets": [
           "src/countdown.js"
         ],
         "commands": [
-          "git show --stat d55467f",
+          "git show --stat af97397",
           "git switch -c feat/monday-release",
           "git log --since=\"7 days ago\" --oneline"
         ],
@@ -1363,7 +1361,7 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": true
     },
     {
-      "id": "reliquia-genesis--northpole-dev-checkout-legacy--4e2b0b7-sprint-5",
+      "id": "reliquia-genesis--northpole-dev-checkout-legacy--2d720e9-sprint-5",
       "catalogNumber": "CAT-12",
       "wing": "reliquia-genesis",
       "title": "5-commit marathon on 2026-10-21",
@@ -1373,9 +1371,9 @@ window.__MUSEO_DATA__ = {
       "curatorNote": "Pure workshop energy: on 2026-10-21, northpole-dev/checkout-legacy absorbed 5 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
       "evidence": {
         "repo": "northpole-dev/checkout-legacy",
-        "sha": "4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
-        "shortSha": "4e2b0b7",
-        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
+        "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
+        "shortSha": "2d720e9",
+        "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2",
         "author": "northpole-dev",
         "date": "2026-10-21T16:25:00-03:00",
         "localTime": "16:25",
@@ -1383,42 +1381,42 @@ window.__MUSEO_DATA__ = {
         "files": [
           "src/cart.js"
         ],
-        "excerpt": "Sprint on 2026-10-21: 33cc9c0 \"fix\" → e66da16 \"fix2\" → 43c764b \"again\" → 63fe92a \"pls work\" → 4e2b0b7 \"typo\".",
+        "excerpt": "Sprint on 2026-10-21: 8e2d2db \"fix\" → 446ad4e \"fix2\" → 4fdfa58 \"again\" → 7d002fb \"pls work\" → 2d720e9 \"typo\".",
         "relatedCommits": [
           {
-            "sha": "33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac",
-            "shortSha": "33cc9c0",
+            "sha": "8e2d2dbe5015785a383990606b6f4bea78867138",
+            "shortSha": "8e2d2db",
             "subject": "fix",
             "date": "2026-10-21T16:04:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/33cc9c0e6b33d5945df0dfbed3f909fc8d4a7cac"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/8e2d2dbe5015785a383990606b6f4bea78867138"
           },
           {
-            "sha": "e66da16220a0f6c7080c8c17680b5826bbdfb508",
-            "shortSha": "e66da16",
+            "sha": "446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14",
+            "shortSha": "446ad4e",
             "subject": "fix2",
             "date": "2026-10-21T16:09:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/e66da16220a0f6c7080c8c17680b5826bbdfb508"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/446ad4e1f5fa13d8d6e298e08fe91b0ddcaefa14"
           },
           {
-            "sha": "43c764b89a1a3c0deeed824c792b51e962f6e068",
-            "shortSha": "43c764b",
+            "sha": "4fdfa5836d717e4d01caaf9c8c4d005f979d55dd",
+            "shortSha": "4fdfa58",
             "subject": "again",
             "date": "2026-10-21T16:14:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/43c764b89a1a3c0deeed824c792b51e962f6e068"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4fdfa5836d717e4d01caaf9c8c4d005f979d55dd"
           },
           {
-            "sha": "63fe92a3b5f9b630b245f18bdf85a9812a0cc505",
-            "shortSha": "63fe92a",
+            "sha": "7d002fb6a04e09064d8f16b8611c48809cfda933",
+            "shortSha": "7d002fb",
             "subject": "pls work",
             "date": "2026-10-21T16:19:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/63fe92a3b5f9b630b245f18bdf85a9812a0cc505"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/7d002fb6a04e09064d8f16b8611c48809cfda933"
           },
           {
-            "sha": "4e2b0b7cc1e287da53d32d4aecac5fefcab3566e",
-            "shortSha": "4e2b0b7",
+            "sha": "2d720e9c88aefbe0e63c6c3988ce82480377eba2",
+            "shortSha": "2d720e9",
             "subject": "typo",
             "date": "2026-10-21T16:25:00-03:00",
-            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/4e2b0b7cc1e287da53d32d4aecac5fefcab3566e"
+            "commitUrl": "https://github.com/northpole-dev/checkout-legacy/commit/2d720e9c88aefbe0e63c6c3988ce82480377eba2"
           }
         ],
         "redacted": false,
@@ -1438,13 +1436,13 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Bookmark project milestones and pace intense commit marathons",
-        "summary": "Commit 4e2b0b7 marks a 5-commit single-day sprint in northpole-dev/checkout-legacy. Tag key releases and record architecture context while decisions are fresh.",
+        "summary": "Commit 2d720e9 marks a 5-commit single-day sprint in northpole-dev/checkout-legacy. Tag key releases and record architecture context while decisions are fresh.",
         "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
         "targets": [
           "src/cart.js"
         ],
         "commands": [
-          "git show --stat 4e2b0b7",
+          "git show --stat 2d720e9",
           "git tag -a v0.1.0 -m \"First milestone\"",
           "git log --reverse --oneline -n 5"
         ],
@@ -1474,19 +1472,19 @@ window.__MUSEO_DATA__ = {
       "isNewThisRound": false
     },
     {
-      "id": "reliquia-genesis--northpole-dev-holiday-landing--3b69b12-genesis",
+      "id": "reliquia-genesis--northpole-dev-holiday-landing--fbf76c4-genesis",
       "catalogNumber": "CAT-13",
       "wing": "reliquia-genesis",
       "title": "Archive relic: \"feat(landing): initial holiday cam\"",
       "subtitle": "Earliest inspected commit in northpole-dev/holiday-landing (2026-12-01)",
       "severity": "baja",
       "shameScore": 42,
-      "curatorNote": "Every codebase has a snow-globe origin story. Commit 3b69b12 (\"feat(landing): initial holiday campaign page\") is the earliest artifact our Sprite uncovered in northpole-dev/holiday-landing. Clean enough for Santa's Nice List — and a worthy keepsake under the tree.",
+      "curatorNote": "Every codebase has a snow-globe origin story. Commit fbf76c4 (\"feat(landing): initial holiday campaign page\") is the earliest artifact our Sprite uncovered in northpole-dev/holiday-landing. Clean enough for Santa's Nice List — and a worthy keepsake under the tree.",
       "evidence": {
         "repo": "northpole-dev/holiday-landing",
-        "sha": "3b69b12f4e2319826a7e957895cdf8a54dd4cda1",
-        "shortSha": "3b69b12",
-        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/3b69b12f4e2319826a7e957895cdf8a54dd4cda1",
+        "sha": "fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
+        "shortSha": "fbf76c4",
+        "commitUrl": "https://github.com/northpole-dev/holiday-landing/commit/fbf76c41e0356c83814f5bc8ba0142d2a2dc6f2e",
         "author": "northpole-dev",
         "date": "2026-12-01T11:30:00-03:00",
         "localTime": "11:30",
@@ -1495,7 +1493,7 @@ window.__MUSEO_DATA__ = {
           "index.html",
           "styles/hero.css"
         ],
-        "excerpt": "Genesis artifact 3b69b12 (\"feat(landing): initial holiday campaign page\") on 2026-12-01.",
+        "excerpt": "Genesis artifact fbf76c4 (\"feat(landing): initial holiday campaign page\") on 2026-12-01.",
         "relatedCommits": [],
         "redacted": false,
         "redactionSummary": null
@@ -1514,14 +1512,14 @@ window.__MUSEO_DATA__ = {
       },
       "lesson": {
         "title": "Bookmark project milestones and pace intense commit marathons",
-        "summary": "Commit 3b69b12 marks an archival milestone in northpole-dev/holiday-landing. Tag key releases and record architecture context while decisions are fresh.",
+        "summary": "Commit fbf76c4 marks an archival milestone in northpole-dev/holiday-landing. Tag key releases and record architecture context while decisions are fresh.",
         "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
         "targets": [
           "index.html",
           "styles/hero.css"
         ],
         "commands": [
-          "git show --stat 3b69b12",
+          "git show --stat fbf76c4",
           "git tag -a v0.1.0 -m \"First milestone\"",
           "git log --reverse --oneline -n 5"
         ],

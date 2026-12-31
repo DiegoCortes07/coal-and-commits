@@ -9,6 +9,8 @@
       name="description"
       content="Personal holiday curator on a Fly.io Sprite: unwrap your naughtiest GitHub commits under the tree with real evidence, voice audioguides, and engineering lessons."
     />
+    <!-- Public address of the museum running inside the Sprite. Leave content empty to hide the link. -->
+    <meta name="sprite-museum" content="https://coal-and-commits-camlp.sprites.app/" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -93,7 +95,7 @@
 
       <!-- Clean Minimal Top Skyline -->
       <header class="skyline" role="banner">
-        <span class="skyline-left"><b aria-hidden="true">✦</b> <span id="source-label">DEMO</span> <button id="btn-back-to-demo" type="button" class="back-demo-pill" hidden>← Demo</button></span>
+        <span class="skyline-left"><b aria-hidden="true">✦</b> <span id="source-label">DEMO</span> <button id="btn-back-to-demo" type="button" class="back-demo-pill" hidden>← Museum</button> <a id="sprite-museum-link" class="back-demo-pill" target="_blank" rel="noopener noreferrer" hidden>SEE IT ON THE SPRITE ↗</a></span>
         <span class="opened-note" aria-live="polite">
           <span id="opened-counter">0/6 OPENED</span>
         </span>
@@ -145,7 +147,7 @@
               <div id="hero-scan-sleigh" class="scan-sleigh">★</div>
             </div>
             <div class="scan-meta">
-              <span id="hero-scan-status" class="scan-status-text">Dispatching Santa's Sprite…</span>
+              <span id="hero-scan-status" class="scan-status-text">Asking public GitHub for commits…</span>
               <div class="scan-steps" aria-hidden="true">
                 <span class="scan-step" data-scan-step="1">1 REPOS</span>
                 <span class="scan-step" data-scan-step="2">2 COMMITS</span>
@@ -163,7 +165,7 @@
           <span id="hero-compact-summary" class="hero-compact-text">★ AUDITING @DEMO</span>
           <div class="hero-compact-actions">
             <button id="btn-hero-expand" type="button" class="hero-compact-btn is-gold">✦ TRY ANOTHER GITHUB</button>
-            <button id="btn-hero-demo" type="button" class="hero-compact-btn" hidden>← DEMO</button>
+            <button id="btn-hero-demo" type="button" class="hero-compact-btn" hidden>← MUSEUM</button>
           </div>
         </div>
 

@@ -243,6 +243,23 @@
     return shortSha;
   }
 
+  /** Address of the museum that runs inside the Sprite, set once in index.html. */
+  function getSpriteMuseumUrl() {
+    var meta = document.querySelector('meta[name="sprite-museum"]');
+    var href = meta ? String(meta.getAttribute('content') || '') : '';
+    return /^https:\/\/[a-z0-9-]+\.sprites\.app\/?$/.test(href) ? href : null;
+  }
+
+  function isServedFromSprite() {
+    return /\.sprites\.(?:app|dev)$/.test(global.location.hostname);
+  }
+
+  /** A fix proposal earns a PR badge only when a Draft PR exists or the demo previews one. */
+  function hasPrBadge(ex) {
+    var fp = ex && ex.fixProposal;
+    return Boolean(fp && (fp.isDemoPreview || isLiveDraftPr(fp)));
+  }
+
   function isLiveDraftPr(fp) {
     if (!fp) return false;
     var href = safeGitHubPrUrl(fp.prUrl || fp.url);
@@ -414,8 +431,8 @@
     var populatedWingIds = Object.keys(byWing).sort(function (a, b) {
       if (a === 'boveda-censurada' && b !== 'boveda-censurada') return -1;
       if (b === 'boveda-censurada' && a !== 'boveda-censurada') return 1;
-      var aPr = byWing[a].some(function (e) { return Boolean(e.fixProposal); }) ? 1 : 0;
-      var bPr = byWing[b].some(function (e) { return Boolean(e.fixProposal); }) ? 1 : 0;
+      var aPr = byWing[a].some(hasPrBadge) ? 1 : 0;
+      var bPr = byWing[b].some(hasPrBadge) ? 1 : 0;
       if (aPr !== bPr) return bPr - aPr;
       var aTop = (byWing[a][0] && byWing[a][0].shameScore) || 0;
       var bTop = (byWing[b][0] && byWing[b][0].shameScore) || 0;
@@ -460,7 +477,7 @@
       var isVault = slot.wingId === 'boveda-censurada';
       var baseLabel = SHORT_GIFT_LABELS[slot.wingId] || slot.wing.title.toUpperCase().slice(0, 12);
       var numPrefix = String(idx + 1).padStart(2, '0') + ' ';
-      var hasPr = slot.exhibits.some(function (ex) { return Boolean(ex && ex.fixProposal); });
+      var hasPr = slot.exhibits.some(hasPrBadge);
       var hasNew = slot.exhibits.some(function (ex) { return Boolean(ex && ex.isNewThisRound); });
       var repoShort = ((slot.leadExhibit && slot.leadExhibit.evidence && slot.leadExhibit.evidence.repo) || '').split('/').pop() || '';
       return {
@@ -563,7 +580,7 @@
           ' UNDER THE TREE';
       } else {
         sum.textContent =
-          '★ DEMO EXHIBITION · ' +
+          (r.source === 'demo' ? '★ DEMO EXHIBITION · ' : '★ @' + String(r.owner || 'curator').toUpperCase() + ' MUSEUM · ') +
           giftCount +
           (giftCount === 1 ? ' GIFT' : ' GIFTS') +
           ' READY';
@@ -585,11 +602,18 @@
     var sourceNames = {
       demo: 'DEMO',
       local: 'LOCAL',
-      github: 'SPRITE',
+      github: isServedFromSprite() ? 'LIVE ON A SPRITE' : 'WEB COPY',
       'public-github': '@' + String(r.owner || 'visitor').toUpperCase(),
     };
     var srcEl = document.getElementById('source-label');
     if (srcEl) srcEl.textContent = sourceNames[r.source] || String(r.source || '').toUpperCase();
+
+    var spriteLink = document.getElementById('sprite-museum-link');
+    var spriteUrl = getSpriteMuseumUrl();
+    if (spriteLink) {
+      if (spriteUrl) spriteLink.href = spriteUrl;
+      spriteLink.hidden = !spriteUrl || isServedFromSprite();
+    }
 
     var backBtn = document.getElementById('btn-back-to-demo');
     if (backBtn) backBtn.hidden = !state.isLiveCustomReport;
@@ -611,7 +635,7 @@
     var lastRound = rounds.length ? rounds[rounds.length - 1] : null;
     var exhibits = Array.isArray(r.exhibits) ? r.exhibits : [];
 
-    var prExhibit = exhibits.find(function (ex) { return Boolean(ex && ex.fixProposal); }) || null;
+    var prExhibit = exhibits.find(hasPrBadge) || null;
     var draftPrObj = (od && od.draftPrOpened) || (prExhibit && prExhibit.fixProposal) || null;
     var reposCount =
       od && typeof od.reposAudited === 'number'
@@ -641,11 +665,11 @@
       parts.push(reposCount + (reposCount === 1 ? ' repo' : ' repos'));
       parts.push(exhibits.length + ' exhibits');
     } else {
-      parts.push('Overnight Sprite');
+      parts.push(r.source === 'github' ? 'Last Sprite round' : 'Sample round');
       parts.push(reposCount + ' repos');
       if (draftPrObj) {
         var prNum = draftPrObj.prNumber || draftPrObj.number;
-        parts.push(prNum ? 'Draft PR #' + prNum : 'Draft PR ready');
+        parts.push(prNum ? 'Draft PR #' + prNum : 'Draft PR preview');
       }
       if (newGiftsCount > 0) parts.push(newGiftsCount + ' new');
     }
@@ -751,7 +775,7 @@
         var boxSymbol = slot.isVault ? '#gift-vault' : '#gift-box';
         var ribbonHtml = '';
         if (slot.hasPr || slot.hasNew) {
-          var ribbonText = slot.hasPr ? 'NEW · PR READY' : 'NEW';
+          var ribbonText = slot.hasPr ? 'NEW · PR PREVIEW' : 'NEW';
           ribbonHtml =
             '<span class="gift-ribbon' +
             (slot.hasPr ? '' : ' is-new-only') +
@@ -957,7 +981,9 @@
           ? prNumHdr
             ? '✦ DRAFT PR #' + prNumHdr
             : '✦ DRAFT PR READY'
-          : '✦ DRAFT PR PREVIEW';
+          : fp.isDemoPreview
+            ? '✦ DRAFT PR PREVIEW'
+            : '✦ SUGGESTED FIX';
         prBadge.hidden = false;
       } else {
         prBadge.textContent = '';
@@ -1148,12 +1174,20 @@
           '" target="_blank" rel="noopener noreferrer">Review Draft PR' +
           (fpPrNumber ? ' #' + escapeHtml(fpPrNumber) : '') +
           ' ↗</a>'
-        : '<span class="pr-demo-badge">DEMO PREVIEW · REAL PR ON SPRITE</span>';
+        : '<span class="pr-demo-badge">' +
+          (fp.isDemoPreview ? 'DEMO PREVIEW · NO PR OPENED' : 'NO PR OPENED') +
+          '</span>';
 
       fixProposalHtml =
         '<div class="pr-card">' +
         '<div class="pr-card-head">' +
-        '<span class="pr-card-title">✦ Draft PR Waiting for Your Approval</span>' +
+        '<span class="pr-card-title">' +
+        (isLivePr
+          ? '✦ Draft PR Waiting for Your Approval'
+          : fp.isDemoPreview
+            ? '✦ Draft PR Preview'
+            : '✦ Suggested Fix') +
+        '</span>' +
         prActionHtml +
         '</div>' +
         '<div class="pr-meta">' +
@@ -1172,7 +1206,7 @@
       ? '<div class="origin-line"><span>Vault Seal:</span><code>' +
         escapeHtml(getVaultSealCode(ex)) +
         '</code><button type="button" id="btn-copy-sha" class="mini-btn">COPY SEAL</button></div>' +
-        '<div class="vault-seal-note">Link sealed — real commit kept private inside Sprite</div>'
+        '<div class="vault-seal-note">Commit sealed. Repository, author, date, message and files stay hidden so nobody can trace the key.</div>'
       : '<div class="origin-line"><span>Commit:</span><code>' +
         escapeHtml(ex.evidence.shortSha) +
         '</code><button type="button" id="btn-copy-sha" class="mini-btn">COPY SHA</button>' +
@@ -1795,7 +1829,9 @@
       dispatchHtml =
         '<div class="dispatch-card">' +
         '<div class="pr-card-head">' +
-        '<span class="pr-card-title">✦ While You Slept · Overnight Agent Dispatch</span>' +
+        '<span class="pr-card-title">' +
+        (r.source === 'public-github' ? '✦ Scan Log' : '✦ While You Slept · Overnight Agent Dispatch') +
+        '</span>' +
         (odPr
           ? odIsLive
             ? '<a class="pr-action-link" href="' +
@@ -1803,14 +1839,15 @@
               '" target="_blank" rel="noopener noreferrer">Review Draft PR' +
               (odPr.prNumber ? ' #' + escapeHtml(odPr.prNumber) : '') +
               ' ↗</a>'
-            : '<span class="pr-demo-badge">DEMO PREVIEW · REAL PR ON SPRITE</span>'
+            : '<span class="pr-demo-badge">DEMO PREVIEW · NO PR OPENED</span>'
           : '') +
         '</div>' +
         (od.headline ? '<p class="dialog-copy">' + escapeHtml(od.headline) + '</p>' : '') +
-        '<div class="muted-mono">Woke: ' +
+        '<div class="muted-mono">' +
+        (r.source === 'public-github' ? 'Scanned: ' : 'Woke: ') +
         escapeHtml(formatClockAmPm(od.wokeAt)) +
         ' · Memory: ' +
-        escapeHtml(od.memorySource || 'box') +
+        escapeHtml(od.memorySource || 'none') +
         ' · Repos: ' +
         escapeHtml(od.reposAudited != null ? od.reposAudited : (r.repos || []).length) +
         '</div>' +
@@ -1818,14 +1855,70 @@
         '</div>';
     }
 
+    var fromSprite = r.source === 'github';
+    var servedFromSprite = isServedFromSprite();
+    var spriteUrl = getSpriteMuseumUrl();
+    var whereText = fromSprite
+      ? servedFromSprite
+        ? 'This page is served by the Fly.io Sprite that curated the museum. The connector states below come from its latest round.'
+        : 'The museum was curated inside a Fly.io Sprite. This page is a copy served from another host, so the connector states below are the ones the Sprite recorded in that round.'
+      : r.source === 'public-github'
+        ? "This scan read GitHub's public API without credentials. It did not use a Sprite or its connectors."
+        : r.source === 'local'
+          ? 'This museum was curated from local Git checkouts. No connector was used.'
+          : 'This is the sample exhibition, built from two reproducible demo repositories. No connector was used for it.';
+    var whereHtml =
+      '<h3 class="prov-h3">Where this runs</h3>' +
+      '<p class="dialog-copy">' +
+      escapeHtml(whereText) +
+      (spriteUrl && !servedFromSprite
+        ? ' <a class="pr-action-link" href="' +
+          escapeHtml(spriteUrl) +
+          '" target="_blank" rel="noopener noreferrer">Open the museum on its Sprite ↗</a>'
+        : '') +
+      '</p>';
+
+    var linked = connectors.filter(function (c) { return c.status === 'connected'; });
+    var optional = connectors.filter(function (c) { return c.status !== 'connected'; });
+    var connectorsHtml = !fromSprite
+      ? ''
+      : '<h3 class="prov-h3">Sprites 2 Connectors</h3>' +
+        '<div class="prov-grid">' +
+        linked
+          .map(function (c) {
+            return (
+              '<div class="prov-box"><strong>' +
+              escapeHtml('✓ ' + String(c.provider).toUpperCase() + ' · CONNECTED') +
+              '</strong><span>' +
+              escapeHtml(c.gatewayBaseUrl || c.detail || '') +
+              '</span></div>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        (optional.length
+          ? '<p class="muted-mono">Optional and not connected in this round: ' +
+            escapeHtml(optional.map(function (c) { return c.provider; }).join(', ')) +
+            '.</p>'
+          : '');
+    var hoursZone = prov.commitHoursTimeZone;
+
     body.innerHTML =
       '<h2 id="prov-title" class="dialog-h2">Zero-Trust Provenance &amp; Nightly Rounds</h2>' +
+      whereHtml +
+      connectorsHtml +
       dispatchHtml +
       '<div class="prov-grid">' +
-      '<div class="prov-box"><strong>✓ Zero credentials on disk</strong><span>All access tokens stay inside the external Fly.io Sprites 2 gateway.</span></div>' +
-      '<div class="prov-box"><strong>✓ Strict internal gateway</strong><span>' +
-      escapeHtml(prov.gatewayHost || 'http://sprite.internal/v1/gateway/*') +
+      '<div class="prov-box"><strong>✓ Zero credentials on disk</strong><span>' +
+      (fromSprite
+        ? 'All access tokens stay inside the external Fly.io Sprites 2 gateway.'
+        : 'No credential was used to build this exhibition.') +
       '</span></div>' +
+      (fromSprite
+        ? '<div class="prov-box"><strong>✓ Strict internal gateway</strong><span>' +
+          escapeHtml(prov.gatewayHost || 'http://sprite.internal/v1/gateway/*') +
+          '</span></div>'
+        : '') +
       '<div class="prov-box"><strong>✓ Zero-Link Vault sealing</strong><span>Sensitive commits are scrubbed &amp; link-sealed so public exhibits never leak secret URLs.</span></div>' +
       '<div class="prov-box"><strong>✓ Redacted before persistence</strong><span>' +
       escapeHtml(prov.secretsRedactedBeforePersist || 0) +
@@ -1834,20 +1927,9 @@
       '<div class="kv-cell"><span>Catalog Integrity Receipt (receipt.json SHA-256)</span><strong>' +
       escapeHtml(r.receiptSha256 || '—') +
       '</strong></div>' +
-      '<h3 class="prov-h3">Sprites 2 Connectors</h3>' +
-      '<div class="prov-grid">' +
-      connectors
-        .map(function (c) {
-          return (
-            '<div class="prov-box"><strong>' +
-            escapeHtml(String(c.provider).toUpperCase() + ' · ' + c.status) +
-            '</strong><span>' +
-            escapeHtml(c.gatewayBaseUrl || c.detail || 'Offline / local fallback') +
-            '</span></div>'
-          );
-        })
-        .join('') +
-      '</div>' +
+      (hoursZone
+        ? '<p class="muted-mono">Commit hours are shown in ' + escapeHtml(hoursZone) + '.</p>'
+        : '') +
       '<h3 class="prov-h3">Nightly Curatorial Rounds (' +
       rounds.length +
       ')</h3>' +
@@ -1911,7 +1993,7 @@
         shareBox.value =
           'My Coal & Commits holiday audit for @' +
           (r.owner || 'dev') +
-          ' on a Fly.io Sprite — @flydotio #FlyHackmas';
+          ' for @flydotio #FlyHackmas';
       }
       return;
     }
@@ -2052,17 +2134,92 @@
     return { text: out, found: found };
   }
 
-  function makeClientVaultSeal(repo, sha) {
-    var input = 'coal-commits-vault-v1:' + String(repo || '') + ':' + String(sha || '');
-    var h1 = 2166136261;
-    var h2 = 33554467;
-    for (var i = 0; i < input.length; i += 1) {
-      var code = input.charCodeAt(i);
-      h1 = Math.imul(h1 ^ code, 16777619) >>> 0;
-      h2 = Math.imul(h2 ^ (code + i), 2246822519) >>> 0;
+  var CLIENT_TEST_PATH_RE =
+    /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|mocks?|__mocks__|examples?|samples?|seed(?:er)?s?|e2e)\/|\.(?:test|spec|fixture|mock|stories)\.[a-z]+$|(?:^|\/)\.env\.(?:example|sample|template|dist)$/i;
+  var CLIENT_WEAK_VALUE_RE =
+    /pass(?:word|wd)?|contrase|secret|token|clave|example|sample|demo|dummy|fake|mock|test|local|default|admin|change|your|placeholder|qwerty|1234|abcd|x{4,}/i;
+
+  function clientEntropy(value) {
+    var counts = {};
+    value.split('').forEach(function (ch) { counts[ch] = (counts[ch] || 0) + 1; });
+    return Object.keys(counts).reduce(function (bits, ch) {
+      var p = counts[ch] / value.length;
+      return bits - p * Math.log2(p);
+    }, 0);
+  }
+
+  /**
+   * Masking is broad because it costs nothing. A Vault gift is an accusation, so it needs an added
+   * line holding a provider key, a real private key, or a strong quoted literal outside test files.
+   */
+  function clientCommitHasCredibleSecret(commit) {
+    var assignRe =
+      /(?:api[_-]?key|secret|token|password|passwd|private[_-]?key)[\w-]*["']?\s*[:=]\s*(["'])([A-Za-z0-9/+=._-]{10,})\1/gi;
+    function check(path, text) {
+      var inTests = CLIENT_TEST_PATH_RE.test(path || '');
+      var providerHit = CLIENT_SECRET_PATTERNS.some(function (re) {
+        return (text.match(new RegExp(re.source, 'g')) || []).some(function (value) {
+          if (/^-----BEGIN/.test(value)) {
+            var keyBody = value
+              .split('\n')
+              .map(function (line) { return line.replace(/^\+/, '').trim(); })
+              .filter(function (line) { return line && !/^-----|:/.test(line); })
+              .join('');
+            return !inTests && keyBody.length >= 60 && /^(?:M[A-Za-z0-9+/]{2}|b3BlbnNzaC1rZXk)/.test(keyBody);
+          }
+          return !inTests && !/EXAMPLE(?:KEY)?$/.test(value) && clientEntropy(value) >= 2.5;
+        });
+      });
+      if (providerHit || inTests) return providerHit;
+      var m;
+      while ((m = assignRe.exec(text))) {
+        var v = m[2];
+        if (/[a-z]/i.test(v) && /\d/.test(v) && !CLIENT_WEAK_VALUE_RE.test(v) && clientEntropy(v) >= 3) return true;
+      }
+      return false;
     }
-    var hex = ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'))
-      .slice(0, 8)
+    return (
+      check('', commit.message) ||
+      commit.files.some(function (f) {
+        var added = f.patch
+          .split('\n')
+          .filter(function (line) { return !/^-(?!--)/.test(line); })
+          .join('\n');
+        return check(f.path, added);
+      })
+    );
+  }
+
+  function getVisitorTimeZone() {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    } catch (err) {
+      return 'UTC';
+    }
+  }
+
+  /** GitHub reports UTC. Rewrite the same instant with the visitor's own clock and offset. */
+  function toVisitorIso(iso) {
+    if (typeof iso !== 'string' || !/(?:Z|\+00:?00)$/.test(iso)) return iso;
+    var d = new Date(iso);
+    if (!Number.isFinite(d.getTime())) return iso;
+    var off = -d.getTimezoneOffset();
+    if (off === 0) return iso;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return (
+      d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) +
+      (off < 0 ? '-' : '+') + pad(Math.floor(Math.abs(off) / 60)) + ':' + pad(Math.abs(off) % 60)
+    );
+  }
+
+  /** Random on purpose: a seal computed from the commit could be tested against public commits. */
+  function makeClientVaultSeal() {
+    var bytes = new Uint8Array(4);
+    global.crypto.getRandomValues(bytes);
+    var hex = Array.from(bytes)
+      .map(function (n) { return n.toString(16).padStart(2, '0'); })
+      .join('')
       .toUpperCase();
     return {
       sha: 'VAULT-SEAL-' + hex,
@@ -2118,7 +2275,7 @@
     var redExcerpt = detectAndRedactClientText(opts.excerpt);
     var redLessonSummary = detectAndRedactClientText(opts.lessonSummary);
     var redScript = detectAndRedactClientText(redNote.text + ' ' + redLessonSummary.text);
-    var seal = isVault ? makeClientVaultSeal(opts.repo, opts.sha) : null;
+    var seal = isVault ? makeClientVaultSeal() : null;
     var cleanSha = isVault ? seal.sha : opts.sha;
     var cleanShort = isVault ? seal.shortSha : String(opts.sha || '').slice(0, 7);
     var cleanUrl = isVault ? null : 'https://github.com/' + opts.repo + '/commit/' + opts.sha;
@@ -2144,15 +2301,15 @@
       curatorNote: redNote.text,
       isNewThisRound: true,
       evidence: {
-        repo: opts.repo,
+        repo: isVault ? 'Sealed' : opts.repo,
         sha: cleanSha,
         shortSha: cleanShort,
         commitUrl: cleanUrl,
-        author: opts.author || opts.repo.split('/')[0],
-        date: opts.date,
-        localTime: opts.localTime || String(opts.date || '').slice(0, 10),
-        subject: redSubj.text,
-        files: opts.files || [],
+        author: isVault ? 'Sealed' : opts.author || opts.repo.split('/')[0],
+        date: isVault ? null : opts.date,
+        localTime: isVault ? null : opts.localTime || String(opts.date || '').slice(0, 10),
+        subject: isVault ? 'Commit details sealed' : redSubj.text,
+        files: isVault ? [] : opts.files || [],
         excerpt: redExcerpt.text,
         redacted: Boolean(
           isVault ||
@@ -2252,7 +2409,11 @@
 
                   return detailPromise.then(function (detail) {
                     var cObj = (detail && detail.commit) || summary.commit || {};
-                    var date = (cObj.author && cObj.author.date) || (cObj.committer && cObj.committer.date) || new Date().toISOString();
+                    var date = toVisitorIso(
+                      (cObj.author && cObj.author.date) ||
+                        (cObj.committer && cObj.committer.date) ||
+                        new Date().toISOString(),
+                    );
                     var clk = parseClientLocalClock(date);
                     if (clk) hourlyAll[clk.hour] += 1;
                     var files =
@@ -2306,7 +2467,6 @@
         notify('Wrapping holiday exhibits & sealing the Vault…');
         var rawCandidates = [];
         var takenByWing = {};
-        var sealedShaSet = {};
 
         function pushCandidate(wing, exObj) {
           if ((takenByWing[wing] || 0) >= 2) return;
@@ -2317,38 +2477,28 @@
         repoRecords.forEach(function (rec) {
           var fixStreak = [];
 
+          // A sealed commit shows up in the Vault and nowhere else, or its other gift would link to it.
+          rec.commits = rec.commits.filter(function (c) {
+            if (!clientCommitHasCredibleSecret(c)) return true;
+            pushCandidate('boveda-censurada', {
+              wing: 'boveda-censurada',
+              severity: 'critica',
+              shameScore: 98,
+              title: 'Sealed Secret Pattern Caught in Public History',
+              curatorNote:
+                'A credential-shaped value appeared in public history and was scrubbed on contact. The label gives no repository, date, message or path, because any of them could lead a visitor to the key.',
+              excerpt: '[REDACTED-SECRET]',
+              lessonTitle: 'Rotate exposed credentials and keep tokens in a gateway',
+              lessonSummary: 'Never commit secrets to Git history: rotate immediately and use a zero-disk secret connector.',
+              guardrail: 'Enable GitHub Push Protection and a pre-commit secret scanner.',
+              commands: ['gitleaks detect --source . --redact'],
+            });
+            return false;
+          });
+
           rec.commits.forEach(function (c) {
             var filePaths = c.files.map(function (f) { return f.path; });
             var totalLines = c.files.reduce(function (acc, f) { return acc + f.additions + f.deletions; }, 0);
-            var joinedPatches = c.files
-              .map(function (f) { return f.path + '\n' + f.patch; })
-              .join('\n')
-              .slice(0, 8000);
-            var secretCheck = detectAndRedactClientText(c.message + '\n' + joinedPatches);
-
-            if (secretCheck.found) {
-              sealedShaSet[c.sha] = makeClientVaultSeal(rec.repo, c.sha);
-              pushCandidate('boveda-censurada', {
-                wing: 'boveda-censurada',
-                severity: 'critica',
-                shameScore: 98,
-                title: 'Sealed Secret Pattern Caught in Public History',
-                curatorNote:
-                  'A credential-shaped token appeared in this commit and was scrubbed on contact. The commit link is permanently sealed.',
-                repo: rec.repo,
-                sha: c.sha,
-                author: c.author,
-                date: c.date,
-                localTime: (parseClientLocalClock(c.date) || {}).hhmm || '',
-                subject: c.subject,
-                files: filePaths.slice(0, 6),
-                excerpt: secretCheck.text.slice(0, 420),
-                lessonTitle: 'Rotate exposed credentials and keep tokens in a gateway',
-                lessonSummary: 'Never commit secrets to Git history — rotate immediately and use a zero-disk secret connector.',
-                guardrail: 'Enable GitHub Push Protection and a pre-commit secret scanner.',
-                commands: ['git filter-repo --invert-paths --path .env'],
-              });
-            }
 
             var ghostFiles = filePaths.filter(function (p) {
               return /(?:_old|_bak|_backup|_copy|final[_-]?v?\d|new2|\.bak$|\.orig$)/i.test(p);
@@ -2562,8 +2712,7 @@
 
             // Wing VIII: fin-de-semana (Friday >= 17:00 or Sat/Sun)
             if (clk) {
-              var dtObj = new Date(Date.parse(c.date));
-              var dow = Number.isFinite(dtObj.getTime()) ? dtObj.getUTCDay() : -1;
+              var dow = new Date(clk.date + 'T00:00:00Z').getUTCDay();
               var isFri = dow === 5 && clk.hour >= 17;
               var isWknd = dow === 0 || dow === 6;
               if (isFri || isWknd) {
@@ -2732,65 +2881,9 @@
           }
         });
 
-        var sealedEntries = Object.keys(sealedShaSet).map(function (fullSha) {
-          return {
-            fullSha: fullSha,
-            shortSha: fullSha.slice(0, 7),
-            seal: sealedShaSet[fullSha],
-          };
-        });
-
-        function scrubSealedShas(text) {
-          var out = String(text || '');
-          sealedEntries.forEach(function (entry) {
-            out = out.replace(new RegExp(entry.fullSha, 'gi'), entry.seal.sha);
-            out = out.replace(new RegExp('\\b' + entry.shortSha + '\\b', 'gi'), entry.seal.shortSha);
-          });
-          return out;
-        }
-
         var exhibits = rawCandidates.map(function (item, idx) {
           item.catalogNumber = 'CAT-' + String(idx + 1).padStart(2, '0');
-          var ex = makeClientExhibit(item);
-          if (sealedShaSet[item.sha]) {
-            var crossSeal = sealedShaSet[item.sha];
-            ex.id = ex.wing + '--sealed--' + crossSeal.hex.toLowerCase();
-            ex.evidence.sha = crossSeal.sha;
-            ex.evidence.shortSha = crossSeal.shortSha;
-            ex.evidence.commitUrl = null;
-            ex.evidence.vaultSealed = true;
-            ex.evidence.relatedCommits = [];
-          } else if (Array.isArray(ex.evidence.relatedCommits) && ex.evidence.relatedCommits.length) {
-            ex.evidence.relatedCommits = ex.evidence.relatedCommits.filter(function (rc) {
-              return !sealedEntries.some(function (entry) {
-                return entry.shortSha.toLowerCase() === String(rc.shortSha || '').toLowerCase();
-              });
-            });
-          }
-
-          if (sealedEntries.length) {
-            ex.title = scrubSealedShas(ex.title);
-            ex.curatorNote = scrubSealedShas(ex.curatorNote);
-            ex.evidence.subject = scrubSealedShas(ex.evidence.subject);
-            ex.evidence.excerpt = scrubSealedShas(ex.evidence.excerpt);
-            if (ex.audioguide && ex.audioguide.script) {
-              ex.audioguide.script = scrubSealedShas(ex.audioguide.script);
-            }
-            if (ex.lesson) {
-              ex.lesson.title = scrubSealedShas(ex.lesson.title);
-              ex.lesson.summary = scrubSealedShas(ex.lesson.summary);
-            }
-            if (Array.isArray(ex.evidence.relatedCommits)) {
-              ex.evidence.relatedCommits = ex.evidence.relatedCommits.map(function (rc) {
-                return {
-                  shortSha: rc.shortSha,
-                  subject: scrubSealedShas(rc.subject),
-                  commitUrl: rc.commitUrl,
-                };
-              });
-            }
-          }
-          return ex;
+          return makeClientExhibit(item);
         });
 
         var baseWings = FALLBACK_WINGS.slice();
@@ -2828,7 +2921,7 @@
           source: 'public-github',
           generatedAt: nowIso,
           owner: target.owner,
-          receiptSha256: makeClientVaultSeal(target.owner, nowIso).sha,
+          receiptSha256: null,
           wings: baseWings,
           stats: {
             totalExhibits: exhibits.length,
@@ -2848,15 +2941,16 @@
               status: 'connected',
               gatewayBaseUrl: 'https://api.github.com (client-side public preview)',
               account: target.owner,
-              detail: 'Read-only public browser scan with zero credentials & Zero-Link Vault sealing.',
+              detail: 'Read-only scan from the browser, without credentials.',
             },
             deepgram: { provider: 'deepgram', status: 'offline', detail: 'Browser neural voice / subtitles mode.' },
             pinecone: { provider: 'pinecone', status: 'offline', detail: 'Built-in BM25 + synonym search active.' },
-            box: { provider: 'box', status: 'offline', detail: 'Box cross-night memory activates on Fly.io Sprite.' },
+            box: { provider: 'box', status: 'offline', detail: 'Not used in a public scan.' },
           },
           provenance: {
             zeroTokensOnDisk: true,
-            gatewayHost: 'browser-public-preview (Sprites 2 gateway active on Sprite)',
+            commitHoursTimeZone: getVisitorTimeZone(),
+            gatewayHost: 'api.github.com (public, no gateway)',
             readOnlyGitHub: true,
             secretsRedactedBeforePersist: redactedCount,
             searchMode: 'local-hybrid',
@@ -3008,7 +3102,7 @@
     state.heroCompact = false;
     state.freshDropAnimation = true;
     renderWorld();
-    showToast('Returned to demo museum');
+    showToast('Returned to the museum');
   }
 
   function handleTryGitHubSubmit(rawInput) {
@@ -3066,7 +3160,7 @@
     if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
       global.MuseoAudio.playChime();
     }
-    setStatus('Dispatching Santa\'s Sprite to public GitHub…', 1);
+    setStatus('Asking public GitHub for commits…', 1);
 
     // Gentle animated step progression while server proxy runs
     var scanTicker = setInterval(function () {
@@ -3083,7 +3177,12 @@
 
     var runPromise;
     if (state.serverLive) {
-      runPromise = fetch('/api/try-github?input=' + encodeURIComponent(rawInput.trim()))
+      runPromise = fetch(
+        '/api/try-github?input=' +
+          encodeURIComponent(rawInput.trim()) +
+          '&tz=' +
+          encodeURIComponent(getVisitorTimeZone()),
+      )
         .then(function (res) {
           return res
             .json()
@@ -3092,7 +3191,8 @@
               if (res.ok && payload && Array.isArray(payload.exhibits)) {
                 return payload;
               }
-              if (res.status === 400 || res.status === 404 || res.status === 429) {
+              // 429 means this server spent its hourly quota; the visitor's browser has its own.
+              if (res.status === 400 || res.status === 404) {
                 var apiErr = new Error(payload.error || 'GitHub audit failed (HTTP ' + res.status + ').');
                 apiErr.noFallback = true;
                 throw apiErr;
@@ -3164,7 +3264,9 @@
       ref +
       '\nLesson: ' +
       ((ex.lesson && ex.lesson.title) || 'Git engineering hygiene') +
-      '\nCurated on a Fly.io Sprite (zero tokens on disk) for @flydotio #FlyHackmas'
+      (state.report && state.report.source === 'github'
+        ? '\nCurated on a Fly.io Sprite (zero tokens on disk) for @flydotio #FlyHackmas'
+        : '\nUnwrapped with Coal & Commits for @flydotio #FlyHackmas')
     );
   }
 
@@ -3197,7 +3299,9 @@
       '<text x="88" y="336" fill="#fff6ee" font-family="Consolas, monospace" font-size="16">Lesson: ' +
       escapeXml(lesson) +
       '</text>' +
-      '<text x="64" y="432" fill="#5e4b6e" font-family="Consolas, monospace" font-size="16">Fly.io Sprite · Zero tokens on disk · Redacted at ingestion</text>' +
+      '<text x="64" y="432" fill="#5e4b6e" font-family="Consolas, monospace" font-size="16">' +
+      (state.report && state.report.source === 'github' ? 'Fly.io Sprite · ' : '') +
+      'Zero tokens on disk · Redacted at ingestion</text>' +
       '<text x="896" y="432" text-anchor="end" fill="#8f323a" font-family="Consolas, monospace" font-size="18" font-weight="bold">@flydotio · #FlyHackmas</text>' +
       '</svg>'
     );
@@ -3222,7 +3326,7 @@
       '# Remediation Plan — Coal & Commits',
       '',
       '- **Source:** ' + r.source + ' (`' + r.owner + '`)',
-      '- **Receipt SHA-256:** `' + r.receiptSha256 + '`',
+      '- **Receipt SHA-256:** `' + (r.receiptSha256 || 'not issued for browser scans') + '`',
       '- **Absolution progress:** ' + countAbsolvedExhibits() + '/' + r.exhibits.length + ' absolved',
       '',
     ];
@@ -3234,7 +3338,7 @@
         '## ' + ex.catalogNumber + ' · ' + ex.title + ' (' + (isExhibitAbsolved(ex) ? 'ABSOLVED' : 'Pending') + ')',
         '',
         '- **Wing:** ' + wing.roman + ' — ' + wing.title,
-        '- **Evidence:** `' + ex.evidence.repo + '@' + evRef + '` (' + ex.evidence.date + ')',
+        '- **Evidence:** `' + ex.evidence.repo + '@' + evRef + '`' + (ex.evidence.date ? ' (' + ex.evidence.date + ')' : ''),
         '',
       );
       if (ex.lesson && ex.lesson.commands && ex.lesson.commands.length) {
