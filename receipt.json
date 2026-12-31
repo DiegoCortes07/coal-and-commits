@@ -3,9 +3,9 @@
   "title": "Coal & Commits",
   "subtitle": "Santa's Archive of Questionable Git History",
   "source": "demo",
-  "generatedAt": "2026-12-30T23:38:30.648Z",
+  "generatedAt": "2026-12-31T00:05:07.302Z",
   "owner": "diego-dev",
-  "receiptSha256": "52d075ecf728f99bdabdd87aaca5e97fec2457180e02dfb263cfa6675185522b",
+  "receiptSha256": "7c0da0131f55e8be8d210d795a919adb3f1818c722ea10947914104c5b5448cc",
   "wings": [
     {
       "id": "gran-commit-unico",
@@ -66,10 +66,70 @@
       "accent": "crimson",
       "defaultSeverity": "critica",
       "icon": "vault"
+    },
+    {
+      "id": "mensaje-criptico",
+      "roman": "VII",
+      "title": "The Cryptic Whisper",
+      "subtitle": "One-word riddles like \"update\", \"wip\", \"stuff\", or a lone dot",
+      "tagline": "Future you is squinting at git log trying to decode \"changes\".",
+      "accent": "amber",
+      "defaultSeverity": "media",
+      "icon": "whisper"
+    },
+    {
+      "id": "fin-de-semana",
+      "roman": "VIII",
+      "title": "Friday & Weekend Push",
+      "subtitle": "Brave Friday evening deploys and Saturday/Sunday code marathons",
+      "tagline": "Who needs a peaceful weekend when production beckons on Friday at 6 PM?",
+      "accent": "amber",
+      "defaultSeverity": "media",
+      "icon": "weekend"
+    },
+    {
+      "id": "gran-purga",
+      "roman": "IX",
+      "title": "The Great Purge",
+      "subtitle": "Commits where far more code was vaporized than written",
+      "tagline": "Nothing feels cleaner than deleting hundreds of lines in one bold sweep.",
+      "accent": "amber",
+      "defaultSeverity": "media",
+      "icon": "purge"
+    },
+    {
+      "id": "avalancha-deps",
+      "roman": "X",
+      "title": "Dependency Avalanche",
+      "subtitle": "Lockfile storms and package bumps rewriting thousands of lines",
+      "tagline": "One tiny version bump. Three thousand lockfile lines later.",
+      "accent": "amber",
+      "defaultSeverity": "baja",
+      "icon": "deps"
+    },
+    {
+      "id": "espejismo-docs",
+      "roman": "XI",
+      "title": "The README Mirage",
+      "subtitle": "Back-to-back README polishes, badge tweaks, and docs-only typo streaks",
+      "tagline": "Four commits to align one Markdown badge — peak holiday perfectionism.",
+      "accent": "amber",
+      "defaultSeverity": "baja",
+      "icon": "docs"
+    },
+    {
+      "id": "reliquia-genesis",
+      "roman": "XII",
+      "title": "The Genesis Relic",
+      "subtitle": "Single-day commit sprints and archaeological first commits from the archive",
+      "tagline": "Every great repository begins with a spark — or a five-commit marathon.",
+      "accent": "amber",
+      "defaultSeverity": "baja",
+      "icon": "genesis"
     }
   ],
   "stats": {
-    "totalExhibits": 8,
+    "totalExhibits": 13,
     "totalRepos": 2,
     "totalCommitsAudited": 15,
     "totalRounds": 2,
@@ -81,18 +141,24 @@
       "archivo-inmortal": 2,
       "madrugada-panico": 2,
       "borrar-y-pegar": 1,
-      "boveda-censurada": 1
+      "boveda-censurada": 1,
+      "mensaje-criptico": 2,
+      "fin-de-semana": 1,
+      "gran-purga": 0,
+      "avalancha-deps": 0,
+      "espejismo-docs": 0,
+      "reliquia-genesis": 2
     },
     "bySeverity": {
       "critica": 1,
-      "alta": 6,
-      "media": 1,
-      "baja": 0
+      "alta": 8,
+      "media": 2,
+      "baja": 2
     },
     "byHour": [
       0,
       0,
-      1,
+      2,
       2,
       0,
       0,
@@ -101,15 +167,15 @@
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       0,
       1,
-      0,
+      2,
       0,
       2,
-      1,
+      2,
       0,
       0,
       1,
@@ -187,18 +253,18 @@
     "boxArchive": {
       "archived": false,
       "fileId": null,
-      "filename": "museo-dossier-2026-12-30-6baaa318.json",
-      "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78",
-      "archivedAt": "2026-12-30T23:38:40.026Z"
+      "filename": "museo-dossier-2026-12-31-78def932.json",
+      "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944",
+      "archivedAt": "2026-12-31T00:05:19.216Z"
     },
     "boxMemory": null,
     "pineconeSync": null
   },
   "overnightDispatch": {
-    "wokeAt": "2026-12-30T23:38:30.648Z",
+    "wokeAt": "2026-12-31T00:05:07.302Z",
     "memorySource": "fresh",
     "reposAudited": 1,
-    "newGiftsCount": 4,
+    "newGiftsCount": 6,
     "draftPrOpened": {
       "repo": "diego-dev/holiday-landing",
       "branch": "coal-commits/night-fix-ghost-files",
@@ -207,7 +273,7 @@
       "title": "chore(hygiene): retire 2 ghost file(s) & guard .gitignore",
       "isDemoPreview": true
     },
-    "headline": "Overnight demo round unwrapped 4 new gift(s) and staged Draft PR preview on coal-commits/night-fix-ghost-files.",
+    "headline": "Overnight demo round unwrapped 6 new gift(s) and staged Draft PR preview on coal-commits/night-fix-ghost-files.",
     "steps": [
       "Hydrated gallery state (fresh) and replayed Round #1 + Round #2.",
       "Sealed 1 Vault record(s) with opaque VAULT-SEAL IDs (zero clickable secret links).",
@@ -221,15 +287,15 @@
       "defaultBranch": "main",
       "commitsInspected": 9,
       "lastAuditedAt": "2026-12-29T03:15:00.000Z",
-      "exhibitsFound": 4
+      "exhibitsFound": 7
     },
     {
       "repo": "diego-dev/holiday-landing",
       "url": "https://github.com/diego-dev/holiday-landing",
       "defaultBranch": "main",
       "commitsInspected": 6,
-      "lastAuditedAt": "2026-12-30T23:38:30.648Z",
-      "exhibitsFound": 4
+      "lastAuditedAt": "2026-12-31T00:05:07.302Z",
+      "exhibitsFound": 6
     }
   ],
   "rounds": [
@@ -240,38 +306,38 @@
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 9,
-      "newExhibits": 4,
+      "newExhibits": 7,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 4,
+      "totalExhibitsAfter": 7,
       "connectorsUsed": [
         "local-git-replay"
       ],
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-ea3f7ce9.json",
-        "sha256": "ea3f7ce928adafb2d63b4146e6a26b8c514a056b8d8b0cb05b7ce61ff0043075"
+        "filename": "museo-dossier-2026-12-31-011e9163.json",
+        "sha256": "011e9163fb6cd5ad16b5bacbb5fa4c6b90757daac305040d5df88751dbabde80"
       },
       "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T23:38:30.648Z",
+      "timestamp": "2026-12-31T00:05:07.302Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
-      "newExhibits": 4,
+      "newExhibits": 6,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 8,
+      "totalExhibitsAfter": 13,
       "connectorsUsed": [
         "local-git-replay"
       ],
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-6baaa318.json",
-        "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78"
+        "filename": "museo-dossier-2026-12-31-78def932.json",
+        "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944"
       },
       "note": "Round #2 (reproducible demo): added diego-dev/holiday-landing, completing all 6 Coal & Commits wings."
     }
@@ -964,8 +1030,174 @@
       "isNewThisRound": true
     },
     {
-      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
+      "id": "mensaje-criptico--diego-dev-checkout-legacy--cc2df7b-cryptic",
       "catalogNumber": "CAT-08",
+      "wing": "mensaje-criptico",
+      "title": "Cryptic message \"update\"",
+      "subtitle": "one-word mystery subject (10 file(s), 470 lines changed)",
+      "severity": "alta",
+      "shameScore": 78,
+      "curatorNote": "Minimalism taken to extremes: commit cc2df7b whispers only \"update\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
+        "shortSha": "cc2df7b",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
+        "author": "diego-dev",
+        "date": "2026-10-14T19:22:00-03:00",
+        "localTime": "19:22",
+        "subject": "update",
+        "files": [
+          "src/legacy/module_1.js",
+          "src/legacy/module_10.js",
+          "src/legacy/module_2.js",
+          "src/legacy/module_3.js",
+          "src/legacy/module_4.js",
+          "src/legacy/module_5.js",
+          "src/legacy/module_6.js",
+          "src/legacy/module_7.js",
+          "src/legacy/module_8.js",
+          "src/legacy/module_9.js"
+        ],
+        "excerpt": "Commit cc2df7b (\"update\") — one-word mystery subject, +470/-0.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "subjectLength": 6,
+        "totalLines": 470,
+        "filesChanged": 10
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Lean in closely at The Cryptic Whisper. On October 14, 2026, in checkout-legacy, a commit slipped into history carrying only the mysterious inscription \"update\". Six months from now, whoever runs git blame will need a crystal ball to guess what changed and why. Curator's lesson: spend ten extra seconds writing an imperative subject and one line of context.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Write commit messages that explain intent, not mystery",
+        "summary": "Commit cc2df7b in diego-dev/checkout-legacy used the cryptic subject \"update\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
+        "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
+        "targets": [
+          "src/legacy/module_1.js",
+          "src/legacy/module_10.js",
+          "src/legacy/module_2.js",
+          "src/legacy/module_3.js",
+          "src/legacy/module_4.js",
+          "src/legacy/module_5.js"
+        ],
+        "commands": [
+          "git show --stat cc2df7b",
+          "git config commit.template .gitmessage",
+          "git log -n 8 --oneline -- src/legacy/module_1.js"
+        ],
+        "checklist": [
+          {
+            "id": "cri-1",
+            "text": "Use `type(scope): imperative summary` (e.g. `fix(auth): refresh expired token before retry`)."
+          },
+          {
+            "id": "cri-2",
+            "text": "Add a one-sentence commit body explaining the why whenever a fix is non-obvious."
+          },
+          {
+            "id": "cri-3",
+            "text": "Configure a lightweight `.gitmessage` template or commitlint check on the repo."
+          }
+        ],
+        "guardrail": "Add a `commit-msg` hook rejecting generic single-word subjects (`update`, `wip`, `changes`, `ok`, `.`) on protected branches."
+      },
+      "tags": [
+        "mensaje-criptico",
+        "cryptic-message",
+        "git-log",
+        "vague-subject"
+      ],
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
+    },
+    {
+      "id": "mensaje-criptico--diego-dev-checkout-legacy--85e1331-cryptic",
+      "catalogNumber": "CAT-09",
+      "wing": "mensaje-criptico",
+      "title": "Cryptic message \"fix\"",
+      "subtitle": "ultra-short cipher (1 file(s), 2 lines changed)",
+      "severity": "alta",
+      "shameScore": 74,
+      "curatorNote": "Minimalism taken to extremes: commit 85e1331 whispers only \"fix\" and vanishes into the winter night. Future archaeologists investigating this branch will spend ten minutes decoding what took two seconds to type. Santa appreciates brevity, just not inside git log.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "85e133151f1a2d122e82e31dd53799b37ae789e9",
+        "shortSha": "85e1331",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/85e133151f1a2d122e82e31dd53799b37ae789e9",
+        "author": "diego-dev",
+        "date": "2026-10-21T16:04:00-03:00",
+        "localTime": "16:04",
+        "subject": "fix",
+        "files": [
+          "src/cart.js"
+        ],
+        "excerpt": "Commit 85e1331 (\"fix\") — ultra-short cipher, +1/-1.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "subjectLength": 3,
+        "totalLines": 2,
+        "filesChanged": 1
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 21,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Lean in closely at The Cryptic Whisper. On October 21, 2026, in checkout-legacy, a commit slipped into history carrying only the mysterious inscription \"fix\". Six months from now, whoever runs git blame will need a crystal ball to guess what changed and why. Curator's lesson: spend ten extra seconds writing an imperative subject and one line of context.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Write commit messages that explain intent, not mystery",
+        "summary": "Commit 85e1331 in diego-dev/checkout-legacy used the cryptic subject \"fix\". Replace one-word notes with imperative Conventional Commits so teammates and future you know why the change happened.",
+        "whyItMatters": "Cryptic subjects turn `git log` and `git blame` into archaeology puzzles during production incidents and release notes generation.",
+        "targets": [
+          "src/cart.js"
+        ],
+        "commands": [
+          "git show --stat 85e1331",
+          "git config commit.template .gitmessage",
+          "git log -n 8 --oneline -- src/cart.js"
+        ],
+        "checklist": [
+          {
+            "id": "cri-1",
+            "text": "Use `type(scope): imperative summary` (e.g. `fix(auth): refresh expired token before retry`)."
+          },
+          {
+            "id": "cri-2",
+            "text": "Add a one-sentence commit body explaining the why whenever a fix is non-obvious."
+          },
+          {
+            "id": "cri-3",
+            "text": "Configure a lightweight `.gitmessage` template or commitlint check on the repo."
+          }
+        ],
+        "guardrail": "Add a `commit-msg` hook rejecting generic single-word subjects (`update`, `wip`, `changes`, `ok`, `.`) on protected branches."
+      },
+      "tags": [
+        "mensaje-criptico",
+        "cryptic-message",
+        "git-log",
+        "vague-subject"
+      ],
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
+      "catalogNumber": "CAT-10",
       "wing": "archivo-inmortal",
       "title": "Ghost copy \"proposal_final_final_v2.md\"",
       "subtitle": "Immortal naming pattern spotted in diego-dev/holiday-landing",
@@ -1048,6 +1280,271 @@
         "file-hygiene",
         "final-final",
         "suffix-version"
+      ],
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true
+    },
+    {
+      "id": "fin-de-semana--diego-dev-holiday-landing--fb970fa-weekend",
+      "catalogNumber": "CAT-11",
+      "wing": "fin-de-semana",
+      "title": "Saturday code session at 02:18",
+      "subtitle": "\"hotfix deploy countdown broken on safari\" on Saturday (-03:00)",
+      "severity": "media",
+      "shameScore": 46,
+      "curatorNote": "No rest for the elves: commit fb970fa arrived on Saturday at 02:18 (-03:00) touching src/countdown.js. Shipping on the weekend shows passion — just wrap it in preview branches and smoke tests.",
+      "evidence": {
+        "repo": "diego-dev/holiday-landing",
+        "sha": "fb970faad0d04f5c80994a6f758f62e363ba56e4",
+        "shortSha": "fb970fa",
+        "commitUrl": "https://github.com/diego-dev/holiday-landing/commit/fb970faad0d04f5c80994a6f758f62e363ba56e4",
+        "author": "diego-dev",
+        "date": "2026-12-19T02:18:40-03:00",
+        "localTime": "02:18",
+        "subject": "hotfix deploy countdown broken on safari",
+        "files": [
+          "src/countdown.js"
+        ],
+        "excerpt": "Saturday 02:18 (-03:00) · fb970fa (\"hotfix deploy countdown broken on safari\").",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "dayOfWeek": 6,
+        "dayLabel": "Saturday",
+        "localTime": "02:18",
+        "isFridayDeploy": false
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to the Friday and Weekend Push wing. On December 19, 2026, at 02:18 on Saturday, changes landed in holiday-landing touching countdown.js while everyone else closed their laptops. Shipping right before time off turns tiny surprises into weekend fire drills. Curator's lesson: pair off-hours pushes with automated smoke tests, feature flags, and instant rollback paths.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Protect Fridays and weekends with preview deploys and feature flags",
+        "summary": "Commit fb970fa landed in diego-dev/holiday-landing on Saturday at 02:18. Pair off-hours pushes with automated smoke checks and reversible rollouts so no one loses their weekend to an alert.",
+        "whyItMatters": "Pushing risky changes late on Friday or during weekend sprints leaves fewer reviewers online if a subtle regression slips into production.",
+        "targets": [
+          "src/countdown.js"
+        ],
+        "commands": [
+          "git show --stat fb970fa",
+          "git switch -c feat/monday-release",
+          "git log --since=\"7 days ago\" --oneline"
+        ],
+        "checklist": [
+          {
+            "id": "fds-1",
+            "text": "Stage weekend experiments on a Draft PR or preview branch instead of pushing directly to `main`."
+          },
+          {
+            "id": "fds-2",
+            "text": "Verify automated CI smoke tests and rollback steps before deploying on Friday afternoon."
+          },
+          {
+            "id": "fds-3",
+            "text": "Wrap high-impact changes behind a toggleable feature flag."
+          }
+        ],
+        "guardrail": "Use branch protection + preview environments so Friday and weekend commits can be tested safely and merged fresh on Monday."
+      },
+      "tags": [
+        "fin-de-semana",
+        "weekend",
+        "friday-deploy",
+        "off-hours"
+      ],
+      "firstCataloguedRound": 2,
+      "isNewThisRound": true
+    },
+    {
+      "id": "reliquia-genesis--diego-dev-checkout-legacy--09da2b5-sprint-5",
+      "catalogNumber": "CAT-12",
+      "wing": "reliquia-genesis",
+      "title": "5-commit marathon on 2026-10-21",
+      "subtitle": "High-velocity burst inside diego-dev/checkout-legacy",
+      "severity": "baja",
+      "shameScore": 65,
+      "curatorNote": "Pure workshop energy: on 2026-10-21, diego-dev/checkout-legacy absorbed 5 commits in a single day. When momentum strikes like Santa's sleigh at midnight, tagging milestones and pausing for a smoke test keeps the magic intact.",
+      "evidence": {
+        "repo": "diego-dev/checkout-legacy",
+        "sha": "09da2b5d0f1c27dc0560f4e1e74632792e722294",
+        "shortSha": "09da2b5",
+        "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/09da2b5d0f1c27dc0560f4e1e74632792e722294",
+        "author": "diego-dev",
+        "date": "2026-10-21T16:25:00-03:00",
+        "localTime": "16:25",
+        "subject": "typo",
+        "files": [
+          "src/cart.js"
+        ],
+        "excerpt": "Sprint on 2026-10-21: 85e1331 \"fix\" → c24f4ad \"fix2\" → 9fce347 \"again\" → 785c6f7 \"pls work\" → 09da2b5 \"typo\".",
+        "relatedCommits": [
+          {
+            "sha": "85e133151f1a2d122e82e31dd53799b37ae789e9",
+            "shortSha": "85e1331",
+            "subject": "fix",
+            "date": "2026-10-21T16:04:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/85e133151f1a2d122e82e31dd53799b37ae789e9"
+          },
+          {
+            "sha": "c24f4ad52b9530de310347974b43b72f176882a4",
+            "shortSha": "c24f4ad",
+            "subject": "fix2",
+            "date": "2026-10-21T16:09:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/c24f4ad52b9530de310347974b43b72f176882a4"
+          },
+          {
+            "sha": "9fce3477d3deb82245e7f5ba21ea3c08236e444b",
+            "shortSha": "9fce347",
+            "subject": "again",
+            "date": "2026-10-21T16:14:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/9fce3477d3deb82245e7f5ba21ea3c08236e444b"
+          },
+          {
+            "sha": "785c6f7afd7eeb9c56934267f918e90ac10d5120",
+            "shortSha": "785c6f7",
+            "subject": "pls work",
+            "date": "2026-10-21T16:19:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/785c6f7afd7eeb9c56934267f918e90ac10d5120"
+          },
+          {
+            "sha": "09da2b5d0f1c27dc0560f4e1e74632792e722294",
+            "shortSha": "09da2b5",
+            "subject": "typo",
+            "date": "2026-10-21T16:25:00-03:00",
+            "commitUrl": "https://github.com/diego-dev/checkout-legacy/commit/09da2b5d0f1c27dc0560f4e1e74632792e722294"
+          }
+        ],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 5,
+        "sprintDate": "2026-10-21"
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 20,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On October 21, 2026, in checkout-legacy, our curator uncovered a spirited burst of 5 commits in a single day touching cart.js. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 09da2b5 marks a 5-commit single-day sprint in diego-dev/checkout-legacy. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "src/cart.js"
+        ],
+        "commands": [
+          "git show --stat 09da2b5",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "marathon",
+        "sprint",
+        "milestone"
+      ],
+      "firstCataloguedRound": 1,
+      "isNewThisRound": false
+    },
+    {
+      "id": "reliquia-genesis--diego-dev-holiday-landing--193dc89-genesis",
+      "catalogNumber": "CAT-13",
+      "wing": "reliquia-genesis",
+      "title": "Archive relic: \"feat(landing): initial holiday cam\"",
+      "subtitle": "Earliest inspected commit in diego-dev/holiday-landing (2026-12-01)",
+      "severity": "baja",
+      "shameScore": 42,
+      "curatorNote": "Every codebase has a snow-globe origin story. Commit 193dc89 (\"feat(landing): initial holiday campaign page\") is the earliest artifact our Sprite uncovered in diego-dev/holiday-landing. Clean enough for Santa's Nice List — and a worthy keepsake under the tree.",
+      "evidence": {
+        "repo": "diego-dev/holiday-landing",
+        "sha": "193dc89f67913bd7b229363aee05bccf73272f35",
+        "shortSha": "193dc89",
+        "commitUrl": "https://github.com/diego-dev/holiday-landing/commit/193dc89f67913bd7b229363aee05bccf73272f35",
+        "author": "diego-dev",
+        "date": "2026-12-01T11:30:00-03:00",
+        "localTime": "11:30",
+        "subject": "feat(landing): initial holiday campaign page",
+        "files": [
+          "index.html",
+          "styles/hero.css"
+        ],
+        "excerpt": "Genesis artifact 193dc89 (\"feat(landing): initial holiday campaign page\") on 2026-12-01.",
+        "relatedCommits": [],
+        "redacted": false,
+        "redactionSummary": null
+      },
+      "metrics": {
+        "sameDayCommits": 1,
+        "filesChanged": 2
+      },
+      "audioguide": {
+        "language": "en",
+        "estimatedSeconds": 19,
+        "voiceHint": "aura-2-thalia-en",
+        "script": "Welcome to The Genesis Relic. On December 1, 2026, in holiday-landing, our curator uncovered an archaeological milestone commit preserved in the archive touching index.html. Every memorable codebase begins with humble sparks and sudden bursts of momentum. Curator's lesson: tag major milestones, document early architecture choices, and keep your future self in the loop.",
+        "file": null,
+        "mode": "transcript-webspeech"
+      },
+      "lesson": {
+        "title": "Bookmark project milestones and pace intense commit marathons",
+        "summary": "Commit 193dc89 marks an archival milestone in diego-dev/holiday-landing. Tag key releases and record architecture context while decisions are fresh.",
+        "whyItMatters": "High-velocity sprints and genesis commits carry foundational assumptions that fade quickly unless anchored with tags and concise notes.",
+        "targets": [
+          "index.html",
+          "styles/hero.css"
+        ],
+        "commands": [
+          "git show --stat 193dc89",
+          "git tag -a v0.1.0 -m \"First milestone\"",
+          "git log --reverse --oneline -n 5"
+        ],
+        "checklist": [
+          {
+            "id": "gen-1",
+            "text": "Tag milestone commits (`v0.1.0`, `demo-ready`) so you can inspect or roll back cleanly."
+          },
+          {
+            "id": "gen-2",
+            "text": "Add a concise README quickstart and architecture note capturing early design decisions."
+          },
+          {
+            "id": "gen-3",
+            "text": "Pause after rapid commit bursts to add regression tests for the core happy path."
+          }
+        ],
+        "guardrail": "Create annotated release tags and keep a short changelog for every milestone shipped."
+      },
+      "tags": [
+        "reliquia-genesis",
+        "genesis",
+        "relic",
+        "milestone"
       ],
       "firstCataloguedRound": 2,
       "isNewThisRound": true

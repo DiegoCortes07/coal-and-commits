@@ -19,13 +19,43 @@
   };
 
   var SHORT_GIFT_LABELS = {
-    'gran-commit-unico': '01 MONOLITH',
-    'fix-eterno': '02 ETERNAL FIX',
-    'archivo-inmortal': '03 FINAL_V2',
-    'madrugada-panico': '04 3 AM PANIC',
-    'borrar-y-pegar': '05 REVERT LOOP',
-    'boveda-censurada': '06 THE VAULT',
+    'gran-commit-unico': 'MONOLITH',
+    'fix-eterno': 'ETERNAL FIX',
+    'archivo-inmortal': 'FINAL_V2',
+    'madrugada-panico': '3 AM PANIC',
+    'borrar-y-pegar': 'REVERT LOOP',
+    'boveda-censurada': 'THE VAULT',
+    'mensaje-criptico': 'CRYPTIC MSG',
+    'fin-de-semana': 'FRIDAY PUSH',
+    'gran-purga': 'GREAT PURGE',
+    'avalancha-deps': 'DEPS STORM',
+    'espejismo-docs': 'README TWEAK',
+    'reliquia-genesis': 'GENESIS',
   };
+
+  var GIFT_WRAP_COLORS = [
+    '#e4544c',
+    '#26a8c9',
+    '#2da677',
+    '#b774e8',
+    '#e68c3a',
+    '#d94f8a',
+  ];
+
+  var FALLBACK_WINGS = [
+    { id: 'gran-commit-unico', roman: 'I', title: 'The Grand Monolith' },
+    { id: 'fix-eterno', roman: 'II', title: 'The Eternal Fix' },
+    { id: 'archivo-inmortal', roman: 'III', title: 'The File That Never Sleeps' },
+    { id: 'madrugada-panico', roman: 'IV', title: '3 AM Panic' },
+    { id: 'borrar-y-pegar', roman: 'V', title: 'Delete, Regret, Paste' },
+    { id: 'boveda-censurada', roman: 'VI', title: 'The Redacted Vault' },
+    { id: 'mensaje-criptico', roman: 'VII', title: 'The Cryptic Whisper' },
+    { id: 'fin-de-semana', roman: 'VIII', title: 'Friday & Weekend Push' },
+    { id: 'gran-purga', roman: 'IX', title: 'The Great Purge' },
+    { id: 'avalancha-deps', roman: 'X', title: 'Dependency Avalanche' },
+    { id: 'espejismo-docs', roman: 'XI', title: 'The README Mirage' },
+    { id: 'reliquia-genesis', roman: 'XII', title: 'The Genesis Relic' },
+  ];
 
   var TREE_QUIPS = [
     'Curator note: every absolved commit makes the Christmas star shine a little brighter.',
@@ -83,16 +113,63 @@
         { id: 'b', label: 'Rotate the key NOW + purge history + move it to a Sprite Connector', correct: true, feedback: 'Textbook! Rotate immediately, scrub history, and keep secrets in the gateway.' },
       ],
     },
+    'mensaje-criptico': {
+      question: 'You just fixed an edge case in auth refresh. What commit message do you write?',
+      options: [
+        { id: 'a', label: 'git commit -m "update"', correct: false, feedback: 'Six months later, future you will stare at git blame in total silence.' },
+        { id: 'b', label: 'git commit -m "fix(auth): retry once on expired access token"', correct: true, feedback: 'Crystal clear! Future teammates and release notes will thank you.' },
+      ],
+    },
+    'fin-de-semana': {
+      question: 'It is Friday at 18:15 and your new checkout refactor is almost done. What now?',
+      options: [
+        { id: 'a', label: 'Force-push straight to main and close the laptop', correct: false, feedback: 'Weekend pager duty incoming! Bold move, spicy consequences.' },
+        { id: 'b', label: 'Open a Draft PR with preview checks and merge fresh on Monday', correct: true, feedback: 'Smart! Enjoy the weekend while CI verifies everything safely.' },
+      ],
+    },
+    'gran-purga': {
+      question: 'You want to delete 400 lines of legacy helper code in one cleanup commit.',
+      options: [
+        { id: 'a', label: 'Delete everything alongside a feature commit without running grep', correct: false, feedback: 'Mixing giant deletions with features hides broken dynamic callers.' },
+        { id: 'b', label: 'Audit callers, run the full test suite, and ship a dedicated cleanup PR', correct: true, feedback: 'Cathartic AND safe — the best kind of red diff!' },
+      ],
+    },
+    'avalancha-deps': {
+      question: 'You need to upgrade 12 packages while building a new endpoint.',
+      options: [
+        { id: 'a', label: 'Bundle the 4,000-line lockfile diff inside the feature PR', correct: false, feedback: 'Reviewers will scroll past your real code inside the lockfile snowstorm.' },
+        { id: 'b', label: 'Isolate dependency bumps in their own audited PR', correct: true, feedback: 'Clean diffs and clear supply-chain visibility every time!' },
+      ],
+    },
+    'espejismo-docs': {
+      question: 'You notice three tiny typos and a crooked badge in README.md.',
+      options: [
+        { id: 'a', label: 'Edit directly on GitHub five times in a row ("Update README.md")', correct: false, feedback: 'Classic Wing XI mirage — five commits for one badge!' },
+        { id: 'b', label: 'Preview Markdown locally and fix them all in one tidy commit', correct: true, feedback: 'Polished docs AND a clean commit log!' },
+      ],
+    },
+    'reliquia-genesis': {
+      question: 'You just finished a 7-commit sprint building a brand-new prototype.',
+      options: [
+        { id: 'a', label: 'Leave zero tags, zero README notes, and walk away', correct: false, feedback: 'Next month even you will wonder how to run this gem.' },
+        { id: 'b', label: 'Tag the milestone (v0.1.0) and add a 3-line quickstart & smoke test', correct: true, feedback: 'Future archaeologists will celebrate your craftsmanship!' },
+      ],
+    },
   };
 
   var state = {
     report: null,
     demoReport: null,
-    demoOpenedWings: null,
+    demoOpenedSlots: null,
     isLiveCustomReport: false,
+    heroCompact: false,
     tryBusy: false,
     serverLive: false,
+    activeGiftSlots: [],
     openedWings: {},
+    openedSlots: {},
+    sweaterAutoShown: false,
+    freshDropAnimation: false,
     absolvedMap: {},
     quizMap: {},
     openExhibitId: null,
@@ -309,16 +386,200 @@
 
   function getWingMeta(wingId) {
     var wings = (state.report && state.report.wings) || [];
-    return wings.find(function (w) { return w.id === wingId; }) || { id: wingId, roman: '?', title: wingId };
+    var found = wings.find(function (w) { return w.id === wingId; });
+    if (found) return found;
+    var fb = FALLBACK_WINGS.find(function (w) { return w.id === wingId; });
+    return fb || { id: wingId, roman: '?', title: wingId };
+  }
+
+  /**
+   * Build up to 6 dynamic, 100%-openable gift slots under the Christmas tree.
+   * Never renders empty/dead gifts! Prefers distinct categories first, then
+   * fills remaining slots with additional distinct exhibits so every real GitHub
+   * gets a lush row of clickable presents.
+   */
+  function computeDynamicGiftSlots(report) {
+    var exhibits = (report && Array.isArray(report.exhibits) ? report.exhibits : []).slice();
+    if (!exhibits.length) return [];
+
+    // Group exhibits by wing
+    var byWing = {};
+    exhibits.forEach(function (ex) {
+      if (!byWing[ex.wing]) byWing[ex.wing] = [];
+      byWing[ex.wing].push(ex);
+    });
+
+    // Rank populated wings: Vault first if present, PR-ready next, then highest shameScore
+    var populatedWingIds = Object.keys(byWing).sort(function (a, b) {
+      if (a === 'boveda-censurada' && b !== 'boveda-censurada') return -1;
+      if (b === 'boveda-censurada' && a !== 'boveda-censurada') return 1;
+      var aPr = byWing[a].some(function (e) { return Boolean(e.fixProposal); }) ? 1 : 0;
+      var bPr = byWing[b].some(function (e) { return Boolean(e.fixProposal); }) ? 1 : 0;
+      if (aPr !== bPr) return bPr - aPr;
+      var aTop = (byWing[a][0] && byWing[a][0].shameScore) || 0;
+      var bTop = (byWing[b][0] && byWing[b][0].shameScore) || 0;
+      return bTop - aTop;
+    });
+
+    var slots = [];
+    var usedExhibitIds = {};
+
+    // Pass 1: 1 gift per distinct populated wing (up to 6)
+    populatedWingIds.slice(0, 6).forEach(function (wingId) {
+      var list = byWing[wingId];
+      var lead = list[0];
+      usedExhibitIds[lead.id] = true;
+      slots.push({
+        key: 'wing:' + wingId,
+        wingId: wingId,
+        wing: getWingMeta(wingId),
+        leadExhibit: lead,
+        exhibits: list,
+      });
+    });
+
+    // Pass 2: If fewer than 6 distinct wings matched, unwrap extra distinct exhibits as individual gifts!
+    if (slots.length < 6) {
+      exhibits.forEach(function (ex) {
+        if (slots.length >= 6) return;
+        if (usedExhibitIds[ex.id]) return;
+        usedExhibitIds[ex.id] = true;
+        // Narrow any wing slot that also contains this exhibit so each gift feels unique
+        slots.push({
+          key: 'ex:' + ex.id,
+          wingId: ex.wing,
+          wing: getWingMeta(ex.wing),
+          leadExhibit: ex,
+          exhibits: [ex],
+        });
+      });
+    }
+
+    return slots.map(function (slot, idx) {
+      var isVault = slot.wingId === 'boveda-censurada';
+      var baseLabel = SHORT_GIFT_LABELS[slot.wingId] || slot.wing.title.toUpperCase().slice(0, 12);
+      var numPrefix = String(idx + 1).padStart(2, '0') + ' ';
+      var hasPr = slot.exhibits.some(function (ex) { return Boolean(ex && ex.fixProposal); });
+      var hasNew = slot.exhibits.some(function (ex) { return Boolean(ex && ex.isNewThisRound); });
+      var repoShort = ((slot.leadExhibit && slot.leadExhibit.evidence && slot.leadExhibit.evidence.repo) || '').split('/').pop() || '';
+      return {
+        key: slot.key,
+        index: idx,
+        wingId: slot.wingId,
+        wing: slot.wing,
+        leadExhibit: slot.leadExhibit,
+        exhibits: slot.exhibits,
+        isVault: isVault,
+        color: isVault ? '#c93b47' : GIFT_WRAP_COLORS[idx % GIFT_WRAP_COLORS.length],
+        shortTag: numPrefix + baseLabel,
+        subLabel:
+          slot.exhibits.length > 1
+            ? slot.exhibits.length + ' EXHIBITS'
+            : repoShort
+              ? repoShort.slice(0, 14).toUpperCase()
+              : '1 EXHIBIT',
+        hasPr: hasPr,
+        hasNew: hasNew,
+      };
+    });
+  }
+
+  function isSlotOpened(slot) {
+    if (!slot) return false;
+    return Boolean(state.openedSlots[slot.key]);
+  }
+
+  function areAllGiftsOpened() {
+    var slots = state.activeGiftSlots || [];
+    if (!slots.length) return false;
+    return slots.every(isSlotOpened);
+  }
+
+  function markExhibitSlotOpened(ex, explicitSlotKey) {
+    if (!ex) return;
+    state.openedWings[ex.wing] = true;
+    if (explicitSlotKey) {
+      state.openedSlots[explicitSlotKey] = true;
+    } else {
+      var slots = state.activeGiftSlots || [];
+      var direct = slots.find(function (slot) { return slot.leadExhibit && slot.leadExhibit.id === ex.id; });
+      if (direct) {
+        state.openedSlots[direct.key] = true;
+      } else {
+        var holder = slots.find(function (slot) {
+          return slot.exhibits.some(function (item) { return item.id === ex.id; });
+        });
+        if (holder) state.openedSlots[holder.key] = true;
+      }
+    }
+    if (!state.isLiveCustomReport) {
+      writeStorage(STORAGE_OPENED, state.openedSlots);
+    }
+  }
+
+  function maybeTriggerSweaterAutoReveal() {
+    if (state.sweaterAutoShown) return;
+    if (!areAllGiftsOpened()) return;
+    state.sweaterAutoShown = true;
+    setTimeout(function () {
+      if (state.openExhibitId) return;
+      if (global.MuseoScene && typeof global.MuseoScene.triggerCelebration === 'function') {
+        global.MuseoScene.triggerCelebration();
+      }
+      if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
+        global.MuseoAudio.playChime();
+      }
+      showCuratorBubble(
+        '★ All gifts unwrapped! Santa finished knitting your Ugly Christmas Git Sweater!',
+      );
+      openSweaterDialog({ celebrateUnlock: true });
+    }, 360);
+  }
+
+  function renderHeroBar() {
+    var bar = document.getElementById('hero-github-bar');
+    var exp = document.getElementById('hero-github-expanded');
+    var cmp = document.getElementById('hero-github-compact');
+    var sum = document.getElementById('hero-compact-summary');
+    var demoBtn = document.getElementById('btn-hero-demo');
+    var r = state.report;
+    if (!bar || !exp || !cmp) return;
+
+    bar.classList.toggle('is-scanning', Boolean(state.tryBusy));
+    var showCompact = Boolean(state.heroCompact && !state.tryBusy);
+    exp.hidden = showCompact;
+    cmp.hidden = !showCompact;
+
+    if (r && sum) {
+      var giftCount = (state.activeGiftSlots || []).length;
+      if (state.isLiveCustomReport) {
+        sum.textContent =
+          '★ AUDITING @' +
+          String(r.owner || 'visitor').toUpperCase() +
+          ' · ' +
+          giftCount +
+          (giftCount === 1 ? ' GIFT' : ' GIFTS') +
+          ' UNDER THE TREE';
+      } else {
+        sum.textContent =
+          '★ DEMO EXHIBITION · ' +
+          giftCount +
+          (giftCount === 1 ? ' GIFT' : ' GIFTS') +
+          ' READY';
+      }
+    }
+    if (demoBtn) demoBtn.hidden = !state.isLiveCustomReport;
   }
 
   // ---------------------------------------------------------------------------
-  // Render Christmas World & 6 Animated Wrapped Gifts
+  // Render Christmas World & Dynamic Animated Wrapped Gifts
   // ---------------------------------------------------------------------------
 
   function renderWorld() {
     var r = state.report;
     if (!r) return;
+
+    state.activeGiftSlots = computeDynamicGiftSlots(r);
 
     var sourceNames = {
       demo: 'REPRODUCIBLE DEMO',
@@ -332,9 +593,11 @@
     var backBtn = document.getElementById('btn-back-to-demo');
     if (backBtn) backBtn.hidden = !state.isLiveCustomReport;
 
+    renderHeroBar();
     renderOvernightDispatch();
     updateCounters();
     renderGifts();
+    resetHint();
   }
 
   function renderOvernightDispatch() {
@@ -408,37 +671,48 @@
   function updateCounters() {
     var r = state.report;
     if (!r) return;
-    var wings = r.wings || [];
-    var openedCount = wings.filter(function (w) { return Boolean(state.openedWings[w.id]); }).length;
+    var slots = state.activeGiftSlots || [];
+    var openedCount = slots.filter(isSlotOpened).length;
+    var totalSlots = slots.length;
     var totalEx = (r.exhibits || []).length;
     var absCount = countAbsolvedExhibits();
 
     var oEl = document.getElementById('opened-counter');
-    if (oEl) oEl.textContent = openedCount + '/' + wings.length + ' GIFTS OPENED';
+    if (oEl) oEl.textContent = openedCount + '/' + totalSlots + ' GIFTS OPENED';
     var aEl = document.getElementById('absolved-counter');
     if (aEl) aEl.textContent = absCount + '/' + totalEx + ' ABSOLVED';
+
+    var sweaterBtn = document.getElementById('btn-open-sweater');
+    var sweaterLbl = document.getElementById('sweater-btn-label');
+    var unlocked = totalSlots > 0 && openedCount >= totalSlots;
+    if (sweaterBtn) {
+      sweaterBtn.classList.toggle('is-unlocked', unlocked);
+    }
+    if (sweaterLbl) {
+      if (unlocked) {
+        sweaterLbl.textContent = 'SWEATER UNLOCKED!';
+      } else if (totalSlots > 0) {
+        sweaterLbl.textContent = 'UGLY SWEATER (' + openedCount + '/' + totalSlots + ')';
+      } else {
+        sweaterLbl.textContent = 'UGLY SWEATER';
+      }
+    }
 
     if (global.MuseoScene && typeof global.MuseoScene.setAbsolvedRatio === 'function') {
       global.MuseoScene.setAbsolvedRatio(totalEx > 0 ? absCount / totalEx : 0);
     }
   }
 
-  function showGiftPeek(wingId) {
+  function showGiftPeekForSlot(slot) {
     var peek = document.getElementById('gift-peek');
-    if (!peek) return;
-    var wing = getWingMeta(wingId);
-    var list = getExhibitsForWing(wingId);
-    if (!list.length) {
-      peek.hidden = true;
-      return;
-    }
-    var ex = list[0];
+    if (!peek || !slot || !slot.leadExhibit) return;
+    var ex = slot.leadExhibit;
     var displayRef = ex.evidence.repo + '@' + getSafeShortRef(ex);
     peek.innerHTML =
       '<span>WING ' +
-      escapeHtml(wing.roman) +
+      escapeHtml(slot.wing.roman) +
       ' · ' +
-      escapeHtml(wing.title.toUpperCase()) +
+      escapeHtml(slot.wing.title.toUpperCase()) +
       '</span>' +
       '<small>' +
       escapeHtml(ex.title) +
@@ -456,35 +730,44 @@
   function renderGifts() {
     var container = document.getElementById('gifts');
     if (!container || !state.report) return;
-    var wings = state.report.wings || [];
+    var slots = state.activeGiftSlots || [];
     var tourEx = state.tourActive ? state.tourOrder[state.tourIndex] : null;
-    var tourWingId = tourEx ? tourEx.wing : null;
+    var freshDrop = Boolean(state.freshDropAnimation);
+    state.freshDropAnimation = false;
 
-    container.innerHTML = wings
-      .map(function (wing, idx) {
-        var list = getExhibitsForWing(wing.id);
-        var count = list.length;
-        var isOpened = Boolean(state.openedWings[wing.id]);
-        var allAbsolved = count > 0 && list.every(isExhibitAbsolved);
-        var isSpot = tourWingId === wing.id;
-        var isDim = Boolean(tourWingId && !isSpot);
+    if (!slots.length) {
+      container.innerHTML =
+        '<div class="gifts-empty-card">' +
+        '★ NICE LIST SAINT! ZERO NAUGHTY COMMITS FOUND FOR @' +
+        escapeHtml(String(state.report.owner || 'user').toUpperCase()) +
+        '.<br/><button type="button" id="btn-empty-knit" class="hero-compact-btn is-gold" style="margin-top:8px">✦ KNIT MY NICE LIST SWEATER</button>' +
+        '</div>';
+      var emptyKnit = document.getElementById('btn-empty-knit');
+      if (emptyKnit) emptyKnit.addEventListener('click', function () { openSweaterDialog({ celebrateUnlock: true }); });
+      return;
+    }
+
+    container.innerHTML = slots
+      .map(function (slot, idx) {
+        var isOpened = isSlotOpened(slot);
+        var allAbsolved = slot.exhibits.length > 0 && slot.exhibits.every(isExhibitAbsolved);
+        var isSpot = Boolean(tourEx && slot.exhibits.some(function (e) { return e.id === tourEx.id; }));
+        var isDim = Boolean(tourEx && !isSpot);
 
         var cls = ['gift'];
+        if (freshDrop) cls.push('is-fresh-drop');
         if (isOpened) cls.push('opened');
         if (allAbsolved) cls.push('absolved');
         if (isSpot) cls.push('is-spotlight');
         if (isDim) cls.push('is-dimmed');
 
-        var boxSymbol = wing.id === 'boveda-censurada' ? '#gift-vault' : '#gift-box';
-        var shortTag = SHORT_GIFT_LABELS[wing.id] || wing.title.toUpperCase().slice(0, 12);
-        var hasPr = list.some(function (ex) { return Boolean(ex && ex.fixProposal); });
-        var hasNew = list.some(function (ex) { return Boolean(ex && ex.isNewThisRound); });
+        var boxSymbol = slot.isVault ? '#gift-vault' : '#gift-box';
         var ribbonHtml = '';
-        if (hasPr || hasNew) {
-          var ribbonText = hasPr ? 'NEW · PR READY' : 'NEW';
+        if (slot.hasPr || slot.hasNew) {
+          var ribbonText = slot.hasPr ? 'NEW · PR READY' : 'NEW';
           ribbonHtml =
             '<span class="gift-ribbon' +
-            (hasPr ? '' : ' is-new-only') +
+            (slot.hasPr ? '' : ' is-new-only') +
             '">' +
             escapeHtml(ribbonText) +
             '</span>';
@@ -495,25 +778,30 @@
           cls.join(' ') +
           '" style="--i:' +
           idx +
+          ';--gift-color:' +
+          escapeHtml(slot.color) +
+          '" data-slot-key="' +
+          escapeHtml(slot.key) +
           '" data-wing="' +
-          escapeHtml(wing.id) +
+          escapeHtml(slot.wingId) +
           '" data-idx="' +
           idx +
           '" aria-label="Unwrap gift ' +
           (idx + 1) +
           ': ' +
-          escapeHtml(wing.title) +
-          (hasPr ? ' (Draft PR ready)' : hasNew ? ' (New this round)' : '') +
+          escapeHtml(slot.wing.title) +
+          ' — ' +
+          escapeHtml(slot.leadExhibit.title) +
           '">' +
           ribbonHtml +
           '<svg aria-hidden="true"><use href="' +
           boxSymbol +
           '"/></svg>' +
           '<span class="gift-tag">' +
-          escapeHtml(shortTag) +
+          escapeHtml(slot.shortTag) +
           '</span>' +
           '<span class="gift-count">' +
-          (count === 1 ? '1 EXHIBIT' : count + ' EXHIBITS') +
+          escapeHtml(slot.subLabel) +
           '</span>' +
           '</button>'
         );
@@ -521,14 +809,16 @@
       .join('');
 
     container.querySelectorAll('.gift').forEach(function (btn) {
-      var wingId = btn.getAttribute('data-wing');
+      var idx = Number(btn.getAttribute('data-idx'));
+      var slot = slots[idx];
+      if (!slot) return;
       btn.addEventListener('mouseenter', function () {
-        updateHintForWing(wingId);
-        showGiftPeek(wingId);
+        updateHintForSlot(slot);
+        showGiftPeekForSlot(slot);
       });
       btn.addEventListener('focus', function () {
-        updateHintForWing(wingId);
-        showGiftPeek(wingId);
+        updateHintForSlot(slot);
+        showGiftPeekForSlot(slot);
       });
       btn.addEventListener('mouseleave', function () {
         resetHint();
@@ -536,11 +826,6 @@
       });
       btn.addEventListener('blur', hideGiftPeek);
       btn.addEventListener('click', function (ev) {
-        var list = getExhibitsForWing(wingId);
-        if (!list.length) {
-          showToast('No exhibits catalogued in this gift yet.');
-          return;
-        }
         var rect = btn.getBoundingClientRect();
         var cx = ev.clientX || rect.left + rect.width / 2;
         var cy = ev.clientY || rect.top + rect.height / 2;
@@ -549,26 +834,20 @@
           global.MuseoAudio.playChime();
         }
         hideGiftPeek();
-        openExhibitDialog(list[0].id, 'audio');
+        openExhibitDialog(slot.leadExhibit.id, 'audio', slot.key);
       });
     });
   }
 
-  function updateHintForWing(wingId) {
+  function updateHintForSlot(slot) {
     var el = document.getElementById('hint');
-    if (!el) return;
-    var wing = getWingMeta(wingId);
-    var list = getExhibitsForWing(wingId);
-    if (!list.length) {
-      el.textContent = wing.title.toUpperCase() + ' — NO EXHIBITS FOUND';
-      return;
-    }
-    var ex = list[0];
+    if (!el || !slot || !slot.leadExhibit) return;
+    var ex = slot.leadExhibit;
     el.textContent =
       'UNWRAP ' +
       ex.catalogNumber +
       ' · ' +
-      wing.title.toUpperCase() +
+      slot.wing.title.toUpperCase() +
       ' (' +
       ex.evidence.repo +
       '@' +
@@ -584,7 +863,24 @@
       el.textContent = 'GUIDED TOUR · ' + cur.catalogNumber + ' — ' + cur.title.toUpperCase();
       return;
     }
-    el.textContent = 'PICK A GIFT (1–6) OR CLICK THE STAR & MOON';
+    var slots = state.activeGiftSlots || [];
+    var total = slots.length;
+    var opened = slots.filter(isSlotOpened).length;
+    if (total > 0 && opened >= total) {
+      el.textContent = 'ALL ' + total + ' GIFTS UNWRAPPED! CLICK ★ SWEATER UNLOCKED OR PASTE ANOTHER GITHUB';
+    } else if (total > 0) {
+      var left = total - opened;
+      el.textContent =
+        'UNWRAP ' +
+        left +
+        ' MORE ' +
+        (left === 1 ? 'GIFT' : 'GIFTS') +
+        ' (KEYS 1–' +
+        total +
+        ') TO UNLOCK YOUR UGLY GIT SWEATER';
+    } else {
+      el.textContent = 'PASTE ANY PUBLIC GITHUB ABOVE TO WRAP YOUR HOLIDAY GIFTS';
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -593,11 +889,15 @@
 
   function closeDialogById(id) {
     var dlg = document.getElementById(id);
+    var wasExhibitOpen = id === 'exhibit-dialog' && Boolean(state.openExhibitId);
     if (dlg && dlg.open) dlg.close();
     if (id === 'exhibit-dialog' && (!dlg || !dlg.open)) {
       state.openExhibitId = null;
       if (global.MuseoScene && typeof global.MuseoScene.stopDioramaLoop === 'function') {
         global.MuseoScene.stopDioramaLoop();
+      }
+      if (wasExhibitOpen) {
+        maybeTriggerSweaterAutoReveal();
       }
     }
   }
@@ -620,18 +920,18 @@
   // Dialog 1: Unwrapped Gift Storybook (Postcard + Animated Diorama + Dilemma)
   // ---------------------------------------------------------------------------
 
-  function openExhibitDialog(exhibitId, step) {
+  function openExhibitDialog(exhibitId, step, explicitSlotKey) {
     var ex = getExhibitById(exhibitId);
     if (!ex) return;
     state.openExhibitId = ex.id;
     state.activeStep = step || 'audio';
-    state.openedWings[ex.wing] = true;
-    writeStorage(STORAGE_OPENED, state.openedWings);
+    markExhibitSlotOpened(ex, explicitSlotKey);
 
     renderExhibitDialog(ex);
     openDialogById('exhibit-dialog');
     updateCounters();
     renderGifts();
+    resetHint();
   }
 
   function renderExhibitDialog(ex) {
@@ -1027,6 +1327,9 @@
       '</div>' +
       '<div class="story-controls">' +
       '<button type="button" id="dialog-prev">← Previous exhibit</button>' +
+      (areAllGiftsOpened()
+        ? '<button type="button" id="dialog-unveil-sweater" class="sweater-finale-btn">★ UNVEIL MY UGLY SWEATER</button>'
+        : '') +
       '<button type="button" id="dialog-next">Next exhibit →</button>' +
       '</div>' +
       '</section>';
@@ -1171,6 +1474,20 @@
 
     var prevBtn = document.getElementById('dialog-prev');
     if (prevBtn) prevBtn.addEventListener('click', function () { stepDialogExhibit(-1); });
+    var unveilBtn = document.getElementById('dialog-unveil-sweater');
+    if (unveilBtn) {
+      unveilBtn.addEventListener('click', function () {
+        state.sweaterAutoShown = true;
+        closeDialogById('exhibit-dialog');
+        if (global.MuseoScene && typeof global.MuseoScene.triggerCelebration === 'function') {
+          global.MuseoScene.triggerCelebration();
+        }
+        if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
+          global.MuseoAudio.playChime();
+        }
+        openSweaterDialog({ celebrateUnlock: true });
+      });
+    }
     var nextBtn = document.getElementById('dialog-next');
     if (nextBtn) nextBtn.addEventListener('click', function () { stepDialogExhibit(1); });
   }
@@ -1508,10 +1825,21 @@
   // Dialog 4: Knit My Ugly Christmas Git Sweater
   // ---------------------------------------------------------------------------
 
-  function openSweaterDialog() {
+  function openSweaterDialog(opts) {
     var r = state.report;
     if (!r) return;
+    var celebrate = Boolean(opts && opts.celebrateUnlock);
     openDialogById('sweater-dialog');
+
+    var banner = document.getElementById('sweater-unlock-banner');
+    if (banner) banner.hidden = !celebrate;
+
+    var wrap = document.getElementById('sweater-canvas-wrap');
+    if (wrap) {
+      wrap.classList.remove('is-knitting');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-knitting');
+    }
 
     var canvas = document.getElementById('sweater-canvas');
     var ribbon = document.getElementById('sweater-archetype-ribbon');
@@ -1829,7 +2157,7 @@
             if (!Array.isArray(list)) throw new Error('Unexpected response while listing public repositories.');
             return list
               .filter(function (r) { return r && !r.private && !r.fork && !r.archived; })
-              .slice(0, 2);
+              .slice(0, 4);
           });
 
     return reposPromise.then(function (repoList) {
@@ -1840,9 +2168,9 @@
         chain = chain.then(function () {
           var fullName = repoInfo.full_name;
           var parts = fullName.split('/');
-          notify('Inspecting commits in ' + fullName + ' (' + (rIdx + 1) + '/' + repoList.length + ')…');
+          notify('Inspecting commits in ' + fullName + ' (' + (rIdx + 1) + '/' + repoList.length + ')…', 2);
           return fetchPublicGitHubBrowser(
-            '/repos/' + encodeURIComponent(parts[0]) + '/' + encodeURIComponent(parts[1]) + '/commits?per_page=10',
+            '/repos/' + encodeURIComponent(parts[0]) + '/' + encodeURIComponent(parts[1]) + '/commits?per_page=16',
           )
             .then(function (summaries) {
               if (!Array.isArray(summaries) || !summaries.length) return;
@@ -1879,6 +2207,7 @@
                         ? detail.files.map(function (f) {
                             return {
                               path: String(f.filename || ''),
+                              status: String(f.status || 'modified'),
                               additions: Number(f.additions) || 0,
                               deletions: Number(f.deletions) || 0,
                               patch: String(f.patch || '').slice(0, 4000),
@@ -1896,6 +2225,7 @@
                       date: date,
                       subject: String(cObj.message || '').split('\n')[0].trim(),
                       message: String(cObj.message || ''),
+                      isMerge: Array.isArray(summary.parents) && summary.parents.length > 1,
                       files: files,
                     });
                   });
@@ -2118,6 +2448,235 @@
               commands: ['git rebase -i HEAD~' + Math.min(5, fixStreak.length)],
             });
           }
+
+          // New Wings VII–XII in browser fallback so file:// scans match rich dynamic gifts!
+          var crypticRe =
+            /^(?:update[sd]?|changes?|change|wip|fix|fixed|fixes|test|testing|ok|okay|done|minor|misc|stuff|things|asdf+|qwer+|lol|meh|idk|yo|hi|hey|init|commit|save|saved|push|temp|tmp|clean|cleanup|refactor|style|format|lint|small|quick|more|again|final|v\d+|[\W_]+)$/i;
+          var lockRe =
+            /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|go\.sum|poetry\.lock|Gemfile\.lock|composer\.lock|requirements\.txt)$/i;
+          var depSubjRe = /\b(?:bump|deps?|dependenc(?:y|ies)|upgrade|lockfile|dependabot|renovate|npm|pnpm|yarn)\b/i;
+          var docsFileRe = /(?:^|\/)(?:readme[^/]*|changelog[^/]*|docs\/.+|[^/]+\.md)$/i;
+          var docsSubjRe = /\b(?:readme|docs?|documentation|typo|markdown|badge)\b/i;
+          var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+          var docsCommits = [];
+          var byDayCount = {};
+
+          rec.commits.forEach(function (c) {
+            if (c.isMerge) return;
+            var filePaths = c.files.map(function (f) { return f.path; });
+            var adds = c.files.reduce(function (acc, f) { return acc + f.additions; }, 0);
+            var dels = c.files.reduce(function (acc, f) { return acc + f.deletions; }, 0);
+            var totalLines = adds + dels;
+            var clk = parseClientLocalClock(c.date);
+            var dayKey = String(c.date || '').slice(0, 10);
+            if (dayKey) {
+              if (!byDayCount[dayKey]) byDayCount[dayKey] = [];
+              byDayCount[dayKey].push(c);
+            }
+
+            // Wing VII: mensaje-criptico
+            var words = c.subject ? c.subject.split(/\s+/).filter(Boolean) : [];
+            if (
+              !c.subject ||
+              crypticRe.test(c.subject) ||
+              (words.length === 1 && c.subject.length <= 8 && !/^v?\d+\.\d+/i.test(c.subject))
+            ) {
+              pushCandidate('mensaje-criptico', {
+                wing: 'mensaje-criptico',
+                severity: 'media',
+                shameScore: 70,
+                title: 'Cryptic message "' + (c.subject || '(empty)').slice(0, 20) + '"',
+                curatorNote:
+                  'Minimalism taken to extremes: commit ' +
+                  c.sha.slice(0, 7) +
+                  ' whispers only "' +
+                  (c.subject || '(empty)') +
+                  '" and vanishes into the winter night.',
+                repo: rec.repo,
+                sha: c.sha,
+                author: c.author,
+                date: c.date,
+                localTime: (clk && clk.hhmm) || '',
+                subject: c.subject || '(empty)',
+                files: filePaths.slice(0, 6),
+                excerpt: 'Commit ' + c.sha.slice(0, 7) + ' ("' + (c.subject || '(empty)') + '")',
+                lessonTitle: 'Write commit messages that explain intent, not mystery',
+                lessonSummary: 'Use imperative Conventional Commits so teammates and future you know why the change happened.',
+                guardrail: 'Add a commit-msg hook rejecting one-word subjects like update or wip.',
+                commands: ['git show --stat ' + c.sha.slice(0, 7)],
+              });
+            }
+
+            // Wing VIII: fin-de-semana (Friday >= 17:00 or Sat/Sun)
+            if (clk) {
+              var dtObj = new Date(Date.parse(c.date));
+              var dow = Number.isFinite(dtObj.getTime()) ? dtObj.getUTCDay() : -1;
+              var isFri = dow === 5 && clk.hour >= 17;
+              var isWknd = dow === 0 || dow === 6;
+              if (isFri || isWknd) {
+                var dayLbl = isFri ? 'Friday evening' : dayNames[dow];
+                pushCandidate('fin-de-semana', {
+                  wing: 'fin-de-semana',
+                  severity: isFri ? 'alta' : 'media',
+                  shameScore: isFri ? 74 : 66,
+                  title: isFri ? 'Friday evening push at ' + clk.hhmm : dayLbl + ' code session at ' + clk.hhmm,
+                  curatorNote:
+                    'Bold holiday energy: commit ' +
+                    c.sha.slice(0, 7) +
+                    ' landed on ' +
+                    dayLbl +
+                    ' at ' +
+                    clk.hhmm +
+                    ' while sensible engineers closed their laptops.',
+                  repo: rec.repo,
+                  sha: c.sha,
+                  author: c.author,
+                  date: c.date,
+                  localTime: clk.hhmm,
+                  subject: c.subject,
+                  files: filePaths.slice(0, 6),
+                  excerpt: dayLbl + ' ' + clk.hhmm + ' · ' + c.sha.slice(0, 7) + ' ("' + c.subject + '")',
+                  lessonTitle: 'Protect Fridays and weekends with preview deploys and feature flags',
+                  lessonSummary: 'Stage off-hours pushes on Draft PRs with automated smoke tests before merging.',
+                  guardrail: 'Use branch protection and preview environments before Friday merges.',
+                  commands: ['git show --stat ' + c.sha.slice(0, 7)],
+                });
+              }
+            }
+
+            // Wing IX: gran-purga
+            var removedFiles = c.files.filter(function (f) { return f.status === 'removed'; });
+            if ((dels >= 35 && dels > adds * 1.5) || removedFiles.length >= 2) {
+              pushCandidate('gran-purga', {
+                wing: 'gran-purga',
+                severity: 'media',
+                shameScore: 72,
+                title: 'The Great Purge: -' + dels + ' lines erased',
+                curatorNote:
+                  'Sweet catharsis in ' +
+                  c.sha.slice(0, 7) +
+                  ': wiped out ' +
+                  dels +
+                  ' lines in one bold sweep.',
+                repo: rec.repo,
+                sha: c.sha,
+                author: c.author,
+                date: c.date,
+                localTime: (clk && clk.hhmm) || '',
+                subject: c.subject,
+                files: (removedFiles.length ? removedFiles.map(function (f) { return f.path; }) : filePaths).slice(0, 6),
+                excerpt: 'Commit ' + c.sha.slice(0, 7) + ': +' + adds + '/-' + dels + ' lines.',
+                lessonTitle: 'Celebrate clean deletions — with reference checks and smoke tests',
+                lessonSummary: 'Audit callers and run the full test suite right after large cleanups.',
+                guardrail: 'Keep dead-code purges in dedicated cleanup PRs.',
+                commands: ['git show --stat ' + c.sha.slice(0, 7)],
+              });
+            }
+
+            // Wing X: avalancha-deps
+            var lockHits = filePaths.filter(function (p) { return lockRe.test(p); });
+            if (lockHits.length || depSubjRe.test(c.subject)) {
+              pushCandidate('avalancha-deps', {
+                wing: 'avalancha-deps',
+                severity: 'baja',
+                shameScore: 62,
+                title: 'Dependency avalanche in ' + ((lockHits[0] || filePaths[0] || 'dependencies').split('/').pop()),
+                curatorNote:
+                  'A winter snowstorm of lockfile diffs in ' +
+                  c.sha.slice(0, 7) +
+                  (totalLines ? ' (' + totalLines + ' lines churned).' : '.'),
+                repo: rec.repo,
+                sha: c.sha,
+                author: c.author,
+                date: c.date,
+                localTime: (clk && clk.hhmm) || '',
+                subject: c.subject,
+                files: (lockHits.length ? lockHits : filePaths).slice(0, 6),
+                excerpt: 'Commit ' + c.sha.slice(0, 7) + ' ("' + c.subject + '")',
+                lessonTitle: 'Isolate dependency updates and audit lockfile diffs automatically',
+                lessonSummary: 'Keep package bumps in dedicated PRs with automated vulnerability scans.',
+                guardrail: 'Enable Dependabot or Renovate with grouped weekly updates.',
+                commands: ['npm audit --omit=dev'],
+              });
+            }
+
+            // Wing XI: espejismo-docs
+            var isDocs =
+              (filePaths.length > 0 && filePaths.every(function (p) { return docsFileRe.test(p); })) ||
+              (filePaths.length === 0 && docsSubjRe.test(c.subject));
+            if (isDocs) docsCommits.push(c);
+          });
+
+          if (docsCommits.length >= 1) {
+            var docLead = docsCommits[0];
+            pushCandidate('espejismo-docs', {
+              wing: 'espejismo-docs',
+              severity: 'baja',
+              shameScore: 58,
+              title:
+                docsCommits.length >= 2
+                  ? docsCommits.length + ' README & docs polish commits'
+                  : 'README polish: "' + docLead.subject.slice(0, 30) + '"',
+              curatorNote:
+                'Holiday perfectionism in ' +
+                rec.repo +
+                ': polishing README badges and prose until every pixel aligns.',
+              repo: rec.repo,
+              sha: docLead.sha,
+              author: docLead.author,
+              date: docLead.date,
+              localTime: (parseClientLocalClock(docLead.date) || {}).hhmm || '',
+              subject: docLead.subject,
+              files: docLead.files.map(function (f) { return f.path; }).slice(0, 6),
+              excerpt: docsCommits
+                .slice(0, 4)
+                .map(function (x) { return x.sha.slice(0, 7) + ' ' + x.subject; })
+                .join('\n'),
+              lessonTitle: 'Preview Markdown locally and batch micro-documentation edits',
+              lessonSummary: 'Preview README rendering locally and squash minor typo tweaks before pushing.',
+              guardrail: 'Run markdownlint or link checks in CI.',
+              commands: ['git commit --amend --no-edit'],
+            });
+          }
+
+          // Wing XII: reliquia-genesis (top commit-sprint day or earliest inspected commit)
+          var nonMerge = rec.commits.filter(function (c) { return !c.isMerge; });
+          if (nonMerge.length >= 1) {
+            var bestDay = '';
+            var bestDayList = [];
+            Object.keys(byDayCount).forEach(function (dk) {
+              if (byDayCount[dk].length > bestDayList.length) {
+                bestDay = dk;
+                bestDayList = byDayCount[dk];
+              }
+            });
+            var genCommit = bestDayList.length >= 4 ? bestDayList[0] : nonMerge[nonMerge.length - 1];
+            pushCandidate('reliquia-genesis', {
+              wing: 'reliquia-genesis',
+              severity: 'baja',
+              shameScore: bestDayList.length >= 4 ? 64 : 48,
+              title:
+                bestDayList.length >= 4
+                  ? bestDayList.length + '-commit marathon on ' + bestDay
+                  : 'Archive relic: "' + (genCommit.subject || 'Initial commit').slice(0, 32) + '"',
+              curatorNote:
+                bestDayList.length >= 4
+                  ? 'Pure workshop energy: ' + bestDayList.length + ' commits landed in ' + rec.repo + ' on ' + bestDay + '!'
+                  : 'Every codebase has a snow-globe origin story — earliest inspected artifact in ' + rec.repo + '.',
+              repo: rec.repo,
+              sha: genCommit.sha,
+              author: genCommit.author,
+              date: genCommit.date,
+              localTime: (parseClientLocalClock(genCommit.date) || {}).hhmm || '',
+              subject: genCommit.subject || 'Initial commit',
+              files: genCommit.files.map(function (f) { return f.path; }).slice(0, 6),
+              excerpt: genCommit.sha.slice(0, 7) + ' "' + (genCommit.subject || 'Initial commit') + '"',
+              lessonTitle: 'Bookmark project milestones and pace intense commit marathons',
+              lessonSummary: 'Tag key milestones and pause after high-velocity sprints to lock in smoke tests.',
+              guardrail: 'Create annotated Git tags for every shipped milestone.',
+              commands: ['git tag -a v0.1.0 -m "First milestone"'],
+            });
+          }
         });
 
         var sealedEntries = Object.keys(sealedShaSet).map(function (fullSha) {
@@ -2181,10 +2740,7 @@
           return ex;
         });
 
-        var baseWings =
-          (state.demoReport && state.demoReport.wings) ||
-          (state.report && state.report.wings) ||
-          [];
+        var baseWings = FALLBACK_WINGS.slice();
 
         var byWing = {};
         var bySeverity = { critica: 0, alta: 0, media: 0, baja: 0 };
@@ -2307,35 +2863,57 @@
     });
   }
 
-  function openTryGitHubDialog() {
-    var badge = document.getElementById('try-mode-badge');
-    if (badge) {
-      badge.textContent = state.serverLive ? 'SERVER PROXY · READ-ONLY' : 'BROWSER FETCH · READ-ONLY';
+  function focusHeroGitHubScanner() {
+    closeAllDialogs();
+    state.heroCompact = false;
+    renderHeroBar();
+    var inp = document.getElementById('hero-github-input');
+    if (inp) {
+      inp.focus();
+      inp.select();
     }
-    var errEl = document.getElementById('try-github-error');
-    if (errEl) errEl.hidden = true;
-    var stEl = document.getElementById('try-github-status');
-    if (stEl) stEl.hidden = true;
+  }
 
-    openDialogById('try-github-dialog');
-    var inp = document.getElementById('try-github-input');
-    if (inp) { inp.focus(); inp.select(); }
+  function setHeroScanProgress(stepNum, pct, msg) {
+    var stage = document.getElementById('hero-scan-stage');
+    var fill = document.getElementById('hero-scan-fill');
+    var sleigh = document.getElementById('hero-scan-sleigh');
+    var status = document.getElementById('hero-scan-status');
+    if (stage) stage.hidden = !msg;
+    if (fill && typeof pct === 'number') fill.style.width = pct + '%';
+    if (sleigh && typeof pct === 'number') sleigh.style.left = pct + '%';
+    if (status && msg) status.textContent = msg;
+    document.querySelectorAll('[data-scan-step]').forEach(function (el) {
+      var n = Number(el.getAttribute('data-scan-step'));
+      el.classList.toggle('is-active', n === stepNum);
+      el.classList.toggle('is-done', n < stepNum);
+    });
+  }
+
+  function openTryGitHubDialog() {
+    focusHeroGitHubScanner();
   }
 
   function applyCustomGitHubReport(newReport) {
     if (!state.demoReport) {
       state.demoReport = state.report;
-      state.demoOpenedWings = Object.assign({}, state.openedWings);
+      state.demoOpenedSlots = Object.assign({}, state.openedSlots);
     }
     if (state.tourActive) stopTour();
 
     state.report = newReport;
     state.isLiveCustomReport = true;
     state.openedWings = {};
+    state.openedSlots = {};
+    state.sweaterAutoShown = false;
+    state.freshDropAnimation = true;
+    state.heroCompact = true;
     closeDialogById('try-github-dialog');
     renderWorld();
 
-    if (global.MuseoScene) {
+    if (global.MuseoScene && typeof global.MuseoScene.stopScanAnimation === 'function') {
+      global.MuseoScene.stopScanAnimation(true);
+    } else if (global.MuseoScene) {
       global.MuseoScene.triggerTreeBurst();
       global.MuseoScene.triggerShootingStar();
     }
@@ -2343,20 +2921,23 @@
       global.MuseoAudio.playChime();
     }
 
-    var count = (newReport.exhibits || []).length;
-    if (count === 0) {
+    var giftCount = (state.activeGiftSlots || []).length;
+    if (giftCount === 0) {
       showToast('Nice List Saint! 0 naughty commits found for @' + (newReport.owner || 'user'));
       showCuratorBubble(
         'Impressive! @' +
           (newReport.owner || 'user') +
-          ' made Santa\'s Nice List (0 coal commits found). Click UGLY SWEATER to knit your Nice List Saint badge!',
+          " made Santa's Nice List (0 coal commits found). Knit your Nice List Saint sweater below!",
       );
     } else {
-      showToast('Wrapped ' + count + ' real exhibit(s) for @' + (newReport.owner || 'user') + '!');
+      showToast('Wrapped ' + giftCount + ' custom holiday gifts for @' + (newReport.owner || 'user') + '!');
       showCuratorBubble(
-        'Fresh gifts under the tree for @' +
+        giftCount +
+          ' fresh gifts dropped under the tree for @' +
           (newReport.owner || 'user') +
-          '! Unwrap a gift or knit your custom Ugly Git Sweater.',
+          '! Unwrap all ' +
+          giftCount +
+          ' to unlock your custom Ugly Git Sweater!',
       );
     }
   }
@@ -2366,48 +2947,88 @@
     if (state.tourActive) stopTour();
     closeAllDialogs();
     state.report = state.demoReport;
-    state.openedWings = state.demoOpenedWings || readStorage(STORAGE_OPENED, {});
+    state.openedSlots = state.demoOpenedSlots || readStorage(STORAGE_OPENED, {});
+    state.openedWings = {};
     state.isLiveCustomReport = false;
+    state.sweaterAutoShown = false;
+    state.heroCompact = false;
+    state.freshDropAnimation = true;
     renderWorld();
     showToast('Returned to demo museum');
   }
 
   function handleTryGitHubSubmit(rawInput) {
     if (state.tryBusy) return;
-    var statusEl = document.getElementById('try-github-status');
-    var errorEl = document.getElementById('try-github-error');
-    var submitBtn = document.getElementById('try-github-submit');
+    var heroErrEl = document.getElementById('hero-github-error');
+    var heroSubmitBtn = document.getElementById('hero-github-submit');
+    var dlgStatusEl = document.getElementById('try-github-status');
+    var dlgErrorEl = document.getElementById('try-github-error');
+    var dlgSubmitBtn = document.getElementById('try-github-submit');
 
-    function setStatus(msg) {
-      if (!statusEl) return;
-      statusEl.textContent = msg;
-      statusEl.hidden = !msg;
-    }
     function setError(msg) {
-      if (!errorEl) return;
-      errorEl.textContent = msg;
-      errorEl.hidden = !msg;
+      if (heroErrEl) {
+        heroErrEl.textContent = msg;
+        heroErrEl.hidden = !msg;
+      }
+      if (dlgErrorEl) {
+        dlgErrorEl.textContent = msg;
+        dlgErrorEl.hidden = !msg;
+      }
+    }
+
+    function setStatus(msg, stepHint) {
+      var step = stepHint || 2;
+      var pct = step === 1 ? 18 : step === 2 ? 52 : step === 3 ? 78 : 94;
+      setHeroScanProgress(step, pct, msg);
+      if (dlgStatusEl) {
+        dlgStatusEl.textContent = msg;
+        dlgStatusEl.hidden = !msg;
+      }
     }
 
     setError('');
     try {
       parseGitHubInputClient(rawInput);
     } catch (validationErr) {
-      setStatus('');
+      setHeroScanProgress(0, 0, '');
       setError(validationErr.message || 'Invalid GitHub target.');
       return;
     }
 
     state.tryBusy = true;
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'AUDITING…';
+    state.heroCompact = false;
+    renderHeroBar();
+    if (heroSubmitBtn) {
+      heroSubmitBtn.disabled = true;
+      heroSubmitBtn.textContent = 'SCANNING…';
     }
-    setStatus('Starting read-only public GitHub audit…');
+    if (dlgSubmitBtn) {
+      dlgSubmitBtn.disabled = true;
+      dlgSubmitBtn.textContent = 'AUDITING…';
+    }
+    if (global.MuseoScene && typeof global.MuseoScene.startScanAnimation === 'function') {
+      global.MuseoScene.startScanAnimation();
+    }
+    if (global.MuseoAudio && typeof global.MuseoAudio.playChime === 'function') {
+      global.MuseoAudio.playChime();
+    }
+    setStatus('Dispatching Santa\'s Sprite to public GitHub…', 1);
+
+    // Gentle animated step progression while server proxy runs
+    var scanTicker = setInterval(function () {
+      var fill = document.getElementById('hero-scan-fill');
+      var curW = fill ? parseFloat(fill.style.width) || 18 : 18;
+      if (curW < 48) {
+        setHeroScanProgress(2, 48, 'Inspecting commits, local clocks & patterns…');
+      } else if (curW < 76) {
+        setHeroScanProgress(3, 76, 'Sealing Vault secrets & sorting categories…');
+      } else if (curW < 92) {
+        setHeroScanProgress(4, 92, 'Wrapping personalized gifts under the tree…');
+      }
+    }, 900);
 
     var runPromise;
     if (state.serverLive) {
-      setStatus('Scanning public GitHub via museum server…');
       runPromise = fetch('/api/try-github?input=' + encodeURIComponent(rawInput.trim()))
         .then(function (res) {
           return res
@@ -2427,7 +3048,7 @@
         })
         .catch(function (err) {
           if (err && err.noFallback) throw err;
-          setStatus('Server route unavailable — switching to direct public GitHub browser fetch…');
+          setStatus('Switching to direct public GitHub browser fetch…', 2);
           return auditPublicGitHubClient(rawInput.trim(), setStatus);
         });
     } else {
@@ -2436,18 +3057,31 @@
 
     runPromise
       .then(function (report) {
-        setStatus('');
-        applyCustomGitHubReport(report);
+        clearInterval(scanTicker);
+        setHeroScanProgress(4, 100, 'Gifts wrapped! Dropping under the tree…');
+        setTimeout(function () {
+          setHeroScanProgress(0, 0, '');
+          applyCustomGitHubReport(report);
+        }, 320);
       })
       .catch(function (err) {
-        setStatus('');
+        clearInterval(scanTicker);
+        setHeroScanProgress(0, 0, '');
+        if (global.MuseoScene && typeof global.MuseoScene.stopScanAnimation === 'function') {
+          global.MuseoScene.stopScanAnimation(false);
+        }
         setError((err && err.message) || 'Could not audit that GitHub target right now.');
       })
       .finally(function () {
         state.tryBusy = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'AUDIT & WRAP GIFTS';
+        renderHeroBar();
+        if (heroSubmitBtn) {
+          heroSubmitBtn.disabled = false;
+          heroSubmitBtn.textContent = '✦ WRAP MY GIFTS';
+        }
+        if (dlgSubmitBtn) {
+          dlgSubmitBtn.disabled = false;
+          dlgSubmitBtn.textContent = 'AUDIT & WRAP GIFTS';
         }
       });
   }
@@ -2570,21 +3204,19 @@
   // ---------------------------------------------------------------------------
 
   function openSurpriseGift() {
-    var r = state.report;
-    if (!r || !r.exhibits || !r.exhibits.length) return;
-    var wings = (r.wings || []).filter(function (w) { return getExhibitsForWing(w.id).length > 0; });
-    var unopened = wings.filter(function (w) { return !state.openedWings[w.id]; });
-    var pool = unopened.length ? unopened : wings;
+    var slots = state.activeGiftSlots || [];
+    if (!slots.length) return;
+    var unopened = slots.filter(function (s) { return !isSlotOpened(s); });
+    var pool = unopened.length ? unopened : slots;
     var pick = pool[Math.floor(Math.random() * pool.length)];
     if (!pick) return;
-    var btn = document.querySelector('.gift[data-wing="' + pick.id + '"]');
+    var btn = document.querySelector('.gift[data-slot-key="' + pick.key + '"]');
     if (btn && global.MuseoScene) {
       var rect = btn.getBoundingClientRect();
       global.MuseoScene.triggerConfettiAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
     if (global.MuseoAudio) global.MuseoAudio.playChime();
-    var ex = getExhibitsForWing(pick.id)[0];
-    if (ex) openExhibitDialog(ex.id, 'audio');
+    openExhibitDialog(pick.leadExhibit.id, 'audio', pick.key);
   }
 
   function bindGlobalEvents() {
@@ -2662,6 +3294,38 @@
       });
     }
 
+    var heroForm = document.getElementById('hero-github-form');
+    if (heroForm) {
+      heroForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var inp = document.getElementById('hero-github-input');
+        handleTryGitHubSubmit(inp ? inp.value : '');
+      });
+    }
+
+    document.querySelectorAll('[data-hero-sample]').forEach(function (sampleBtn) {
+      sampleBtn.addEventListener('click', function () {
+        var val = sampleBtn.getAttribute('data-hero-sample') || '';
+        var inp = document.getElementById('hero-github-input');
+        if (inp) inp.value = val;
+        if (val) handleTryGitHubSubmit(val);
+      });
+    });
+
+    var heroCollapse = document.getElementById('btn-hero-collapse');
+    if (heroCollapse) {
+      heroCollapse.addEventListener('click', function () {
+        state.heroCompact = true;
+        renderHeroBar();
+      });
+    }
+
+    var heroExpand = document.getElementById('btn-hero-expand');
+    if (heroExpand) heroExpand.addEventListener('click', focusHeroGitHubScanner);
+
+    var heroDemo = document.getElementById('btn-hero-demo');
+    if (heroDemo) heroDemo.addEventListener('click', restoreDemoReport);
+
     var tryForm = document.getElementById('try-github-form');
     if (tryForm) {
       tryForm.addEventListener('submit', function (ev) {
@@ -2709,8 +3373,10 @@
       });
       dlg.addEventListener('close', function () {
         if (dlg.id === 'exhibit-dialog' && !dlg.open) {
+          var wasOpen = Boolean(state.openExhibitId);
           state.openExhibitId = null;
           if (global.MuseoScene) global.MuseoScene.stopDioramaLoop();
+          if (wasOpen) maybeTriggerSweaterAutoReveal();
         }
       });
     });
@@ -2773,14 +3439,11 @@
         else if (ev.key === 'ArrowRight') stepDialogExhibit(1);
         return;
       }
-      if (/^[1-6]$/.test(ev.key) && state.report && state.report.wings) {
-        var wing = state.report.wings[Number(ev.key) - 1];
-        if (wing) {
-          var list = getExhibitsForWing(wing.id);
-          if (list.length) {
-            if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
-            openExhibitDialog(list[0].id, 'audio');
-          }
+      if (/^[1-6]$/.test(ev.key) && state.activeGiftSlots && state.activeGiftSlots.length) {
+        var slot = state.activeGiftSlots[Number(ev.key) - 1];
+        if (slot && slot.leadExhibit) {
+          if (global.MuseoScene) global.MuseoScene.triggerTreeBurst();
+          openExhibitDialog(slot.leadExhibit.id, 'audio', slot.key);
         }
       }
     });
@@ -2798,7 +3461,8 @@
 
   function boot() {
     state.absolvedMap = readStorage(STORAGE_ABSOLVED, {});
-    state.openedWings = readStorage(STORAGE_OPENED, {});
+    state.openedSlots = readStorage(STORAGE_OPENED, {});
+    state.openedWings = {};
     state.quizMap = readStorage(STORAGE_QUIZ, {});
 
     var canvasEl = document.getElementById('hall-canvas');

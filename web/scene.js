@@ -28,6 +28,8 @@
   var particles = [];
   var shootingStars = [];
   var treePulse = 0;
+  var scanActive = false;
+  var scanElapsed = 0;
   var rafId = 0;
   var timeSec = 0;
   var lastTs = 0;
@@ -382,22 +384,105 @@
     spawnSparkles(pt.x, pt.y, 26, ['#ffd25a', '#ff645e', '#6df0c8', '#fff5cc', '#c78cff']);
   }
 
+  function startScanAnimation() {
+    scanActive = true;
+    scanElapsed = 0;
+    treePulse = 0.8;
+    triggerShootingStar(W * 0.86, 36);
+  }
+
+  function stopScanAnimation(success) {
+    scanActive = false;
+    if (success) {
+      triggerTreeBurst();
+      spawnSparkles(center - 62, 232, 20, ['#ffd25a', '#ff645e', '#6df0c8', '#fff5cc']);
+      spawnSparkles(center + 62, 232, 20, ['#ffd25a', '#c78cff', '#6df0c8', '#fff5cc']);
+      triggerShootingStar(W * 0.82, 32);
+    }
+  }
+
+  function triggerCelebration() {
+    triggerTreeBurst();
+    spawnSparkles(center - 80, 190, 26, ['#ffd25a', '#ff645e', '#6df0c8', '#fff5cc', '#e6a0ff']);
+    spawnSparkles(center + 80, 190, 26, ['#ffd25a', '#ff645e', '#6df0c8', '#fff5cc', '#e6a0ff']);
+    spawnSparkles(center, 224, 30, ['#fff8c4', '#ffd25a', '#ff7c75', '#8ef0cf']);
+    triggerShootingStar(W * 0.85, 30);
+    triggerShootingStar(W * 0.65, 48);
+  }
+
+  function drawPixelSleigh(ctx, sx, sy) {
+    var x = Math.round(sx);
+    var y = Math.round(sy);
+    glow(ctx, x + 8, y + 3, 18, '#ffd25a55');
+    box(ctx, x - 20, y + 1, 5, 3, '#f7d59c');
+    box(ctx, x - 22, y - 1, 2, 2, '#ff5f5a');
+    box(ctx, x - 11, y + 2, 5, 3, '#f7d59c');
+    box(ctx, x - 15, y + 2, 16, 1, '#ffd25a');
+    box(ctx, x, y, 12, 5, '#d93848');
+    box(ctx, x + 2, y - 2, 4, 2, '#fff5d4');
+    box(ctx, x + 7, y - 2, 4, 2, '#2aa87c');
+    box(ctx, x - 1, y + 5, 14, 1, '#ffd25a');
+    box(ctx, x - 2, y + 4, 2, 1, '#ffd25a');
+  }
+
   function renderFx(dt) {
     if (!fxPen || !fxCanvas) return;
     fxPen.clearRect(0, 0, W, H);
 
-    // 1. Gentle twinkling tree fairy lights + dynamic star pulse
+    // 1. Gentle twinkling tree fairy lights + dynamic star pulse (or lively scan wave!)
     if (treePulse > 0) treePulse = Math.max(0, treePulse - dt * 1.4);
-    var starRadius = 26 + absolvedRatio * 20 + treePulse * 26 + Math.sin(timeSec * 2.4) * 4;
-    glow(fxPen, center, 86, starRadius, '#ffe278' + (treePulse > 0.05 ? 'bb' : '66'));
+    var scanBoost = scanActive ? 0.55 : 0;
+    var starRadius =
+      26 +
+      absolvedRatio * 20 +
+      (treePulse + scanBoost) * 26 +
+      Math.sin(timeSec * (scanActive ? 7.5 : 2.4)) * (scanActive ? 8 : 4);
+    glow(fxPen, center, 86, starRadius, '#ffe278' + (treePulse > 0.05 || scanActive ? 'cc' : '66'));
 
     for (var i = 0; i < fairyLights.length; i += 1) {
       var bulb = fairyLights[i];
-      var wave = 0.5 + 0.5 * Math.sin(timeSec * 2.6 + bulb.phase);
-      if (wave > 0.45 || treePulse > 0.2) {
-        var alphaHex = wave > 0.8 || treePulse > 0.2 ? 'cc' : '70';
-        glow(fxPen, bulb.x, bulb.y, 6 + wave * 3 + treePulse * 4, bulb.color + alphaHex);
+      var wave = 0.5 + 0.5 * Math.sin(timeSec * (scanActive ? 8.0 : 2.6) + bulb.phase);
+      if (wave > 0.45 || treePulse > 0.2 || scanActive) {
+        var alphaHex = wave > 0.72 || treePulse > 0.2 ? 'd4' : '70';
+        glow(fxPen, bulb.x, bulb.y, 6 + wave * 3 + (treePulse + scanBoost) * 4, bulb.color + alphaHex);
         box(fxPen, bulb.x - 1, bulb.y - 1, 2, 2, '#fffbe0');
+      }
+    }
+
+    // 1b. Active GitHub Scan Magic: Santa's sleigh + spiraling golden sparkles up the tree!
+    if (scanActive && !reducedMotion) {
+      scanElapsed += dt;
+      var sleighProgress = (scanElapsed * 0.28) % 1.25;
+      var sleighX = W + 24 - sleighProgress * (W + 72);
+      var sleighY = 38 + Math.sin(scanElapsed * 3.2) * 7;
+      drawPixelSleigh(fxPen, sleighX, sleighY);
+
+      if (Math.random() < dt * 26) {
+        particles.push({
+          x: sleighX + 12,
+          y: sleighY + 3,
+          vx: 14 + Math.random() * 18,
+          vy: (Math.random() - 0.5) * 14,
+          gravity: 16,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          size: Math.random() < 0.5 ? 2 : 1,
+          color: Math.random() < 0.5 ? '#ffe78a' : '#ff9da8',
+        });
+      }
+
+      var orbitT = scanElapsed * 3.4;
+      for (var orb = 0; orb < 2; orb += 1) {
+        var frac = (scanElapsed * 0.55 + orb * 0.5) % 1;
+        var oy = 224 - frac * 136;
+        var orad = (1 - frac * 0.85) * 58;
+        var ox = center + Math.cos(orbitT + orb * Math.PI) * orad;
+        glow(fxPen, ox, oy, 8, '#ffe07d99');
+        box(fxPen, ox, oy, 2, 2, '#fffbe0');
+      }
+
+      if (Math.random() < dt * 1.4 && shootingStars.length < 3) {
+        triggerShootingStar();
       }
     }
 
@@ -678,6 +763,105 @@
       box(ctx, 52, 50, 4, 12, '#ffd264');
       box(ctx, 160, 68, 32, 4, '#99f0da');
       box(ctx, 184, 64, 4, 12, '#99f0da');
+    } else if (wingId === 'mensaje-criptico') {
+      var floatY = Math.round(Math.sin(t * 2.4) * 3);
+      var msgs = ['"update"', '"wip"', '"stuff"', '"..."'];
+      var shown = msgs[Math.floor(t * 1.2) % msgs.length];
+      box(ctx, 64, 24 + floatY, 112, 46, '#2e214a');
+      box(ctx, 66, 22 + floatY, 108, 4, '#ffd262');
+      box(ctx, 68, 28 + floatY, 104, 38, '#19102e');
+      box(ctx, 112, 70 + floatY, 14, 8, '#2e214a');
+      box(ctx, 116, 78 + floatY, 8, 6, '#ffd262');
+      ctx.fillStyle = '#ffe596';
+      ctx.font = 'bold 14px Consolas, monospace';
+      ctx.fillText(shown, 84, 52 + floatY);
+      var q1 = Math.round(Math.sin(t * 3) * 4);
+      ctx.fillStyle = '#8ef0cf';
+      ctx.font = 'bold 12px Consolas, monospace';
+      ctx.fillText('?', 46, 46 + q1);
+      ctx.fillText('?', 186, 56 - q1);
+    } else if (wingId === 'fin-de-semana') {
+      box(ctx, 68, 26, 76, 66, '#fff2d4');
+      box(ctx, 68, 26, 76, 18, '#c93848');
+      box(ctx, 82, 20, 6, 10, '#ffd262');
+      box(ctx, 124, 20, 6, 10, '#ffd262');
+      ctx.fillStyle = '#fff8dc';
+      ctx.font = 'bold 9px Consolas, monospace';
+      ctx.fillText('FRI 18:00', 80, 38);
+      ctx.fillStyle = '#241335';
+      ctx.font = 'bold 20px Consolas, monospace';
+      ctx.fillText('SHIP!', 76, 68);
+      ctx.fillStyle = '#a83446';
+      ctx.font = 'bold 8px Consolas, monospace';
+      ctx.fillText('WEEKEND', 86, 84);
+      var ry = 66 - Math.round((t * 18) % 44);
+      box(ctx, 166, ry, 12, 18, '#f0e8ff');
+      box(ctx, 168, ry - 4, 8, 4, '#ff655c');
+      box(ctx, 163, ry + 12, 3, 6, '#ff655c');
+      box(ctx, 178, ry + 12, 3, 6, '#ff655c');
+      box(ctx, 169, ry + 4, 6, 6, '#6fd8f0');
+      box(ctx, 169, ry + 18, 6, 5 + Math.round(Math.sin(t * 14) * 2), '#ffd262');
+    } else if (wingId === 'gran-purga') {
+      box(ctx, 82, 46, 76, 46, '#2b2447');
+      box(ctx, 80, 44, 80, 6, '#ff6a64');
+      box(ctx, 90, 56, 60, 8, '#120b20');
+      ctx.fillStyle = '#ff8b85';
+      ctx.font = 'bold 10px Consolas, monospace';
+      ctx.fillText('-LINES', 96, 82);
+      for (var strip = 0; strip < 5; strip += 1) {
+        var fall = Math.round((t * 28 + strip * 9) % 34);
+        box(ctx, 90 + strip * 12, 16 + fall, 8, 10, strip % 2 ? '#ff6a64' : '#ff9d98');
+      }
+      var sy = Math.round(Math.sin(t * 3.5) * 4);
+      box(ctx, 54, 52 + sy, 4, 4, '#8ef0cf');
+      box(ctx, 180, 44 - sy, 4, 4, '#ffd262');
+    } else if (wingId === 'avalancha-deps') {
+      var drop = Math.round(Math.abs(Math.sin(t * 2.4)) * 8);
+      box(ctx, 86, 74, 24, 18, '#2b7a6c');
+      box(ctx, 114, 74, 24, 18, '#3b528c');
+      box(ctx, 142, 74, 18, 18, '#7d3f6b');
+      box(ctx, 74, 24 + drop, 92, 44, '#c78836');
+      box(ctx, 74, 24 + drop, 92, 4, '#ffe594');
+      box(ctx, 78, 30 + drop, 84, 34, '#8f5920');
+      ctx.fillStyle = '#fff5d4';
+      ctx.font = 'bold 11px Consolas, monospace';
+      ctx.fillText('LOCK.JSON', 88, 50 + drop);
+      ctx.fillStyle = '#ffe594';
+      ctx.font = 'bold 8px Consolas, monospace';
+      ctx.fillText('+3,420 LINES', 88, 60 + drop);
+    } else if (wingId === 'espejismo-docs') {
+      box(ctx, 74, 22, 92, 70, '#fff3d4');
+      box(ctx, 74, 22, 92, 12, '#2a5f6b');
+      ctx.fillStyle = '#fff8e2';
+      ctx.font = 'bold 8px Consolas, monospace';
+      ctx.fillText('README.md', 92, 31);
+      var badgeBlink = Math.floor(t * 2.5) % 2 === 0;
+      box(ctx, 82, 40, 32, 8, badgeBlink ? '#2ba87c' : '#ffd262');
+      box(ctx, 118, 40, 38, 8, badgeBlink ? '#c93848' : '#6fd8f0');
+      for (var row = 0; row < 4; row += 1) {
+        box(ctx, 82, 54 + row * 8, 66 - (row % 2) * 14, 3, '#6b557a');
+      }
+      var qx = 154 + Math.round(Math.sin(t * 5) * 4);
+      var qy = 54 + Math.round(Math.cos(t * 5) * 3);
+      box(ctx, qx, qy, 18, 4, '#ffd262');
+      box(ctx, qx + 12, qy - 6, 10, 6, '#fff8dc');
+    } else if (wingId === 'reliquia-genesis') {
+      glow(ctx, 120, 56, 44, '#ffd26255');
+      disc(ctx, 120, 54, 30, '#2a406e');
+      disc(ctx, 120, 54, 27, '#19274a');
+      for (var sp = 0; sp < 8; sp += 1) {
+        var sx = 100 + ((sp * 11) % 40);
+        var sy2 = 34 + Math.round((t * 14 + sp * 7) % 36);
+        box(ctx, sx, sy2, 2, 2, '#fff8dc');
+      }
+      var pulse = Math.sin(t * 4) > 0 ? '#fff9c4' : '#ffd262';
+      box(ctx, 118, 40, 4, 12, pulse);
+      box(ctx, 114, 44, 12, 4, pulse);
+      ctx.fillStyle = '#8ef0cf';
+      ctx.font = 'bold 9px Consolas, monospace';
+      ctx.fillText('GENESIS', 100, 68);
+      box(ctx, 94, 80, 52, 12, '#8c5a2b');
+      box(ctx, 98, 82, 44, 3, '#ffd262');
     } else {
       // Vault door with animated laser scan & pulsing alarm
       box(ctx, 76, 18, 88, 76, '#3b202d');
@@ -798,6 +982,9 @@
     triggerTreeBurst: triggerTreeBurst,
     triggerShootingStar: triggerShootingStar,
     triggerConfettiAt: triggerConfettiAt,
+    startScanAnimation: startScanAnimation,
+    stopScanAnimation: stopScanAnimation,
+    triggerCelebration: triggerCelebration,
     spawnPointerSparkle: function (clientX, clientY) {
       if (reducedMotion) return;
       var pt = toSceneCoords(clientX, clientY);

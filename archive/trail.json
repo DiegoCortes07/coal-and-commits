@@ -1,16 +1,16 @@
 {
   "museum": "Coal & Commits",
   "version": 1,
-  "generatedAt": "2026-12-30T23:38:30.648Z",
+  "generatedAt": "2026-12-31T00:05:07.302Z",
   "source": "demo",
   "owner": "diego-dev",
-  "receiptSha256": "52d075ecf728f99bdabdd87aaca5e97fec2457180e02dfb263cfa6675185522b",
+  "receiptSha256": "7c0da0131f55e8be8d210d795a919adb3f1818c722ea10947914104c5b5448cc",
   "boxArchive": {
     "archived": false,
     "fileId": null,
-    "filename": "museo-dossier-2026-12-30-6baaa318.json",
-    "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78",
-    "archivedAt": "2026-12-30T23:38:40.026Z"
+    "filename": "museo-dossier-2026-12-31-78def932.json",
+    "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944",
+    "archivedAt": "2026-12-31T00:05:19.216Z"
   },
   "rounds": [
     {
@@ -20,38 +20,38 @@
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 9,
-      "newExhibits": 4,
+      "newExhibits": 7,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 4,
+      "totalExhibitsAfter": 7,
       "connectorsUsed": [
         "local-git-replay"
       ],
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-ea3f7ce9.json",
-        "sha256": "ea3f7ce928adafb2d63b4146e6a26b8c514a056b8d8b0cb05b7ce61ff0043075"
+        "filename": "museo-dossier-2026-12-31-011e9163.json",
+        "sha256": "011e9163fb6cd5ad16b5bacbb5fa4c6b90757daac305040d5df88751dbabde80"
       },
       "note": "Round #1 (reproducible demo): forensic audit of diego-dev/checkout-legacy with 4 wings detected and secrets redacted at ingestion."
     },
     {
       "roundId": "round-002",
       "roundNumber": 2,
-      "timestamp": "2026-12-30T23:38:30.648Z",
+      "timestamp": "2026-12-31T00:05:07.302Z",
       "source": "demo",
       "reposInspected": 1,
       "commitsAudited": 6,
-      "newExhibits": 4,
+      "newExhibits": 6,
       "alreadyCatalogued": 0,
-      "totalExhibitsAfter": 8,
+      "totalExhibitsAfter": 13,
       "connectorsUsed": [
         "local-git-replay"
       ],
       "boxArchive": {
         "archived": false,
         "fileId": null,
-        "filename": "museo-dossier-2026-12-30-6baaa318.json",
-        "sha256": "6baaa3180e1c7d153ba5c7e4d4e5954c101fb29e541f63a744fa31e4a69a9f78"
+        "filename": "museo-dossier-2026-12-31-78def932.json",
+        "sha256": "78def9328c16470faaac06db80d623ea74baa20cbd202dbe665e693308dd6944"
       },
       "note": "Round #2 (reproducible demo): added diego-dev/holiday-landing, completing all 6 Coal & Commits wings."
     }
@@ -128,13 +128,63 @@
       "redacted": false
     },
     {
-      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
+      "id": "mensaje-criptico--diego-dev-checkout-legacy--cc2df7b-cryptic",
       "catalogNumber": "CAT-08",
+      "wing": "mensaje-criptico",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "cc2df7ba0c6f2d93dbf7d1807324fe197e16457e",
+      "date": "2026-10-14T19:22:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "mensaje-criptico--diego-dev-checkout-legacy--85e1331-cryptic",
+      "catalogNumber": "CAT-09",
+      "wing": "mensaje-criptico",
+      "severity": "alta",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "85e133151f1a2d122e82e31dd53799b37ae789e9",
+      "date": "2026-10-21T16:04:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "archivo-inmortal--diego-dev-holiday-landing--bb74854-proposal-final-final-v2-",
+      "catalogNumber": "CAT-10",
       "wing": "archivo-inmortal",
       "severity": "media",
       "repo": "diego-dev/holiday-landing",
       "sha": "bb748549112cb65cc6bccd54880cc3cd2628685e",
       "date": "2026-12-09T18:45:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "fin-de-semana--diego-dev-holiday-landing--fb970fa-weekend",
+      "catalogNumber": "CAT-11",
+      "wing": "fin-de-semana",
+      "severity": "media",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "fb970faad0d04f5c80994a6f758f62e363ba56e4",
+      "date": "2026-12-19T02:18:40-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diego-dev-checkout-legacy--09da2b5-sprint-5",
+      "catalogNumber": "CAT-12",
+      "wing": "reliquia-genesis",
+      "severity": "baja",
+      "repo": "diego-dev/checkout-legacy",
+      "sha": "09da2b5d0f1c27dc0560f4e1e74632792e722294",
+      "date": "2026-10-21T16:25:00-03:00",
+      "redacted": false
+    },
+    {
+      "id": "reliquia-genesis--diego-dev-holiday-landing--193dc89-genesis",
+      "catalogNumber": "CAT-13",
+      "wing": "reliquia-genesis",
+      "severity": "baja",
+      "repo": "diego-dev/holiday-landing",
+      "sha": "193dc89f67913bd7b229363aee05bccf73272f35",
+      "date": "2026-12-01T11:30:00-03:00",
       "redacted": false
     }
   ]

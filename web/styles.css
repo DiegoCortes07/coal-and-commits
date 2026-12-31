@@ -254,14 +254,14 @@ button {
 .world h1 {
   position: absolute;
   z-index: 3;
-  top: 8.4%;
+  top: 6.4%;
   width: 100%;
   line-height: 0;
   pointer-events: none;
 }
 
 #marquee {
-  width: min(76cqh, 88vw);
+  width: min(68cqh, 84vw);
   height: auto;
   filter: drop-shadow(0 4px #6b1432) drop-shadow(0 0 20px #ffdc6a66);
 }
@@ -275,32 +275,322 @@ button {
   text-shadow: 0 2px #150824;
 }
 
-.intro-line {
-  top: min(18%, calc(11cqh + 8.4vw));
-  font-size: clamp(13px, min(2.05cqh, 3.8vw), 20px);
-  font-weight: 600;
-  color: #fff3da;
-  padding: 0 16px;
-  pointer-events: none;
-}
+/* ==========================================================================
+   HERO NORTH POLE GITHUB SCANNER (CENTERPIECE ABOVE THE TREE)
+   ========================================================================== */
 
-/* «While You Slept» Overnight Agent Dispatch Ribbon */
-.overnight-ribbon {
+.hero-github-bar {
   position: absolute;
-  z-index: 5;
-  top: min(22.6%, calc(14.5cqh + 8.4vw));
+  z-index: 6;
+  top: min(14.8%, calc(8.4cqh + 7.2vw));
   left: 50%;
   transform: translateX(-50%);
-  max-width: min(780px, 92vw);
-  padding: 5px 14px;
+  width: min(650px, 92vw);
+  text-align: left;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-expanded {
+  padding: 10px 12px 9px;
+  background: linear-gradient(160deg, rgba(31, 14, 52, 0.92), rgba(18, 8, 34, 0.94));
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 3px #120624,
+    0 12px 30px rgba(8, 2, 20, 0.72),
+    inset 0 1px 0 rgba(255, 245, 200, 0.28);
+}
+
+.hero-github-bar.is-scanning .hero-expanded {
+  border-color: #ffe99e;
+  box-shadow:
+    0 0 0 3px #120624,
+    0 0 28px rgba(255, 218, 122, 0.42),
+    0 12px 30px rgba(8, 2, 20, 0.78);
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.hero-eyebrow {
+  font: bold clamp(9.5px, 1.2cqh, 11.5px)/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  color: #ffe9b3;
+}
+
+.hero-eyebrow b {
+  color: var(--gold);
+}
+
+.hero-mini-toggle {
+  padding: 1px 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 218, 122, 0.35);
+  color: #f0daf8;
+  font: bold 12px/1.2 var(--mono);
+}
+
+.hero-mini-toggle:hover {
+  background: var(--gold);
+  color: #1f0e2c;
+}
+
+.hero-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-input-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.hero-gh-icon {
+  display: grid;
+  place-items: center;
+  padding: 0 9px;
+  background: #10071f;
+  border: 1px solid rgba(255, 218, 122, 0.42);
+  color: var(--gold);
+  font: bold 14px var(--mono);
+  flex-shrink: 0;
+}
+
+.hero-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 11px;
+  background: #0e061c;
+  border: 1px solid rgba(255, 218, 122, 0.55);
+  color: #fff7e8;
+  font: 13px/1.3 var(--mono);
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hero-field::placeholder {
+  color: #a48fbc;
+}
+
+.hero-field:focus {
+  border-color: #fff1b8;
+  box-shadow: 0 0 0 2px rgba(255, 218, 122, 0.25);
+}
+
+.hero-submit-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #ffe28a, #f2b84b);
+  border: 2px solid #fff3c4;
+  box-shadow: 0 3px 0 #7a4614;
+  color: #210d2e;
+  font: bold clamp(10.5px, 1.35cqh, 12.5px)/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.hero-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 0 #7a4614, 0 0 16px rgba(255, 218, 122, 0.5);
+}
+
+.hero-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.hero-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-samples {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.hero-samples-lbl {
+  font: bold 10px var(--mono);
+  color: #cbb8df;
+  letter-spacing: 0.06em;
+}
+
+.hero-chip {
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 224, 170, 0.26);
+  color: #f3e4ff;
+  font: bold 10.5px var(--mono);
+}
+
+.hero-chip:hover {
+  background: rgba(255, 218, 122, 0.22);
+  border-color: var(--gold);
+  color: #fff6d6;
+}
+
+.hero-trust {
+  font: 10px var(--mono);
+  color: var(--mint);
+  letter-spacing: 0.03em;
+}
+
+/* Live Animated Sleigh Scan Stage */
+.hero-scan-stage {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #10071f;
+  border: 1px solid rgba(255, 218, 122, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.scan-track {
+  position: relative;
+  height: 10px;
+  background: #1d1033;
+  border: 1px solid #593e75;
+  overflow: hidden;
+}
+
+.scan-fill {
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, #c93848, #ffda7a, #8ef0cf);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scan-sleigh {
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  transform: translate(-50%, -50%);
+  color: #fff7cf;
+  font: bold 11px var(--mono);
+  text-shadow: 0 0 8px #ffda7a;
+  transition: left 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scan-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scan-status-text {
+  font: bold 11px/1.35 var(--mono);
+  color: #ffeec2;
+}
+
+.scan-steps {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.scan-step {
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #4d3566;
+  color: #9e8ab8;
+  font: bold 9.5px var(--mono);
+}
+
+.scan-step.is-active {
+  background: rgba(255, 218, 122, 0.22);
+  border-color: var(--gold);
+  color: #fff5cc;
+}
+
+.scan-step.is-done {
+  background: rgba(142, 240, 207, 0.16);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.hero-error {
+  margin-top: 7px;
+  padding: 7px 10px;
+  background: #421623;
+  border: 1px solid var(--coral);
+  color: #ffd6d0;
+  font: bold 11px/1.4 var(--mono);
+}
+
+/* Compact Post-Scan Bar */
+.hero-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
-  background: rgba(23, 12, 40, 0.82);
-  border: 1px solid rgba(255, 218, 122, 0.45);
-  box-shadow: 0 4px 16px rgba(10, 4, 22, 0.65);
+  padding: 6px 12px;
+  background: rgba(24, 11, 42, 0.88);
+  border: 2px solid rgba(255, 218, 122, 0.65);
+  box-shadow: 0 6px 20px rgba(8, 2, 20, 0.65);
+}
+
+.hero-compact-text {
+  font: bold clamp(10.5px, 1.35cqh, 12.5px) var(--mono);
+  color: #ffeeb8;
+  letter-spacing: 0.04em;
+}
+
+.hero-compact-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-compact-btn {
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 224, 170, 0.4);
   color: #f7e6ff;
-  font: bold clamp(10px, 1.32cqh, 12px)/1.35 var(--mono);
+  font: bold 10.5px var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.hero-compact-btn.is-gold {
+  background: var(--gold);
+  border-color: #fff3c4;
+  color: #210d2e;
+}
+
+.hero-compact-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* «While You Slept» Overnight Agent Dispatch Strip (nested cleanly below hero bar) */
+.overnight-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px auto 0;
+  padding: 4px 12px;
+  background: rgba(23, 12, 40, 0.78);
+  border: 1px solid rgba(255, 218, 122, 0.36);
+  box-shadow: 0 4px 14px rgba(10, 4, 22, 0.55);
+  color: #f7e6ff;
+  font: bold clamp(9.5px, 1.2cqh, 11.5px)/1.3 var(--mono);
   letter-spacing: 0.04em;
   white-space: nowrap;
   overflow: hidden;
@@ -312,7 +602,7 @@ button {
   background: rgba(39, 21, 66, 0.94);
   border-color: var(--gold);
   color: #fff6dc;
-  transform: translate(-50%, -1px);
+  transform: translateY(-1px);
 }
 
 .overnight-ribbon b {
@@ -329,7 +619,7 @@ button {
 .curator-bubble {
   position: absolute;
   z-index: 8;
-  top: min(29%, calc(19.5cqh + 8.4vw));
+  top: 47%;
   left: 50%;
   transform: translateX(-50%);
   max-width: min(520px, 88vw);
@@ -394,7 +684,7 @@ button {
 }
 
 /* ==========================================================================
-   6 WRAPPED PIXEL-ART CHRISTMAS GIFTS (WITH SMOOTH ANIMATIONS!)
+   DYNAMIC WRAPPED PIXEL-ART CHRISTMAS GIFTS (CENTERED, ZERO DEAD BOXES!)
    ========================================================================== */
 
 .gifts {
@@ -402,21 +692,24 @@ button {
   z-index: 4;
   width: min(104cqh, 94vw);
   max-width: 980px;
-  top: 63.8%;
+  top: 63.4%;
   left: 50%;
   transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(6px, 1.5vw, 18px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(8px, 1.8vw, 22px);
 }
 
 .gift {
   position: relative;
+  flex: 0 1 146px;
+  min-width: 0;
   border: 0;
   padding: 0;
   background: none;
-  color: #e6524b;
+  color: var(--gift-color, #e6524b);
   filter: drop-shadow(0 6px 1px #170a2b78);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -427,12 +720,30 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .gift {
     animation: giftEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(var(--i, 0) * 65ms);
+    animation-delay: calc(var(--i, 0) * 75ms);
+  }
+  .gift.is-fresh-drop {
+    animation: giftFreshDrop 640ms cubic-bezier(0.18, 0.89, 0.32, 1.28) backwards;
+    animation-delay: calc(var(--i, 0) * 95ms);
   }
   @keyframes giftEnter {
     from {
       opacity: 0;
       transform: translateY(18px) scale(0.92);
+    }
+  }
+  @keyframes giftFreshDrop {
+    0% {
+      opacity: 0;
+      transform: translateY(-56px) scale(0.72) rotate(-6deg);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(6px) scale(1.06) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
     }
   }
   .gift:not(.opened):hover svg,
@@ -448,12 +759,22 @@ button {
 }
 
 /* Natural hand-placed stagger beneath the Christmas tree */
-.gift:nth-child(1) { color: #e4544c; margin-top: 0.6cqh; }
-.gift:nth-child(2) { color: #26a8c9; margin-top: 2.5cqh; }
-.gift:nth-child(3) { color: #2da677; margin-top: 3.4cqh; }
-.gift:nth-child(4) { color: #b774e8; margin-top: 3.1cqh; }
-.gift:nth-child(5) { color: #e68c3a; margin-top: 2.0cqh; }
-.gift:nth-child(6) { color: #c93b47; margin-top: 0.5cqh; }
+.gift:nth-child(1) { margin-top: 0.6cqh; }
+.gift:nth-child(2) { margin-top: 2.3cqh; }
+.gift:nth-child(3) { margin-top: 3.1cqh; }
+.gift:nth-child(4) { margin-top: 2.8cqh; }
+.gift:nth-child(5) { margin-top: 1.9cqh; }
+.gift:nth-child(6) { margin-top: 0.5cqh; }
+
+.gifts-empty-card {
+  padding: 12px 18px;
+  background: rgba(24, 11, 42, 0.9);
+  border: 2px solid var(--mint);
+  color: #e6fff5;
+  font: bold 12.5px/1.5 var(--mono);
+  text-align: center;
+  max-width: 440px;
+}
 
 .gift svg {
   display: block;
@@ -586,6 +907,58 @@ button {
   border-color: rgba(255, 218, 122, 0.72);
   color: #ffecad;
   box-shadow: 0 0 14px rgba(255, 218, 122, 0.18);
+}
+
+.demo-note button.is-unlocked {
+  background: linear-gradient(180deg, #ffe28a, #f2b84b);
+  border-color: #fff6c8;
+  color: #210d2e;
+  box-shadow: 0 0 18px rgba(255, 218, 122, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-note button.is-unlocked {
+    animation: sweaterPulse 1.7s ease-in-out infinite;
+  }
+  @keyframes sweaterPulse {
+    0%, 100% { box-shadow: 0 0 14px rgba(255, 218, 122, 0.5); }
+    50% { box-shadow: 0 0 26px rgba(255, 218, 122, 0.92); }
+  }
+}
+
+.sweater-finale-btn {
+  background: linear-gradient(180deg, #ffe28a, #f2b84b) !important;
+  border-color: #fff3c4 !important;
+  color: #210d2e !important;
+  font-weight: bold !important;
+  box-shadow: 0 0 14px rgba(255, 218, 122, 0.45);
+}
+
+.sweater-unlock-banner {
+  padding: 9px 12px;
+  background: linear-gradient(90deg, #9f1f42, #c93848, #9f1f42);
+  border: 2px solid var(--gold);
+  color: #fff8d6;
+  font: bold 12px/1.35 var(--mono);
+  letter-spacing: 0.05em;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(255, 218, 122, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweater-canvas-wrap.is-knitting #sweater-canvas {
+    animation: knitReveal 820ms steps(18, end);
+  }
+  @keyframes knitReveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+      filter: brightness(1.3);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      filter: brightness(1);
+    }
+  }
 }
 
 .demo-note button:hover,
@@ -1731,16 +2104,31 @@ dialog.sweater-dialog {
 
 @media (max-width: 860px) {
   .inside { grid-template-columns: 1fr; }
+  .hero-github-bar {
+    top: 13%;
+    width: 94vw;
+  }
+  .hero-input-wrap {
+    flex-wrap: wrap;
+  }
+  .hero-gh-icon {
+    display: none;
+  }
+  .hero-submit-btn {
+    width: 100%;
+  }
   .overnight-ribbon {
-    top: min(23.5%, calc(15cqh + 8.4vw));
-    max-width: 94vw;
+    max-width: 100%;
     padding: 4px 10px;
-    font-size: 10px;
+    font-size: 9.5px;
   }
   .gifts {
-    top: 54%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 12px;
+    top: 56%;
+    flex-wrap: wrap;
+    gap: 14px 10px;
+  }
+  .gift {
+    flex: 0 1 28%;
   }
   .gift:nth-child(n) { margin-top: 0; }
   .gift-peek { display: none !important; }

@@ -105,19 +105,81 @@
       <h1 aria-label="Coal and Commits">
         <canvas id="marquee" width="220" height="18" aria-hidden="true"></canvas>
       </h1>
-      <p id="intro-line" class="intro-line">
-        Unwrap your naughtiest GitHub commits under the tree.
-      </p>
 
-      <!-- «While You Slept» Overnight Agent Dispatch Ribbon -->
-      <button
-        id="overnight-dispatch"
-        type="button"
-        class="overnight-ribbon"
-        hidden
-        aria-haspopup="dialog"
-        title="Click to inspect Sprite overnight dispatch and nightly rounds"
-      ></button>
+      <!-- HERO CENTERPIECE: North Pole Public GitHub Scanner -->
+      <section id="hero-github-bar" class="hero-github-bar" aria-label="Audit your public GitHub">
+        <div id="hero-github-expanded" class="hero-expanded">
+          <div class="hero-top-row">
+            <span class="hero-eyebrow"><b aria-hidden="true">★</b> PASTE YOUR PUBLIC GITHUB TO WRAP YOUR OWN HOLIDAY GIFTS</span>
+            <button id="btn-hero-collapse" type="button" class="hero-mini-toggle" title="Minimize scanner bar" aria-label="Minimize GitHub scanner">−</button>
+          </div>
+          <form id="hero-github-form" class="hero-form" novalidate>
+            <div class="hero-input-wrap">
+              <span class="hero-gh-icon" aria-hidden="true">⌘</span>
+              <input
+                id="hero-github-input"
+                type="text"
+                class="hero-field"
+                placeholder="https://github.com/username · owner/repo · @user"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Public GitHub URL or username"
+                required
+              />
+              <button id="hero-github-submit" type="submit" class="hero-submit-btn">
+                ✦ WRAP MY GIFTS
+              </button>
+            </div>
+            <div class="hero-sub-row">
+              <span class="hero-samples">
+                <span class="hero-samples-lbl">TRY:</span>
+                <button type="button" class="hero-chip" data-hero-sample="octocat/Hello-World">octocat/Hello-World</button>
+                <button type="button" class="hero-chip" data-hero-sample="torvalds">torvalds</button>
+                <button type="button" class="hero-chip" data-hero-sample="github/gitignore">github/gitignore</button>
+              </span>
+              <span class="hero-trust">Read-only · Zero login · Vault link-sealed</span>
+            </div>
+          </form>
+
+          <!-- Festive Live Scan Animation Stage -->
+          <div id="hero-scan-stage" class="hero-scan-stage" hidden aria-live="polite">
+            <div class="scan-track" aria-hidden="true">
+              <div id="hero-scan-fill" class="scan-fill"></div>
+              <div id="hero-scan-sleigh" class="scan-sleigh">★</div>
+            </div>
+            <div class="scan-meta">
+              <span id="hero-scan-status" class="scan-status-text">Dispatching Santa's Sprite…</span>
+              <div class="scan-steps" aria-hidden="true">
+                <span class="scan-step" data-scan-step="1">1 REPOS</span>
+                <span class="scan-step" data-scan-step="2">2 COMMITS</span>
+                <span class="scan-step" data-scan-step="3">3 VAULT</span>
+                <span class="scan-step" data-scan-step="4">4 GIFTS</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="hero-github-error" class="hero-error" hidden role="alert"></div>
+        </div>
+
+        <!-- Compact Post-Scan Bar so the Christmas Tree Shines Unobstructed -->
+        <div id="hero-github-compact" class="hero-compact" hidden>
+          <span id="hero-compact-summary" class="hero-compact-text">★ AUDITING @DEMO</span>
+          <div class="hero-compact-actions">
+            <button id="btn-hero-expand" type="button" class="hero-compact-btn is-gold">✦ TRY ANOTHER GITHUB</button>
+            <button id="btn-hero-demo" type="button" class="hero-compact-btn" hidden>← DEMO</button>
+          </div>
+        </div>
+
+        <!-- «While You Slept» Overnight Agent Dispatch Strip (integrated cleanly) -->
+        <button
+          id="overnight-dispatch"
+          type="button"
+          class="overnight-ribbon"
+          hidden
+          aria-haspopup="dialog"
+          title="Click to inspect Sprite overnight dispatch and nightly rounds"
+        ></button>
+      </section>
 
       <!-- Curator Floating Speech Bubble -->
       <div id="curator-bubble" class="curator-bubble" hidden role="status" aria-live="polite"></div>
@@ -125,23 +187,23 @@
       <!-- Floating Gift Peek Plaque -->
       <div id="gift-peek" class="gift-peek" hidden aria-hidden="true"></div>
 
-      <!-- 6 Tactile Pixel-Art Wrapped Christmas Gifts Under the Tree -->
-      <div id="gifts" class="gifts" role="group" aria-label="Choose a gift under the tree (or press keys 1 to 6)">
-        <!-- Rendered by web/app.js -->
+      <!-- Dynamic Pixel-Art Wrapped Christmas Gifts Under the Tree -->
+      <div id="gifts" class="gifts" role="group" aria-label="Choose a gift under the tree (or press number keys 1 to 6)">
+        <!-- Rendered dynamically by web/app.js -->
       </div>
 
       <!-- Single Crisp Interactive Whisper Hint -->
       <p class="game-hint" aria-live="polite">
-        <b aria-hidden="true">▶</b> <span id="hint">PICK A GIFT (1–6) OR CLICK THE STAR &amp; MOON</span>
+        <b aria-hidden="true">▶</b> <span id="hint">UNWRAP EVERY GIFT TO UNLOCK YOUR UGLY GIT SWEATER</span>
       </p>
 
       <!-- Clean Minimal Footer Bar -->
       <footer class="demo-note" role="toolbar" aria-label="Museum controls">
-        <button id="btn-try-github" type="button" class="btn-try-accent" aria-haspopup="dialog" title="Audit any public GitHub user or repository live">
-          ★ TRY YOUR GITHUB
+        <button id="btn-try-github" type="button" class="btn-try-accent" title="Paste any public GitHub user or repository">
+          ★ PASTE GITHUB
         </button>
-        <button id="btn-open-sweater" type="button" aria-haspopup="dialog" title="Knit and download your Ugly Christmas Git Sweater">
-          ✦ UGLY SWEATER
+        <button id="btn-open-sweater" type="button" aria-haspopup="dialog" title="Unwrap all gifts to auto-unlock your Ugly Git Sweater (or preview anytime)">
+          ✦ <span id="sweater-btn-label">UGLY SWEATER</span>
         </button>
         <button id="btn-tour-toggle" type="button" aria-pressed="false">
           <b aria-hidden="true">▶</b> <span id="tour-btn-label">GUIDED TOUR</span>
@@ -257,9 +319,12 @@
         <button type="button" class="close" data-close-dialog="sweater-dialog" aria-label="Close sweater studio">×</button>
       </header>
       <section class="dialog-pad">
+        <div id="sweater-unlock-banner" class="sweater-unlock-banner" hidden>
+          ★ ALL GIFTS UNWRAPPED — YOUR UGLY CHRISTMAS GIT SWEATER IS READY! ★
+        </div>
         <h2 id="sweater-title" class="dialog-h2">Your Ugly Christmas Git Sweater</h2>
         <div id="sweater-archetype-bar" class="sweater-archetype-bar"></div>
-        <div class="sweater-canvas-wrap">
+        <div id="sweater-canvas-wrap" class="sweater-canvas-wrap">
           <canvas
             id="sweater-canvas"
             width="480"
